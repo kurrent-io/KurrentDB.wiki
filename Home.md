@@ -6,7 +6,7 @@ Welcome to the EventStore wiki!
 
 ###Introduction
 
-- [What is an Event Store?](wiki/Intro-WhatIsEventStore)
+- [What is an Event Store?](wiki/What-is-an-Event-Store%3F)
 - Running the Open Source version
 	- Windows / .NET
 	- Linux / Mono
