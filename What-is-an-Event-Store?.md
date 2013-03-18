@@ -28,7 +28,7 @@ As an example, in most systems the fact that a side effect occurred is simply fo
 
 In terms of code, an event is simply a data holding structure such as this:
 
-<pre>
+```csharp
 public class InventoryItemDeactivated {
 	public readonly Guid InventoryItemId;
 	public readonly string Reason;
@@ -39,7 +39,7 @@ public class InventoryItemDeactivated {
 		Reason = reason;
 	}
 }
-</pre>
+```
 
 ### Other definitions
 
@@ -249,17 +249,14 @@ The second team can do this because they have managed to store what the system a
 
 **As the events represent every action the system has undertaken any possible model describing the system can be built from the events.**
 
-Businesses regularly come up with new and interesting ways of looking at data. It is not possible with any level of confidence to predict how a business will want to look at todayâ€™s data in five years. The ability for the business to look at the data in the way that it wants in five years is of an unknown but possibly extremely high value; it has already been stated that this should be done in areas where the business derives its competitive advantage so it is relatively easy to reason that the ability to look at todayâ€™s data in an unexpected way could be a competitive advantage for the business. How do you value the possible success or failure of a company based upon an architectural decision now?
+Businesses regularly come up with new and interesting ways of looking at data. It is not possible with any level of confidence to predict how a business will want to look at today's data in five years. The ability for the business to look at the data in the way that it wants in five years is of an unknown but possibly extremely high value; it has already been stated that this should be done in areas where the business derives its competitive advantage so it is relatively easy to reason that the ability to look at todayâ€™s data in an unexpected way could be a competitive advantage for the business. How do you value the possible success or failure of a company based upon an architectural decision now?
 
-How do software teams justify looking at their Magic 8 Ball to predict what the business will need in five or even ten years? Many try to use YAGNI (You Ain't Gonna Need It), but YAGNI only applies when you actually know that you wonâ€™t need it, how can the dynamic world of business and how they may want to look at data in five or ten years be predicted?
+How do software teams justify looking at their Magic 8 Ball to predict what the business will need in five or even ten years? Many try to use YAGNI (You Ain't Gonna Need It), but YAGNI only applies when you actually know that you won't need it, how can the dynamic world of business and how they may want to look at data in five or ten years be predicted?
 
-*   Is it more expensive to actually model every behavior in the system? **Yes.**
-*   Is it more expensive in terms of disk cost and thought process to store every event in the system? **Yes.**
-*   **Are these costs worth the ROI when the business derives a competitive advantage from the data?**
+- Is it more expensive to actually model every behavior in the system? **Yes.**
+- Is it more expensive in terms of disk cost and thought process to store every event in the system? **Yes.**
 
-<p class="top-link">
-  <a href="#">Go to top â†‘</a>
-</p>
+**Are these costs worth the ROI when the business derives a competitive advantage from the data?**
 
 ## Event Store as a functional database
 
