@@ -1,6 +1,6 @@
 # What is an Event Store?
 
-This document is intended to be an introduction to the concept of the Event Store. If you are looking for an introduction to using the Event Store you probably want to view the [Getting Started] document.
+This document is intended to be an introduction to the concepts behind the Event Store.
 
 The Event Store is a database for supporting the concept of [Event Sourcing]. Event Sourcing is a very old idea that has become popular again over recent years. As we will see there are many interesting opportunities that can become available when a problem is looked at through an Event Sourcing perspective.
 
