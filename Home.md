@@ -22,7 +22,7 @@ Welcome to the EventStore wiki!
 
 ###.NET API
 
-- [Overview](wikipedia/NET-Overview)
+- [Overview](wiki/NET-Overview)
 - Reading streams
 - Creating a stream
 - Writing to a stream
