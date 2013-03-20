@@ -1,5 +1,3 @@
-#HTTP API - Creating Streams
-
 Streams can be created explicitly, however if events are written to a non-existent stream, one will be created implicitly.
 
 *NOTE: The way we handle stream metadata will change in future - it will be moved out of the <code>$stream-created</code> event and into a separate stream which will allow for updates.*
