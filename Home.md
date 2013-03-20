@@ -22,7 +22,7 @@ Welcome to the EventStore wiki!
 - [Overview](wiki/HTTP-Overview)
 - Reading streams
 - Consuming Atom feeds
-- [Creating a stream](wiki/Creating-a-Stream-(HTTP))
+- <a href="Creating-a-Stream-(HTTP)">Creating a stream</a>
 - Writing to a stream
 - Deleting a stream
 
