@@ -32,19 +32,19 @@ The preferred way of determining with which content type responses will be serve
 
 The accepted content types for POST requests are currently:
 
-- application/xml
-- application/json
-- text/xml
+- <code>application/xml</code>
+- <code>application/json</code>
+- <code>text/xml</code>
 
 In addition to those, these content types are also accepted for GET requests:
 
-- application/atom+xml
-- application/atom+x.json *(As noted above, this will change to be a vendor specific media type)*
+- <code>application/atom+xml</code>
+- <code>application/atom+x.json</code> *(As noted above, this will change to be a vendor specific media type)*
 
 These types can be specified in the URL by appending a query string:
 
-- format=xml
-- format=json
+- <code>format=xml</code>
+- <code>format=json</code>
 
 It is important to note that if the content type is set to be XML, posting JSON will fail, and vice-versa.
 
