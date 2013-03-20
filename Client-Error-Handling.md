@@ -22,7 +22,7 @@ Keep-Alive: timeout=15,max=100
 </pre>
 
 <pre>
-ouro@ouroboros:~/src/retrospective$ curl -i -d @/home/greg/Downloads/simpleevent.txt "http://127.0.0.1:2113/streams/newstream444"
+ouro@ouroboros:$ curl -i -d @/home/greg/Downloads/simpleevent.txt "http://127.0.0.1:2113/streams/newstream444"
 HTTP/1.1 201 Created
 Access-Control-Allow-Origin: *
 Access-Control-Allow-Methods: POST, GET, PUT, DELETE
