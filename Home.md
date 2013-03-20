@@ -8,14 +8,15 @@ Welcome to the EventStore wiki!
 
 - [What is an Event Store?](wiki/What-is-an-Event-Store%3F)
 - [Running the Event Store](wiki/Running-the-Event-Store)
-	- Windows / .NET
-	- Linux / Mono
-- Architectural Overview
+	- [Windows / .NET](wiki/Running-the-Event-Store#on-windows-and-net)
+	- [Linux / Mono](wiki/Running-the-Event-Store#on-linux-and-mono)
+- [Architectural Overview](wiki/Architectural-Overview)
 
 ###HTTP API
 
 - [Overview](wiki/HTTP-Overview)
 - Reading streams
+- Consuming Atom feeds
 - [Creating a stream](wiki/HTTP-CreatingStream)
 - Writing to a stream
 - Deleting a stream
