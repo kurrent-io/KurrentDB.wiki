@@ -10,5 +10,8 @@ The open source version of Event Store is distributed as a console application. 
 
 The executable for the open source version of Event Store is <code>EventStore.SingleNode.exe</code>.
 
-###On Windows
+###On Windows and .NET
 
+###On Linux and Mono
+
+*Important Note: Event Store runs well only on our patched version of Mono. See the build instructions here for further information on this.*
