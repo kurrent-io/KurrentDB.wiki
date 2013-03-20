@@ -11,7 +11,11 @@ Welcome to the EventStore wiki!
 	- [Windows / .NET](wiki/Running-the-Event-Store#on-windows-and-net)
 	- [Linux / Mono](wiki/Running-the-Event-Store#on-linux-and-mono)
 - [Architectural Overview](wiki/Architectural-Overview)
+
+###Cross-API Concepts
+
 - [Reserved Names](wiki/Reserved-Names)
+- [Client Error Handling](wiki/Client-Error-Handling)
 
 ###HTTP API
 
