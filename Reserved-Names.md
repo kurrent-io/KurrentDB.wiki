@@ -2,7 +2,7 @@
 
 The Event Store uses event streams and metadata to support features internally. For example there are metadata flags on streams and events.
 
-All internal data used by the event store itself will be prefixed with a <code>$</code> character (for example <code>$MaxCount</code> on a <code>$stream-created</code> event's metadata).
+All internal data used by the event store itself will be prefixed with a <code>$</code> character (for example <code>$maxCount</code> on a <code>$stream-created</code> event's metadata).
 
 *You should not use names with a <code>$</code> prefix for event names, metadata keys, or stream names for purposes other than what is documented on this page. The Event Store will not stop you doing this, but you may run into issues in future.*
 
