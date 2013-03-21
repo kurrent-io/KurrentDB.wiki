@@ -1,6 +1,10 @@
 #Event Store - Documentation
 
-Welcome to the EventStore wiki!
+This wiki contains the documentation for the open source version of the Event Store.
+
+Binaries for the open source version, and information on the commercial versions (which add failover clustering) are available at the Event Store website ([http://www.geteventstore.com](http://www.geteventstore.com)).
+
+The .NET Client API is also available as a package named [EventStore.Client](http://nuget.org/packages/EventStore.Client) on NuGet.
 
 ##Contents
 
