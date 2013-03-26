@@ -33,7 +33,7 @@ The .NET Client API is also available as a package named [EventStore.Client](htt
 ###.NET API
 
 - [Overview](wiki/Overview-%28.NET-API%29)
-- [Reading streams](wiki/Overview-%28.NET-API%29)
+- [Reading streams](wiki/Reading-Streams-%28.NET-API%29)
 - Creating a stream
 - Writing to a stream
 - Deleting a stream
