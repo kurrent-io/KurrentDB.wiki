@@ -68,6 +68,17 @@ do
 } while (!currentSlice.IsEndOfStream);
 </pre>
 
+##Reading a stream backwards
 
-<hr>
-Note: this page is not yet complete!
+The <code>ReadStreamEventsBackwardAsync</code> and <code>ReadStreamEventsBackward</code> methods read the requested number of events in the reverse order from that in which they were originally written to the stream from a specified starting point, working in an async and blocking manner respectively.
+
+The parameters are:
+
+- <code>string **stream**</code> - The name of the stream to read.
+
+- <code>int **start**</code> - The latest event to read (inclusive). For the end of the stream use the constant <code>StreamPosition.End</code>.
+
+- <code>int **count**</code> - The maximum number of events to read in this request (assuming that many exist between the start specified and the start of the stream).
+
+- <code>bool **resolveLinkTos**</code> - Determines whether or not any link events encountered in the stream will be resolved. See the discussion on [Resolved Events](wiki/NET-ResolvedEvents) for more information on this.
+
