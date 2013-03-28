@@ -20,7 +20,7 @@ On Linux and Mono:
 
 The open source version of Event Store is distributed as a console application. There are separate distributions for Windows on .NET and Linux on Mono.
 
-*Important Note: As of major version 1, projections are experimental, and whilst they are mostly complete, backwards compatibility in the API is not guaranteed. Consequently, projections are **disabled** by default in version 1 builds. In order to enable them, ensure you start the Event Store with the <code>--run-projections</code> command line argument. This is necessary to run the built-in chat room sample.*
+*Important Note: As of major version 1, projections are experimental, and whilst they are mostly complete, backwards compatibility in the API is not guaranteed. Consequently, projections are disabled by default in version 1 builds. In order to enable them, ensure you start the Event Store with the <code>--run-projections</code> command line argument. This is necessary to run the built-in chat room sample.*
 
 The executable for the open source version of Event Store is <code>EventStore.SingleNode.exe</code>.
 
