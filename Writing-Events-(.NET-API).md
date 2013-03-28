@@ -12,7 +12,7 @@ The client API can be used to write one or more events to a stream atomically. T
 
 The writing methods all use a type named <code>EventData</code> to represent an event to be stored. Instances of <code>EventData</code> are immutable.
 
-The Event Store does not have any built-in serialization, so the body and metadata for each event are represented in <code>EventData</code> as a <code>byte[]</code>. Some examples using popular serialization frameworks are available [here](wiki/Building-EventData-&28.NET API&29).
+The Event Store does not have any built-in serialization, so the body and metadata for each event are represented in <code>EventData</code> as a <code>byte[]</code>. Some examples using popular serialization frameworks are available [here](wiki/Building-EventData-%28.NET API%29).
 
 The members on <code>EventData</code> are:
 
