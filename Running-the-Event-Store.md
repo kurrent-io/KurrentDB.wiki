@@ -10,7 +10,7 @@ A typical command line for starting the Event Store is:
 
 On Windows and .NET:
 
-<pre>c:\EventStore> EventStore.SingleNode.exe --db .\Data --run-projections</pre>
+<pre>c:\EventStore> EventStore.SingleNode.exe --db .\ESData --run-projections</pre>
 
 On Linux and Mono:
 
