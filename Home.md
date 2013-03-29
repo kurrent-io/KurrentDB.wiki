@@ -4,7 +4,7 @@ This wiki contains the documentation for the open source version of the Event St
 
 Binaries for the open source version, and information on the commercial versions (which add failover clustering) are available at the Event Store website ([http://www.geteventstore.com](http://www.geteventstore.com)). Our discussion forum is hosted on [Google Groups](https://groups.google.com/forum/?fromgroups#!forum/event-store).
 
-The latest build of the .NET Client API is available as a package named [EventStore.Client](http://nuget.org/packages/EventStore.Client) on NuGet. This is often more up-to-date than the version bundled with the server (which things like the test client utility use). *Note: server is versioned separately from the .NET client (and any others)*.
+The latest build of the .NET Client API is available as a package named [EventStore.Client](http://nuget.org/packages/EventStore.Client) on NuGet. This is often more up-to-date than the version bundled with the server (which things like the test client utility use). *Note: the Event Store server is versioned separately from the .NET client API (and any others)*.
 
 ##Contents
 
