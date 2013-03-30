@@ -26,7 +26,7 @@ The latest build of the .NET Client API is available as a package named [EventSt
 - [Overview](wiki/HTTP-Overview)
 - Reading streams
 - Consuming Atom feeds
-- <a href="Creating-a-Stream-(HTTP)">Creating a stream</a>
+- [Creating a stream](wiki/Creating-a-Stream-%28HTTP%29)
 - Writing to a stream
 - Deleting a stream
 
