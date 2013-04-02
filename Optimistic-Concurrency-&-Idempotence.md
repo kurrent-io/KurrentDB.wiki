@@ -1,6 +1,8 @@
 ###Optimistic Concurrency
 
-Writing supports an optimistic concurrency check on the version of the stream to which events are to be appended. The expected version is specified using the <code>expectedVersion</code> parameter when appending to a stream. There are a number of constants which should be used to represent certain conditions:
+Writing supports an optimistic concurrency check on the version of the stream to which events are to be written. The method of specifying what the expected version is depends whether writes are being made using the HTTP or .NET API.
+
+In the .NET API, there are a number of constants which should be used to represent certain conditions:
 
 - <code>ExpectedVersion.Any</code> - this disables the optimistic concurrency check.
 
