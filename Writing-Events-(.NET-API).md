@@ -6,7 +6,7 @@ An optimistic concurrency check can be made during the write by specifying the v
 
 ##Methods
 
-**Appending to a stream in a single write**
+###Appending to a stream in a single write
 
 - <code>Task **AppendToStreamAsync**(string stream, int expectedVersion, IEnumerable<EventData> events)</code>
 
@@ -16,9 +16,9 @@ An optimistic concurrency check can be made during the write by specifying the v
 
 - <code>void **AppendToStream**(string stream, int expectedVersion, params EventData[] events)</code>
 
-**Using a transaction to append to a stream across multiple writes**
+###Using a transaction to append to a stream across multiple writes
 
-*On <code>EventStoreConnection</code>*:
+####On <code>EventStoreConnection</code>:
 
 - <code>Task&lt;EventStoreTransaction&gt; **StartTransactionAsync**(string stream, int expectedVersion)</code>
 
@@ -26,7 +26,7 @@ An optimistic concurrency check can be made during the write by specifying the v
 
 - <code>EventStoreTransaction **ContinueTransaction**(long transactionId)</code>
 
-*On <code>EventStoreTransaction</code>*:
+####On <code>EventStoreTransaction</code>:
 
 - <code>Task **WriteAsync**(IEnumerable&lt;EventData&gt; events)</code>
 
