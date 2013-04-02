@@ -327,7 +327,7 @@ or
 
 and as json
 
-<pre>
+'''json
     ouro@ouroboros:~/src/EventStoreDocs$ curl -i http://127.0.0.1:2113/streams/newstream/event/1 -H "Accept: application/json"
 
     ouro@ouroboros:~/src/EventStoreDocs$ curl -i http://127.0.0.1:2113/streams/newstream/event/1?format=json
@@ -351,7 +351,7 @@ and as json
         "Foo": "Bar"
       }
     }
-</pre>
+'''
 
 
 ###Batching
