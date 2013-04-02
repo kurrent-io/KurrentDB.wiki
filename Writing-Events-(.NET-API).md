@@ -78,7 +78,7 @@ Writing supports an optimistic concurrency check on the version of the stream to
 
 - <code>ExpectedVersion.Any</code> - this disables the optimistic concurrency check.
 
-- <code>ExpectedVersion.NoStream</code> - this specifies the expectation that target stream does not yet exist.
+- <code>ExpectedVersion.NoStream</code> - this specifies the expectation that target stream does not yet exist.
 
 - <code>ExpectedVersion.EmptyStream</code> - this specifies the expectation that the target stream has been explicitly created, but does not yet have any user events written in it.
 
@@ -88,7 +88,7 @@ If the optimistic concurrency check fails during writing, a <code>WrongExpectedV
 
 ###Idempotency
 
-If identical write operations are performed, they will be treated in a way which makes it idempotent. If a write is treated in this manner, it will be acknowledged as successful, but duplicate events will not be written. The idempotency check is based on the <code>EventID</code> and <code>stream</code>. It is possible to reuse an <code>EventID</code> across streams whilst maintaining idempotency.
+If identical write operations are performed, they will be treated in a way which makes it idempotent. If a write is treated in this manner, it will be acknowledged as successful, but duplicate events will not be written. The idempotency check is based on the <code>EventId</code> and <code>stream</code>. It is possible to reuse an <code>EventId</code> across streams whilst maintaining idempotency.
 
 The level of idempotency guarantee depends on whether or not the optimistic concurrency check is not disabled during writing (by passing <code>ExpectedVersion.Any</code> as the <code>expectedVersion</code> for the write).
 
@@ -100,7 +100,7 @@ The specified <code>expectedVersion</code> is compared to the <code>currentVersi
 
 - **<code>expectedVersion == currentVersion</code>** - events will be written and acknowledged.
 
-- **<code>expectedVersion < currentVersion</code>** - the <code>EventID</code> of each event in the stream starting from <code>expectedVersion</code> are compared to those in the write operation. This can yield one of three further results:
+- **<code>expectedVersion < currentVersion</code>** - the <code>EventId</code> of each event in the stream starting from <code>expectedVersion</code> are compared to those in the write operation. This can yield one of three further results:
 
 	- **All events have been committed already** - the write will be acknowledged as successful, but no duplicate events will be written.
 	 
