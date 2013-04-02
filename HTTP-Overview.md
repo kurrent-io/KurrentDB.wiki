@@ -43,8 +43,7 @@ In addition to those, these content types are also accepted for GET requests:
 
 As an example you can either use content-type or you can use a ?format=xml in the URL to decide the format type that you receive. This is due to some clients not dealing well with HTTP headers, it can also be useful with some caching systems as the URLs then are unique. This applies to all URLs used within the AtomPub system including /event/{id} links. The general prefered mechanism however is for you to set [Accept Headers] in your http request. All http based interactions with the Event Store support multipl formats. As of time of the writing the accepted content types for streams are application/atom+xml, application/atom+x.json, application/xml, application/json, and text. This pattern is followed for atomsvc and atomcat as well. If you were to post with an accept of application/atom+xml then your repsonse will be application/atom+xml, if you did the same post with application/xml you will get back the atom feed in an xml format but without the atom+xml content type. as an example:
 
-<code>
-
+<pre>
     greg@ouroboros:~$ curl -i -H "Accept:application/atom+xml" "http://127.0.0.1:2113/streams/anewstream"
     HTTP/1.1 200 OK
     Access-Control-Allow-Origin: *
@@ -94,8 +93,11 @@ As an example you can either use content-type or you can use a ?format=xml in th
         <link href="http://127.0.0.1:2113/streams/anewstream/event/0?format=xml" rel="alternate" type="text/xml" />
       </entry>
     </feed>
-</code>
-<code>
+</pre>
+
+or
+
+<pre>
     ouro@ouroboros:~$ curl -i -H "Accept:text/xml" "http://127.0.0.1:2113/streams/anewstream"
     HTTP/1.1 200 OK
     Access-Control-Allow-Origin: *
@@ -145,11 +147,11 @@ As an example you can either use content-type or you can use a ?format=xml in th
         <link href="http://127.0.0.1:2113/streams/anewstream/event/0?format=xml" rel="alternate" type="text/xml" />
       </entry>
     </feed>
-</code>
+</pre>
 
 The same feed could also be acquired as atom+x.json (TODO change for vnd media type) or text/json.
 
-<code>
+<pre>
     greg@ouroboros:~$ curl -i -H "Accept:text/json" "http://127.0.0.1:2113/streams/anewstream"
     HTTP/1.1 200 OK
     Access-Control-Allow-Origin: *
@@ -246,11 +248,11 @@ The same feed could also be acquired as atom+x.json (TODO change for vnd media t
         }
       ]
     }
-</code>
+</pre>
 
 Going along with this when posting content it listens to what you said it is. If for example you were to post new content with accept: json or ?format=json you must put your content in that format or else you will get an error. Consider the following:
 
-<code>
+<pre>
     ouro@ouroboros:~/src/EventStoreDocs$ cat ~/Downloads/simpleevent.txt 
     {
     	"CorrelationId" : "0f7fac5b-d9cb-469f-a167-70867728950e",
@@ -272,12 +274,12 @@ Going along with this when posting content it listens to what you said it is. If
     Date: Thu, 13 Sep 2012 08:41:45 GMT
     Content-Length: 0
     Connection: close
-</code>
+</pre>
 
 
 I will get an error if I try to post this as XML. I can however post it as JSON.
 
-<code>
+<pre>
     ouro@ouroboros:~$ curl -i -d @/home/ouro/Downloads/simpleevent.txt "http://127.0.0.1:2113/streams/newstream" -H "Content-Type:text/json"
     HTTP/1.1 201 Created
     Access-Control-Allow-Origin: *
@@ -288,11 +290,11 @@ I will get an error if I try to post this as XML. I can however post it as JSON.
     Date: Wed, 12 Sep 2012 11:26:28 GMT
     Content-Length: 0
     Keep-Alive: timeout=15,max=100
-</code>
+</pre>
 
-When dealing with retreiving an event from a stream you can also ask for it in either xml or json (internally it will be converted for you). As we saw in the above example the event was pushed in json. It can be requested as XML or as json.
+When dealing with retreiving an event from a stream you can also ask for it in either xml or json (internally it will be converted for you). As we saw in the above example the event was pushed in json. It can be requested as XML or as json. *You should not in general be bookmarking these links (they come from the atomfeed where you can also select the media type that you want).*
 
-<code>
+<pre>
     ouro@ouroboros:~/src/EventStoreDocs$ curl -i http://127.0.0.1:2113/streams/newstream/event/1?format=xml
 
 or
@@ -321,11 +323,11 @@ or
        </metadata>
     </ReadEventCompletedText>
 
-</code>
+</pre>
 
 and as json
 
-<code>
+<pre>
     ouro@ouroboros:~/src/EventStoreDocs$ curl -i http://127.0.0.1:2113/streams/newstream/event/1 -H "Accept: application/json"
 
     ouro@ouroboros:~/src/EventStoreDocs$ curl -i http://127.0.0.1:2113/streams/newstream/event/1?format=json
@@ -349,8 +351,7 @@ and as json
         "Foo": "Bar"
       }
     }
-</code>
-
+</pre>
 
 
 ###Batching
