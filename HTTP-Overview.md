@@ -152,7 +152,7 @@ or
 The same feed could also be acquired as atom+x.json (TODO change for vnd media type) or text/json.
 
 <pre>
-    greg@ouroboros:~$ curl -i -H "Accept:text/json" "http://127.0.0.1:2113/streams/anewstream"
+    ouro@ouroboros:~$ curl -i -H "Accept:application/json" "http://127.0.0.1:2113/streams/anewstream"
     HTTP/1.1 200 OK
     Access-Control-Allow-Origin: *
     Access-Control-Allow-Methods: POST, GET, PUT, DELETE
