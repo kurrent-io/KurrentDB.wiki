@@ -4,13 +4,13 @@ The client API can be used to read events from a stream starting from either end
 
 ##Methods
 
-**Reading a stream forwards**
+###Reading a stream forwards
 
 - <code>Task&lt;StreamEventsSlice&gt; **ReadStreamEventsForwardAsync**(string stream, int start, int count, bool resolveLinkTos)</code>
 
 - <code>StreamEventsSlice **ReadStreamEventsForward**(string stream, int start, int count, bool resolveLinkTos)</code>
 
-**Reading a stream backwards**
+###Reading a stream backwards
 
 - <code>Task&lt;StreamEventsSlice&gt; **ReadStreamEventsBackwardAsync**(string stream, int start, int count, bool resolveLinkTos)</code>
 
