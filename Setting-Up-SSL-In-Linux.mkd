@@ -4,15 +4,15 @@ From http://joshua.perina.com/geo/post/using-ssl-https-with-mono-httplistener
 
 Create a key file:
 
-#openssl genrsa -des3 -out yourdomain.pem 2048
+$openssl genrsa -des3 -out yourdomain.pem 2048
 
 Optionally remove the password:
 
-#openssl rsa -in yourdomain.pem -out yourdomain.pem.nopass
+$openssl rsa -in yourdomain.pem -out yourdomain.pem.nopass
 
 Create the certificate signing request.  Your certificate provider should have some instructions on what goes in each fields, but generally the domain name you want to secure goes in the Common Name field:
 
-#openssl req -new -key yourdomain.pem.nopass -out yourdomain.csr
+$openssl req -new -key yourdomain.pem.nopass -out yourdomain.csr
 
 Once you have the cert file.  For example yourdomain.crt you must register the crt using the Mono utility httpcfg.  But first, you must convert your key file to the Microsoft Format .pvk or you will get this error: "error loading certificate or private key"
 
@@ -23,9 +23,9 @@ pvk -in yourdomain.pem.nopass -topvk -nocrypt -out yourdomain.pvk
 
 Now register your signed certificate with httpcfg:
 
-#httpcfg -add -port 443 -pvk yourdomain.pvk -cert yourdomain.crt
+$httpcfg -add -port 443 -pvk yourdomain.pvk -cert yourdomain.crt
 
 To see the current registrations:
-#httpcfg -list 
+$httpcfg -list 
 
 Now run the Event Store on port 443.
