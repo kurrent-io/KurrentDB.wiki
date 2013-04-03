@@ -157,3 +157,5 @@ Keep-Alive: timeout=15,max=100
 ```
 
 If however the tags have changed it will be returned as normal. This can optimize not sending large streams over the wire if there have not been changes to the stream.
+
+*Etags are created using the version of the stream and the media type you are reading the stream in. You can NOT take an etag from a stream in one media type and use it with another media type.*
