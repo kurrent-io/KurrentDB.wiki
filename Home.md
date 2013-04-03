@@ -18,7 +18,6 @@ The latest build of the .NET Client API is available as a package named [EventSt
 
 ###Cross-API Concepts
 
-- [Factors affecting choice of API](wiki/Factors-affecting-choice-of-API)
 - [Reserved Names](wiki/Reserved-Names)
 - [Optimistic Concurrency & Idempotence](wiki/Optimistic-Concurrency-&-Idempotence)
 - [Client Error Handling](wiki/Client-Error-Handling)
@@ -31,8 +30,8 @@ The latest build of the .NET Client API is available as a package named [EventSt
 - [Creating a stream](wiki/Creating-a-Stream-%28HTTP%29)
 - Writing to a stream
 - [Deleting a stream](wiki/Deleting-a-Stream-%28HTTP%29)
-- [Setting up SSL in Linux] (wiki/SettingUpSSLLinux)
-- [Setting up SSL in Windows] (wiki/SettingUpSSLWindows)
+- [Setting up SSL in Linux] (wiki/Setting-Up-SSL-In-Linux)
+- [Setting up SSL in Windows] (wiki/Setting-Up-SSL-In-Windows)
 
 ###.NET API
 
