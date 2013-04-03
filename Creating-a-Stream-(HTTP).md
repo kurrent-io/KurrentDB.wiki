@@ -7,6 +7,39 @@ Streams can be created explicitly, however if events are written to a non-existe
 ##Creating a Stream Implicitly
 Any write operation to a non-existent stream will result in that stream being created implicitly. A <code>$stream-created</code> event will appear as the first event in the stream.
 
+simple-event.txt:
+
+```json
+{
+	"CorrelationId" : "0f7fac5b-d9cb-469f-a167-70867728950e",
+	"ExpectedVersion" : "-1",
+	"Events" : [
+			{
+				"EventId" : "0f9fad5b-d9cb-469f-a165-70867728951e",
+   				"EventType" : "Type",
+				"Data" : { "Foo" : "Bar" },
+				"Metadata" : { "Something" : "AValue"}
+			}
+		   ]
+}
+```
+
+Then posting this data to the /streams/newstream resource will result in the stream being created.
+
+```http
+ouro@ouroboros:~$ curl -i -d @/home/ouro/Downloads/simpleevent.txt "http://127.0.0.1:2113/streams/newstream" -H "Content-Type:text/json"
+HTTP/1.1 201 Created
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Methods: POST, GET, PUT, DELETE
+Location: http://127.0.0.1:2113/streams/newstream/1
+Content-Type: application/json
+Server: Mono-HTTPAPI/1.0
+Date: Wed, 12 Sep 2012 11:26:28 GMT
+Content-Length: 0
+Keep-Alive: timeout=15,max=100
+```
+
+
 ##Creating a Stream Explicitly
 
 In order to create a stream explicitly, make a POST request to the /streams URL.
