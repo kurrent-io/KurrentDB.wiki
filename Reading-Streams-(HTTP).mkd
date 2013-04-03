@@ -1,0 +1,97 @@
+Reading from streams with AtomPub can be a bit confusing if you have not done it before but we will go through in this document how reading works. Luckily for many environments the AtomPub protocol has already been implemented!
+
+#Existing Implementations
+
+###JVM
+http://java-source.net/open-source/rss-rdf-tools
+
+###.NET
+http://msdn.microsoft.com/en-us/library/system.servicemodel.syndication.aspx
+
+###PHP
+http://simplepie.org/ 
+http://www.phpclasses.org/package/4548-PHP-Parse-RSS-and-ATOM-feeds.html
+
+*Feel free to add more! its a wiki after all*
+
+#A Simple Read
+
+The first thing to learn about an AtomFeed is to do a simple read. The stream will be exposed as a resource located at http(s)://yourdomain.com:port/streams/{stream}. If you do a simple GET to this resource you will get a standard AtomFeed document.
+
+```http
+ouro@ouroboros:~$ curl -i -H "Accept:application/atom+xml" "http://127.0.0.1:2113/streams/astream"
+HTTP/1.1 200 OK
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Methods: POST, GET, PUT, DELETE
+Content-Type: application/atom+xml
+Server: Mono-HTTPAPI/1.0
+Date: Sat, 08 Sep 2012 11:14:52 GMT
+Content-Length: 1743
+Keep-Alive: timeout=15,max=100
+
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Event stream 'astream'</title>
+  <id>http://127.0.0.1:2113/streams/anewstream</id>
+  <updated>2012-09-08T08:14:08.348643Z</updated>
+  <author>
+    <name>EventStore</name>
+  </author>
+  <link href="http://127.0.0.1:2113/streams/anewstream" rel="self" />
+  <link href="http://127.0.0.1:2113/streams/anewstream" rel="first" />
+  <link href="http://127.0.0.1:2113/streams/anewstream/range/0/20" rel="prev" />
+  <link href="http://127.0.0.1:2113/streams/anewstream/range/20/20" rel="next" />
+  <entry>
+    <title>anewstream #1</title>
+    <id>http://127.0.0.1:2113/streams/anewstream/1</id>
+    <updated>2012-09-08T08:14:08.348643Z</updated>
+    <author>
+      <name>EventStore</name>
+    </author>
+    <summary>Entry #1</summary>
+    <link href="http://127.0.0.1:2113/streams/anewstream/1" rel="edit" />
+    <link href="http://127.0.0.1:2113/streams/anewstream/event/1?format=text" type="text/plain" />
+    <link href="http://127.0.0.1:2113/streams/anewstream/event/1?format=json" rel="alternate" type="application/json" />
+    <link href="http://127.0.0.1:2113/streams/anewstream/event/1?format=xml" rel="alternate" type="text/xml" />
+  </entry>
+  <entry>
+    <title>anewstream #0</title>
+    <id>http://127.0.0.1:2113/streams/anewstream/0</id>
+    <updated>2012-09-08T08:14:08.345651Z</updated>
+    <author>
+      <name>EventStore</name>
+    </author>
+    <summary>Entry #0</summary>
+    <link href="http://127.0.0.1:2113/streams/anewstream/0" rel="edit" />
+    <link href="http://127.0.0.1:2113/streams/anewstream/event/0?format=text" type="text/plain" />
+    <link href="http://127.0.0.1:2113/streams/anewstream/event/0?format=json" rel="alternate" type="application/json" />
+    <link href="http://127.0.0.1:2113/streams/anewstream/event/0?format=xml" rel="alternate" type="text/xml" />
+  </entry>
+</feed>
+```
+
+There some important bits to notice here. The Feed here has two items in it (0 and 1). The newest items are always first going to the oldest items. For each entry there are a series of links. These links are links to the events themselves. You can select which media type to get the events in by using the alternate rel links.
+
+If I wanted to get the events for this feed I would go to each entry and follow the link to the event. Yoiu can either select based on the alternate through media type or you can 
+
+#Feed Paging
+
+
+#Deleted Stream
+
+If a stream has been deleted and you try to read from the head of the stream you will receive a 410 Deleted as shown. This is partly why reading head links is so important, if handling a re-read of the stream and you have bits cached.
+
+```http
+ouro@ouroboros:~$ curl -i -H "Accept:application/atom+xml" "http://127.0.0.1:2113/streams/astream"
+HTTP/1.1 410 Deleted
+Access-Control-Allow-Methods: DELETE, GET, POST, OPTIONS
+Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER
+Access-Control-Allow-Origin: *
+Content-Type: ; charset: utf-8
+Server: Mono-HTTPAPI/1.0
+Date: Wed, 03 Apr 2013 17:25:04 GMT
+Content-Length: 0
+Keep-Alive: timeout=15,max=100
+```
+
+#Conditional Gets
