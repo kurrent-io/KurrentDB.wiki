@@ -10,13 +10,15 @@ The reason the AtomPub API exists is that it provides a straightforward way to i
 
 AtomPub is a RESTful protocol. Consequently, it can reuse many existing components, for example Reverse Proxies and client's native HTTP caching. Since events stored in the Event Store are entirely immutable, cache expirations can be infinite. We can also leverage content type negotiation - appropriately serialized events can be accessed as JSON or XML according to the request headers.
 
+This all leads to an interesting scenario where although at first glance http would seem be less efficient as a protocol that the native tcp api it is in many cases actually more efficient after intermediary caching is brought into play. Replaying as stream as an example is a very common operation. This operation likely will only make a single call to the Event Store (a head read) in this process with the rest of the GETs going either to the local cache or to an intermediary cache.
+
 ##Factors affecting choice of API
 
 Although there are a number of advantages to using the AtomPub API, there are also some disadvantages.
 
-If you discount intermediate caching, the protocol is more expensive than the TCP protocol. On a reasonably specified machine, the Event Store can service between 1 and 2 thousand requests per second as AtomPub over HTTP - an order of magnitude lower than can be serviced over TCP.
+If you discount intermediate caching, the protocol is more expensive than the TCP protocol. On a reasonably specified machine, the Event Store can service about 2 thousand requests per second as AtomPub over HTTP - an order of magnitude lower than can be serviced over TCP.
 
-There is also a latency increase when using AtomPub, as a component wishing to subscribe would poll for new events rather than having new events pushed to it as can be the case with the TCP API.
+There is also a latency increase when using AtomPub, as a component wishing to subscribe would poll for new events rather than having new events pushed to it as can be the case with the TCP API. The latency on a subscribe operation is generally measure in a few ms where as the latency for delivery to a poller will be measured in seconds.
 
 ##Compatibility with AtomPub
 
