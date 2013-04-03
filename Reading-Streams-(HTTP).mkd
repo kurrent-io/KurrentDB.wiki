@@ -19,58 +19,76 @@ http://www.phpclasses.org/package/4548-PHP-Parse-RSS-and-ATOM-feeds.html
 The first thing to learn about an AtomFeed is to do a simple read. The stream will be exposed as a resource located at http(s)://yourdomain.com:port/streams/{stream}. If you do a simple GET to this resource you will get a standard AtomFeed document.
 
 ```http
-ouro@ouroboros:~$ curl -i -H "Accept:application/atom+xml" "http://127.0.0.1:2113/streams/astream"
+ouro@ouroboros:~$ curl -i -H "Accept:application/atom+xml" "http://127.0.0.1:2113/streams/newstream"
 HTTP/1.1 200 OK
+Access-Control-Allow-Methods: DELETE, GET, POST, OPTIONS
+Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER
 Access-Control-Allow-Origin: *
-Access-Control-Allow-Methods: POST, GET, PUT, DELETE
-Content-Type: application/atom+xml
+Cache-Control: max-age=0, no-cache, must-revalidate
+Vary: Accept
+ETag: "2;-1296467268"
+Content-Type: application/atom+xml; charset: utf-8
 Server: Mono-HTTPAPI/1.0
-Date: Sat, 08 Sep 2012 11:14:52 GMT
-Content-Length: 1743
+Date: Wed, 03 Apr 2013 17:45:55 GMT
+Content-Length: 2319
 Keep-Alive: timeout=15,max=100
 
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <title>Event stream 'astream'</title>
-  <id>http://127.0.0.1:2113/streams/anewstream</id>
-  <updated>2012-09-08T08:14:08.348643Z</updated>
-  <author>
-    <name>EventStore</name>
-  </author>
-  <link href="http://127.0.0.1:2113/streams/anewstream" rel="self" />
-  <link href="http://127.0.0.1:2113/streams/anewstream" rel="first" />
-  <link href="http://127.0.0.1:2113/streams/anewstream/range/0/20" rel="prev" />
-  <link href="http://127.0.0.1:2113/streams/anewstream/range/20/20" rel="next" />
-  <entry>
-    <title>anewstream #1</title>
-    <id>http://127.0.0.1:2113/streams/anewstream/1</id>
-    <updated>2012-09-08T08:14:08.348643Z</updated>
-    <author>
+   <title>Event stream 'newstream'</title>
+   <id>http://127.0.0.1:2113/streams/newstream</id>
+   <updated>2013-04-03T12:21:53.704218Z</updated>
+   <author>
       <name>EventStore</name>
-    </author>
-    <summary>Entry #1</summary>
-    <link href="http://127.0.0.1:2113/streams/anewstream/1" rel="edit" />
-    <link href="http://127.0.0.1:2113/streams/anewstream/event/1?format=text" type="text/plain" />
-    <link href="http://127.0.0.1:2113/streams/anewstream/event/1?format=json" rel="alternate" type="application/json" />
-    <link href="http://127.0.0.1:2113/streams/anewstream/event/1?format=xml" rel="alternate" type="text/xml" />
-  </entry>
-  <entry>
-    <title>anewstream #0</title>
-    <id>http://127.0.0.1:2113/streams/anewstream/0</id>
-    <updated>2012-09-08T08:14:08.345651Z</updated>
-    <author>
-      <name>EventStore</name>
-    </author>
-    <summary>Entry #0</summary>
-    <link href="http://127.0.0.1:2113/streams/anewstream/0" rel="edit" />
-    <link href="http://127.0.0.1:2113/streams/anewstream/event/0?format=text" type="text/plain" />
-    <link href="http://127.0.0.1:2113/streams/anewstream/event/0?format=json" rel="alternate" type="application/json" />
-    <link href="http://127.0.0.1:2113/streams/anewstream/event/0?format=xml" rel="alternate" type="text/xml" />
-  </entry>
+   </author>
+   <link href="http://127.0.0.1:2113/streams/newstream" rel="self" />
+   <link href="http://127.0.0.1:2113/streams/newstream" rel="first" />
+   <link href="http://127.0.0.1:2113/streams/newstream/range/19/20" rel="last" />
+   <link href="http://127.0.0.1:2113/streams/newstream/range/22/20" rel="previous" />
+   <entry>
+      <title>2@newstream</title>
+      <id>http://127.0.0.1:2113/streams/newstream/2</id>
+      <updated>2013-04-03T12:21:53.704218Z</updated>
+      <author>
+         <name>EventStore</name>
+      </author>
+      <summary>Type</summary>
+      <link href="http://127.0.0.1:2113/streams/newstream/2" rel="edit" />
+      <link href="http://127.0.0.1:2113/streams/newstream/event/2?format=text" type="text/plain" />
+      <link href="http://127.0.0.1:2113/streams/newstream/event/2?format=json" rel="alternate" type="application/json" />
+      <link href="http://127.0.0.1:2113/streams/newstream/event/2?format=xml" rel="alternate" type="text/xml" />
+   </entry>
+   <entry>
+      <title>1@newstream</title>
+      <id>http://127.0.0.1:2113/streams/newstream/1</id>
+      <updated>2013-04-03T12:21:06.400278Z</updated>
+      <author>
+         <name>EventStore</name>
+      </author>
+      <summary>Type</summary>
+      <link href="http://127.0.0.1:2113/streams/newstream/1" rel="edit" />
+      <link href="http://127.0.0.1:2113/streams/newstream/event/1?format=text" type="text/plain" />
+      <link href="http://127.0.0.1:2113/streams/newstream/event/1?format=json" rel="alternate" type="application/json" />
+      <link href="http://127.0.0.1:2113/streams/newstream/event/1?format=xml" rel="alternate" type="text/xml" />
+   </entry>
+   <entry>
+      <title>0@newstream</title>
+      <id>http://127.0.0.1:2113/streams/newstream/0</id>
+      <updated>2013-04-03T12:21:06.400256Z</updated>
+      <author>
+         <name>EventStore</name>
+      </author>
+      <summary>$stream-created-implicit</summary>
+      <link href="http://127.0.0.1:2113/streams/newstream/0" rel="edit" />
+      <link href="http://127.0.0.1:2113/streams/newstream/event/0?format=text" type="text/plain" />
+      <link href="http://127.0.0.1:2113/streams/newstream/event/0?format=json" rel="alternate" type="application/json" />
+      <link href="http://127.0.0.1:2113/streams/newstream/event/0?format=xml" rel="alternate" type="text/xml" />
+   </entry>
 </feed>
+
 ```
 
-There some important bits to notice here. The Feed here has two items in it (0 and 1). The newest items are always first going to the oldest items. For each entry there are a series of links. These links are links to the events themselves. You can select which media type to get the events in by using the alternate rel links.
+There some important bits to notice here. The Feed here has three items in it (0-2). The newest items are always first going to the oldest items. For each entry there are a series of links. These links are links to the events themselves. You can select which media type to get the events in by using the alternate rel links.
 
 If I wanted to get the events for this feed I would go to each entry and follow the link to the event. Yoiu can either select based on the alternate through media type or you can 
 
@@ -95,3 +113,47 @@ Keep-Alive: timeout=15,max=100
 ```
 
 #Conditional Gets
+
+The head link also supports conditional gets through the use of ETAGS. The use of ETAGS is a well known HTTP construct described http://en.wikipedia.org/wiki/HTTP_ETag. The basic idea is that you can include the ETAG of your last request and issue a conditional get to the server. If nothing has changed it will not return the full feed. As an example consider we make the request:
+
+```http
+ouro@ouroboros:~$ curl -i -H "Accept:application/atom+xml" "http://127.0.0.1:2113/streams/newstream"
+HTTP/1.1 200 OK
+Access-Control-Allow-Methods: DELETE, GET, POST, OPTIONS
+Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER
+Access-Control-Allow-Origin: *
+Cache-Control: max-age=0, no-cache, must-revalidate
+Vary: Accept
+ETag: "2;-1296467268"
+Content-Type: application/atom+xml; charset: utf-8
+Server: Mono-HTTPAPI/1.0
+Date: Wed, 03 Apr 2013 17:45:55 GMT
+Content-Length: 2319
+Keep-Alive: timeout=15,max=100
+
+//clipped for space
+```
+
+The server has told us in the headers that the ETag for this content is ETag: "2;-1296467268". We can use this in our next request if we are polling the stream for changes. We will put it in the header If-None-Match. This tells the server to check if the response will be the one we already know. 
+
+```http
+ouro@ouroboros:~$  curl -v --header 'If-None-Match: "2;-1296467268"' http://127.0.0.1:2113
+GET / HTTP/1.1
+User-Agent: curl/7.22.0 (x86_64-pc-linux-gnu) libcurl/7.22.0 OpenSSL/1.0.1 zlib/1.2.3.4 libidn/1.23 librtmp/2.3
+Host: 127.0.0.1:2113
+Accept: */*
+If-None-Match: "2;-1296467268"
+ 
+HTTP/1.1 302 Found
+Access-Control-Allow-Methods: GET, OPTIONS
+Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER
+Access-Control-Allow-Origin: *
+Location: http://127.0.0.1:2113/web/home.htm
+Content-Type: text/plain; charset: utf-8
+Server: Mono-HTTPAPI/1.0
+Date: Wed, 03 Apr 2013 17:56:57 GMT
+Content-Length: 5
+Keep-Alive: timeout=15,max=100
+```
+
+If however the tags have changed it will be returned as normal. This can optimize not sending large streams over the wire if there have not been changes to the stream.
