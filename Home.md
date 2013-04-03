@@ -28,7 +28,7 @@ The latest build of the .NET Client API is available as a package named [EventSt
 - Reading streams
 - Consuming Atom feeds
 - [Creating a stream](wiki/Creating-a-Stream-%28HTTP%29)
-- Writing to a stream
+- [Writing to a stream](wiki/Writing-to-a-Stream-%28HTTP%29)
 - [Deleting a stream](wiki/Deleting-a-Stream-%28HTTP%29)
 - [Setting up SSL in Linux] (wiki/Setting-Up-SSL-In-Linux)
 - [Setting up SSL in Windows] (wiki/Setting-Up-SSL-In-Windows)
