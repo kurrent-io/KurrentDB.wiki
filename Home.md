@@ -18,6 +18,7 @@ The latest build of the .NET Client API is available as a package named [EventSt
 
 ###Cross-API Concepts
 
+- [Factors affecting choice of API](wiki/Factors-affecting-choice-of-API)
 - [Reserved Names](wiki/Reserved-Names)
 - [Optimistic Concurrency & Idempotence](wiki/Optimistic-Concurrency-&-Idempotence)
 - [Client Error Handling](wiki/Client-Error-Handling)
