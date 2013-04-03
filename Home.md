@@ -29,7 +29,7 @@ The latest build of the .NET Client API is available as a package named [EventSt
 - Consuming Atom feeds
 - [Creating a stream](wiki/Creating-a-Stream-%28HTTP%29)
 - Writing to a stream
-- Deleting a stream
+- [Deleting a stream](wiki/Deleting-a-Stream-%28HTTP%29)
 
 ###.NET API
 
