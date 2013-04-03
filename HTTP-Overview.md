@@ -261,7 +261,7 @@ simple-event.txt:
 	"Events" : [
 			{
 				"EventId" : "0f9fad5b-d9cb-469f-a165-70867728951e",
-			"EventType" : "Type",
+				"EventType" : "Type",
 				"Data" : { "Foo" : "Bar" },
 				"Metadata" : { "Something" : "AValue"}
 			}
@@ -283,7 +283,7 @@ Connection: close
 I will get an error if I try to post this as XML. I can however post it as JSON.
 
 ```http
-ouro@ouroboros:~$ curl -i -d @/home/ouro/Downloads/simpleevent.txt "http://127.0.0.1:2113/streams/newstream" -H "Content-Type:text/json"
+ouro@ouroboros:~$ curl -i -d @/home/ouro/Downloads/simpleevent.txt "http://127.0.0.1:2113/streams/newstream" -H "Content-Type:application/json"
 HTTP/1.1 201 Created
 Access-Control-Allow-Origin: *
 Access-Control-Allow-Methods: POST, GET, PUT, DELETE
