@@ -1,5 +1,3 @@
-##Factors affecting choice of API
-
 Although there are a number of advantages to using the AtomPub API, there are also some disadvantages.
 
 If you discount intermediate caching, the protocol is more expensive than the TCP protocol. On a reasonably specified machine, the Event Store can service between 1 and 2 thousand requests per second as AtomPub over HTTP - an order of magnitude lower than can be serviced over TCP.
