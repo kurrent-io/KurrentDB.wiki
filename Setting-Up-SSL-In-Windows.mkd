@@ -2,7 +2,7 @@ Setting up SSL in windows is the same as setting up any httplistener in windows 
 
 From [Damir Dobric] (http://developers.de/blogs/damir_dobric/archive/2006/08/01/897.aspx)
 
-Creating and installing of the server certificate for SSL
+###Creating and installing of the server certificate for SSL
 
 Before the listener can be configured, first the required server certificate has to be created and properly installed:
 
@@ -24,7 +24,7 @@ This command reads the server’s certificate (created in the previous step with
 
 This establishes the client’s trust to the certificate.
 
-Configuring HttpListener
+###Configuring HttpListener
 
 First you have to do is to download the required tool HttpCfg.Exe, which is a part of Windows XP SP2 Support Tools (download here).
 
