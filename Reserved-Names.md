@@ -14,7 +14,7 @@ The following names **can** be used as metadata keys when creating a stream, and
 
 - <code>$maxCount</code> - this represents the maximum count of events you want in this stream. If scavenging runs and there are more than this, it will feel free to delete them. It will however always leave atleast one event in the stream (the created).
 
-The Event Store will take use the most stringent of criteria between <code>$maxAge</code> and <code>$maxCount</code> - in other words it is an OR. If you set <code>$maxAge</code> to 10 and <code>$maxCount</code> to 50000 it will allow up to 50000 events in a 10 second period before scavenging.
+The Event Store will take use the most stringent of criteria between <code>$maxAge</code> and <code>$maxCount</code> - in other words it is an OR. If you set <code>$maxAge</code> to 10 and <code>$maxCount</code> to 50000 it will allow up to 50000 events in a 10 second period anything after that will appear to be deleted. However items are not actually deleted until the next scavenge process is run.
 
 ##Event Types
 
