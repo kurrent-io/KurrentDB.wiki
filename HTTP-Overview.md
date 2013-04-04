@@ -151,105 +151,112 @@ Keep-Alive: timeout=15,max=100
 </feed>
 ```
 
-The same feed could also be acquired as atom+x.json (TODO change for vnd media type) or application/json.
+The same feed could also be acquired as vnd.eventstore.atom.json or application/json depending on accept headers given.
 
 ```http
-ouro@ouroboros:~$ curl -i -H "Accept:application/json" "http://127.0.0.1:2113/streams/anewstream"
+ouro@ouroboros:~$ curl -i -H "Accept:application/json" "http://127.0.0.1:2113/streams/newstream"
 HTTP/1.1 200 OK
+Access-Control-Allow-Methods: DELETE, GET, POST, OPTIONS
+Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER
 Access-Control-Allow-Origin: *
-Access-Control-Allow-Methods: POST, GET, PUT, DELETE
-Content-Type: application/json
+Cache-Control: max-age=0, no-cache, must-revalidate
+Vary: Accept
+ETag: "1;-43840953"
+Content-Type: application/json; charset: utf-8
 Server: Mono-HTTPAPI/1.0
-Date: Sat, 08 Sep 2012 16:04:07 GMT
-Content-Length: 2312
+Date: Thu, 04 Apr 2013 11:00:04 GMT
+Content-Length: 2414
 Keep-Alive: timeout=15,max=100
 
-{ 
-  "title": "Event stream 'anewstream'",
-  "id": "http://127.0.0.1:2113/streams/anewstream",
-  "updated": "2012-09-08T08:14:08.348643Z",
+{
+  "title": "Event stream 'newstream'",
+  "id": "http://127.0.0.1:2113/streams/newstream",
+  "updated": "2013-04-04T07:59:40.089954Z",
   "author": {
     "name": "EventStore"
   },
+  "headOfStream": true,
+  "selfUrl": "http://127.0.0.1:2113/streams/newstream",
+  "eTag": "1;-43840953",
   "links": [
     {
-      "uri": "http://127.0.0.1:2113/streams/anewstream",
+      "uri": "http://127.0.0.1:2113/streams/newstream",
       "relation": "self"
     },
     {
-      "uri": "http://127.0.0.1:2113/streams/anewstream",
+      "uri": "http://127.0.0.1:2113/streams/newstream",
       "relation": "first"
     },
     {
-      "uri": "http://127.0.0.1:2113/streams/anewstream/range/0/20",
-      "relation": "prev"
+      "uri": "http://127.0.0.1:2113/streams/newstream/range/19/20",
+      "relation": "last"
     },
     {
-      "uri": "http://127.0.0.1:2113/streams/anewstream/range/20/20",
-      "relation": "next"
+      "uri": "http://127.0.0.1:2113/streams/newstream/range/21/20",
+      "relation": "previous"
     }
   ],
   "entries": [
     {
-      "title": "anewstream #1",
-      "id": "http://127.0.0.1:2113/streams/anewstream/1",
-      "updated": "2012-09-08T08:14:08.348643Z",
+      "title": "1@newstream",
+      "id": "http://127.0.0.1:2113/streams/newstream/1",
+      "updated": "2013-04-04T07:59:40.089954Z",
       "author": {
-       "name": "EventStore"
+        "name": "EventStore"
       },
-      "summary": "Entry #1",
+      "summary": "Type",
       "links": [
         {
-          "uri": "http://127.0.0.1:2113/streams/anewstream/1",
+          "uri": "http://127.0.0.1:2113/streams/newstream/1",
           "relation": "edit"
         },
         {
-          "uri": "http://127.0.0.1:2113/streams/anewstream/event/1?format=text",
+          "uri": "http://127.0.0.1:2113/streams/newstream/event/1?format=text",
           "type": "text/plain"
         },
         {
-          "uri": "http://127.0.0.1:2113/streams/anewstream/event/1?format=json",
+          "uri": "http://127.0.0.1:2113/streams/newstream/event/1?format=json",
           "relation": "alternate",
           "type": "application/json"
         },
         {
-          "uri": "http://127.0.0.1:2113/streams/anewstream/event/1?format=xml",
+          "uri": "http://127.0.0.1:2113/streams/newstream/event/1?format=xml",
           "relation": "alternate",
           "type": "text/xml"
         }
       ]
     },
     {
-      "title": "anewstream #0",
-      "id": "http://127.0.0.1:2113/streams/anewstream/0",
-      "updated": "2012-09-08T08:14:08.345651Z",
+      "title": "0@newstream",
+      "id": "http://127.0.0.1:2113/streams/newstream/0",
+      "updated": "2013-04-04T07:59:40.089928Z",
       "author": {
         "name": "EventStore"
       },
-      "summary": "Entry #0",
+      "summary": "$stream-created-implicit",
       "links": [
         {
-          "uri": "http://127.0.0.1:2113/streams/anewstream/0",
+          "uri": "http://127.0.0.1:2113/streams/newstream/0",
           "relation": "edit"
         },
         {
-          "uri": "http://127.0.0.1:2113/streams/anewstream/event/0?format=text",
+          "uri": "http://127.0.0.1:2113/streams/newstream/event/0?format=text",
           "type": "text/plain"
         },
         {
-          "uri": "http://127.0.0.1:2113/streams/anewstream/event/0?format=json",
+          "uri": "http://127.0.0.1:2113/streams/newstream/event/0?format=json",
           "relation": "alternate",
           "type": "application/json"
         },
         {
-          "uri": "http://127.0.0.1:2113/streams/anewstream/event/0?format=xml",
+          "uri": "http://127.0.0.1:2113/streams/newstream/event/0?format=xml",
           "relation": "alternate",
           "type": "text/xml"
         }
       ]
     }
   ]
-}
+
 ```
 
 Going along with this when posting content it listens to what you said it is. If for example you were to post new content with accept: json or ?format=json you must put your content in that format or else you will get an error. Consider the following:
