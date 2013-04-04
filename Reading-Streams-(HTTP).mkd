@@ -171,7 +171,7 @@ Keep-Alive: timeout=15,max=100
 
 
 
-Using the rel links in this response it is capable to walk through all of the events in the stream either by going to the "last" url and walking forward or by walking backwards from the "first" links.
+Using the rel links in this response it is capable to walk through all of the events in the stream either by going to the "last" url and walking forward or by walking backwards from the "first" link.
 
 If you go to the "last" rel link you will receive:
 
