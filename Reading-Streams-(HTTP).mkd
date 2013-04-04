@@ -90,7 +90,7 @@ Keep-Alive: timeout=15,max=100
 
 There some important bits to notice here. The Feed here has three items in it (0-2). The newest items are always first going to the oldest items. For each entry there are a series of links. These links are links to the events themselves. You can select which media type to get the events in by using the alternate rel links.
 
-If I wanted to get the events for this feed I would go to each entry and follow the link to the event. Yoiu can either select based on the alternate through media type or you can 
+If I wanted to get the events for this feed I would go to each entry and follow the link to the event. You can either select based on the alternate through media type or you can 
 
 #Feed Paging
 
@@ -114,17 +114,35 @@ While the simple example above is easy to look at, let's try an example with mor
 Going to the link http://127.0.0.1:2113/streams/account-28 will return us:
 
 ```html
-greg@ouroboros:~/src/EventStore.wiki$ curl http://127.0.0.1:2113/streams/accout-28
+ouro@ouroboros:~$ curl -v http://127.0.0.1:2113/streams/account-28
+GET /streams/account-28 HTTP/1.1
+User-Agent: curl/7.22.0 (x86_64-pc-linux-gnu) libcurl/7.22.0 OpenSSL/1.0.1 zlib/1.2.3.4 libidn/1.23 librtmp/2.3
+Host: 127.0.0.1:2113
+Accept: */*
+
+HTTP/1.1 200 OK
+Access-Control-Allow-Methods: DELETE, GET, POST, OPTIONS
+Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER
+Access-Control-Allow-Origin: *
+Cache-Control: max-age=0, no-cache, must-revalidate
+Vary: Accept
+ETag: "644;248368668"
+Content-Type: application/vnd.eventstore.atom+json; charset: utf-8
+Server: Mono-HTTPAPI/1.0
+Date: Thu, 04 Apr 2013 10:21:20 GMT
+Content-Length: 18093
+Keep-Alive: timeout=15,max=100
+
 {
   "title": "Event stream 'account-28'",
   "id": "http://127.0.0.1:2113/streams/account-28",
-  "updated": "2013-04-03T21:23:37.621416Z",
+  "updated": "2013-04-04T07:20:28.893907Z",
   "author": {
     "name": "EventStore"
   },
   "headOfStream": true,
   "selfUrl": "http://127.0.0.1:2113/streams/account-28",
-  "eTag": "635;-43840953",
+  "eTag": "644;-43840953",
   "links": [
     {
       "uri": "http://127.0.0.1:2113/streams/account-28",
@@ -139,21 +157,80 @@ greg@ouroboros:~/src/EventStore.wiki$ curl http://127.0.0.1:2113/streams/accout-
       "relation": "last"
     },
     {
-      "uri": "http://127.0.0.1:2113/streams/account-28/range/655/20",
+      "uri": "http://127.0.0.1:2113/streams/account-28/range/664/20",
       "relation": "previous"
     },
     {
-      "uri": "http://127.0.0.1:2113/streams/account-28/range/615/20",
+      "uri": "http://127.0.0.1:2113/streams/account-28/range/624/20",
       "relation": "next"
     }
   ],
-  "entries": [
-    { //snip
-    {
-  ]
+  "entries": <SNIP>
+
 ```
 
-Using the rel links in this response it is capable to walk through all of the events in the stream either by going to the "last" url and walking forward or by walking backwards from the "first" url.
+
+
+Using the rel links in this response it is capable to walk through all of the events in the stream either by going to the "last" url and walking forward or by walking backwards from the "first" or "last" rel links.
+
+If you go to the "last" rel link you will receive:
+
+```http
+curl -v http://127.0.0.1:2113/streams/account-28/range/19/20
+About to connect() to 127.0.0.1 port 2113 (#0)
+GET /streams/account-28/range/19/20 HTTP/1.1
+User-Agent: curl/7.22.0 (x86_64-pc-linux-gnu) libcurl/7.22.0 OpenSSL/1.0.1 zlib/1.2.3.4 libidn/1.23 librtmp/2.3
+Host: 127.0.0.1:2113
+Accept: */*
+ 
+HTTP/1.1 200 OK
+Access-Control-Allow-Methods: GET, OPTIONS
+Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER
+Access-Control-Allow-Origin: *
+Cache-Control: max-age=31536000, public
+Vary: Accept
+Content-Type: application/vnd.eventstore.atom+json; charset: utf-8
+Server: Mono-HTTPAPI/1.0
+Date: Thu, 04 Apr 2013 10:27:50 GMT
+Content-Length: 17784
+Keep-Alive: timeout=15,max=100
+ 
+{
+  "title": "Event stream 'account-28'",
+  "id": "http://127.0.0.1:2113/streams/account-28",
+  "updated": "2013-04-04T07:19:41.79168Z",
+  "author": {
+    "name": "EventStore"
+  },
+  "headOfStream": false,
+  "selfUrl": "http://127.0.0.1:2113/streams/account-28",
+  "links": [
+    {
+      "uri": "http://127.0.0.1:2113/streams/account-28",
+      "relation": "self"
+    },
+    {
+      "uri": "http://127.0.0.1:2113/streams/account-28",
+      "relation": "first"
+    },
+    {
+      "uri": "http://127.0.0.1:2113/streams/account-28/range/19/20",
+      "relation": "last"
+    },
+    {
+      "uri": "http://127.0.0.1:2113/streams/account-28/range/39/20",
+      "relation": "previous"
+    }
+  ],
+  "entries": [ <SNIP>
+
+```
+You would then follow its "previous" link until you got back to the head of the document. This is the general way of reading back a stream. It is also important to note that all links with the exception of the head link are fully cachable as seen in the http header Cache-Control: max-age=31536000, public. This is very important when discussing intermediaries and performance.
+
+It is also important to note that you should **never** bookmark links aside from the head of the stream resource. You should always be following links to get to things. We may in the future change how our internal linkings are working. If you bookmark things other than the head you will break in these scenarios.
+
+#Embedding Data into Stream
+
 
 #Deleted Stream
 
