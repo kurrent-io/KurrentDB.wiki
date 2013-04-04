@@ -10,7 +10,6 @@ http://msdn.microsoft.com/en-us/library/system.servicemodel.syndication.aspx
 
 ###PHP
 http://simplepie.org/ 
-
 http://www.phpclasses.org/package/4548-PHP-Parse-RSS-and-ATOM-feeds.html
 
 *Feel free to add more! its a wiki after all*
@@ -95,6 +94,66 @@ If I wanted to get the events for this feed I would go to each entry and follow 
 
 #Feed Paging
 
+The next thing towards understanding how to read a stream is understanding the first/last/previous/next links that are given within a stream. These links conform to http://www.w3.org/TR/1999/REC-html401-19991224/types.html#type-links. The basic idea is that the server will give you links so that you can walk through a stream.
+
+In the example above the server had returned as part of its result:
+
+```xml
+   <link href="http://127.0.0.1:2113/streams/newstream" rel="self" />
+   <link href="http://127.0.0.1:2113/streams/newstream" rel="first" />
+   <link href="http://127.0.0.1:2113/streams/newstream/range/19/20" rel="last" />
+   <link href="http://127.0.0.1:2113/streams/newstream/range/22/20" rel="previous" />
+```
+
+This is saying that there is not a next rel url. It is also saying that this url is the first link. When dealing with these urls there are two ways of reading the data in the stream. You can either go to the last link and then move forward following next or you can go to the first link and follow the previous links.
+
+When parsing an atom subscription the ids of events will always stay the same. This is important for figuring out when things are pointing to the same event.
+
+While the simple example above is easy to look at, let's try an example with more than a single page in it. If you want to do this yourself you can use the testclient that comes with event store and use the "VERIFY" command that will make some fake banking data. After running this command you should find many streams such as http://127.0.0.1:2113/streams/account-28 in the system.
+
+Going to the link http://127.0.0.1:2113/streams/account-28 will return us:
+
+```html
+greg@ouroboros:~/src/EventStore.wiki$ curl http://127.0.0.1:2113/streams/accout-28
+{
+  "title": "Event stream 'account-28'",
+  "id": "http://127.0.0.1:2113/streams/account-28",
+  "updated": "2013-04-03T21:23:37.621416Z",
+  "author": {
+    "name": "EventStore"
+  },
+  "headOfStream": true,
+  "selfUrl": "http://127.0.0.1:2113/streams/account-28",
+  "eTag": "635;-43840953",
+  "links": [
+    {
+      "uri": "http://127.0.0.1:2113/streams/account-28",
+      "relation": "self"
+    },
+    {
+      "uri": "http://127.0.0.1:2113/streams/account-28",
+      "relation": "first"
+    },
+    {
+      "uri": "http://127.0.0.1:2113/streams/account-28/range/19/20",
+      "relation": "last"
+    },
+    {
+      "uri": "http://127.0.0.1:2113/streams/account-28/range/655/20",
+      "relation": "previous"
+    },
+    {
+      "uri": "http://127.0.0.1:2113/streams/account-28/range/615/20",
+      "relation": "next"
+    }
+  ],
+  "entries": [
+    { //snip
+    {
+  ]
+```
+
+Using the rel links in this response it is capable to walk through all of the events in the stream either by going to the "last" url and walking forward or by walking backwards from the "first" url.
 
 #Deleted Stream
 
