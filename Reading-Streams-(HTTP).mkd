@@ -231,6 +231,63 @@ It is also important to note that all links with the exception of the head link 
 
 It is also important to note that you should **never** bookmark links aside from the head of the stream resource. You should always be following links to get to things. We may in the future change how our internal linkings are working. If you bookmark things other than the head you will break in these scenarios.
 
+
+#Conditional Gets
+
+The head link also supports conditional gets through the use of ETAGS. The use of ETAGS is a well known HTTP construct described http://en.wikipedia.org/wiki/HTTP_ETag. The basic idea is that you can include the ETAG of your last request and issue a conditional get to the server. If nothing has changed it will not return the full feed. As an example consider we make the request:
+
+```http
+}greg@ouroboros:~/src/EventStore.wiki$  curl -v http://127.0.0.1:2113/streams/newstream
+GET /streams/newstream HTTP/1.1
+User-Agent: curl/7.22.0 (x86_64-pc-linux-gnu) libcurl/7.22.0 OpenSSL/1.0.1 zlib/1.2.3.4 libidn/1.23 librtmp/2.3
+Host: 127.0.0.1:2113
+Accept: */*
+If-None-Match: "2;-43840953"
+
+HTTP/1.1 200 OK
+Access-Control-Allow-Methods: DELETE, GET, POST, OPTIONS
+Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER
+Access-Control-Allow-Origin: *
+Cache-Control: max-age=0, no-cache, must-revalidate
+Vary: Accept
+ETag: "2;248368668"
+Content-Type: application/vnd.eventstore.atom+json; charset: utf-8
+Server: Mono-HTTPAPI/1.0
+Date: Wed, 03 Apr 2013 21:33:00 GMT
+Content-Length: 3248
+Keep-Alive: timeout=15,max=100
+
+//clipped
+```
+
+The server has told us in the headers that the ETag for this content is ETag: "2;248368668". We can use this in our next request if we are polling the stream for changes. We will put it in the header If-None-Match. This tells the server to check if the response will be the one we already know. 
+
+```http
+greg@ouroboros:~/src/EventStore.wiki$  curl -v --header 'If-None-Match: "2;248368668"' http://127.0.0.1:2113/streams/newstream
+GET /streams/newstream HTTP/1.1
+User-Agent: curl/7.22.0 (x86_64-pc-linux-gnu) libcurl/7.22.0 OpenSSL/1.0.1 zlib/1.2.3.4 libidn/1.23 librtmp/2.3
+Host: 127.0.0.1:2113
+Accept: */*
+If-None-Match: ""2;248368668"
+
+HTTP/1.1 304 Not Modified
+Access-Control-Allow-Methods: DELETE, GET, POST, OPTIONS
+Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER
+Access-Control-Allow-Origin: *
+Content-Type: ; charset: utf-8
+Server: Mono-HTTPAPI/1.0
+Date: Wed, 03 Apr 2013 21:33:25 GMT
+Content-Length: 0
+Keep-Alive: timeout=15,max=100
+
+
+```
+
+When we do the conditional GET we will be returned a 304 not modified. If however the tags have changed it will be returned as normal. This can optimize not sending large streams over the wire if there have not been changes to the stream.
+
+*Etags are created using the version of the stream and the media type you are reading the stream in. You can NOT take an etag from a stream in one media type and use it with another media type.*
+
+
 #Embedding Data into Stream
 
 Up until now the feeds that have come down have contained links that point back to the actual event data. This is normally a preferable mechanism for a few reasons. The first is that they can be in a different media type and can be negotiated separately than the feed itself. They can also be cached separately from the feed and can be pointed to by many feeds (if you use a linkTo() in projections this is actually what happens in your atom feeds). You can however also tell the atom feeds to embed your events into the stream as opposed to providing links.
@@ -508,58 +565,3 @@ Date: Wed, 03 Apr 2013 17:25:04 GMT
 Content-Length: 0
 Keep-Alive: timeout=15,max=100
 ```
-
-#Conditional Gets
-
-The head link also supports conditional gets through the use of ETAGS. The use of ETAGS is a well known HTTP construct described http://en.wikipedia.org/wiki/HTTP_ETag. The basic idea is that you can include the ETAG of your last request and issue a conditional get to the server. If nothing has changed it will not return the full feed. As an example consider we make the request:
-
-```http
-}greg@ouroboros:~/src/EventStore.wiki$  curl -v http://127.0.0.1:2113/streams/newstream
-GET /streams/newstream HTTP/1.1
-User-Agent: curl/7.22.0 (x86_64-pc-linux-gnu) libcurl/7.22.0 OpenSSL/1.0.1 zlib/1.2.3.4 libidn/1.23 librtmp/2.3
-Host: 127.0.0.1:2113
-Accept: */*
-If-None-Match: "2;-43840953"
-
-HTTP/1.1 200 OK
-Access-Control-Allow-Methods: DELETE, GET, POST, OPTIONS
-Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER
-Access-Control-Allow-Origin: *
-Cache-Control: max-age=0, no-cache, must-revalidate
-Vary: Accept
-ETag: "2;248368668"
-Content-Type: application/vnd.eventstore.atom+json; charset: utf-8
-Server: Mono-HTTPAPI/1.0
-Date: Wed, 03 Apr 2013 21:33:00 GMT
-Content-Length: 3248
-Keep-Alive: timeout=15,max=100
-
-//clipped
-```
-
-The server has told us in the headers that the ETag for this content is ETag: "2;248368668". We can use this in our next request if we are polling the stream for changes. We will put it in the header If-None-Match. This tells the server to check if the response will be the one we already know. 
-
-```http
-greg@ouroboros:~/src/EventStore.wiki$  curl -v --header 'If-None-Match: "2;248368668"' http://127.0.0.1:2113/streams/newstream
-GET /streams/newstream HTTP/1.1
-User-Agent: curl/7.22.0 (x86_64-pc-linux-gnu) libcurl/7.22.0 OpenSSL/1.0.1 zlib/1.2.3.4 libidn/1.23 librtmp/2.3
-Host: 127.0.0.1:2113
-Accept: */*
-If-None-Match: ""2;248368668"
-
-HTTP/1.1 304 Not Modified
-Access-Control-Allow-Methods: DELETE, GET, POST, OPTIONS
-Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER
-Access-Control-Allow-Origin: *
-Content-Type: ; charset: utf-8
-Server: Mono-HTTPAPI/1.0
-Date: Wed, 03 Apr 2013 21:33:25 GMT
-Content-Length: 0
-Keep-Alive: timeout=15,max=100
-
-
-```
-
-When we do the conditional GET we will be returned a 304 not modified. If however the tags have changed it will be returned as normal. This can optimize not sending large streams over the wire if there have not been changes to the stream.
-
-*Etags are created using the version of the stream and the media type you are reading the stream in. You can NOT take an etag from a stream in one media type and use it with another media type.*
