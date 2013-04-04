@@ -109,23 +109,22 @@ This can be seen in the following post body that would insert two events.
 
 ```json
 {
-	"CorrelationId" : "0f7fac5b-d9cb-469f-a167-70867728950e",
-	"ExpectedVersion" : "3",
-	"Events" : [
-			{
-				"EventId" : "0f9fad5b-d9cb-469f-a165-70867728951e",
-   				"EventType" : "Type",
-				"Data" : { "Foo" : "Bar" },
-				"Metadata" : { "Something" : "AValue"}
-			},
-			{
-				"EventId" : "0f9A3243-d89b-413f-321e-71236327811a",
-   				"EventType" : "Type2",
-				"Data" : { "Foo2" : "Bar2" },
-				"Metadata" : { "Something" : "AValue"}
-			}
-
-		   ]
+  "CorrelationId" : "0f7fac5b-d9cb-469f-a167-70867728950e",
+  "ExpectedVersion" : "3",
+  "Events" : [
+    {
+      "EventId" : "0f9fad5b-d9cb-469f-a165-70867728951e",
+      "EventType" : "Type",
+      "Data" : { "Foo" : "Bar" },
+      "Metadata" : { "Something" : "AValue"}
+    },
+    {
+      "EventId" : "0f9A3243-d89b-413f-321e-71236327811a",
+      "EventType" : "Type2",
+      "Data" : { "Foo2" : "Bar2" },
+      "Metadata" : { "Something" : "AValue"}
+    }
+  ]
 }
 ```
 
