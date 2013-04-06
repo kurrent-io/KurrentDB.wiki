@@ -21,6 +21,7 @@ The latest build of the .NET Client API is available as a package named [EventSt
 - [Reserved Names](wiki/Reserved-Names)
 - [Optimistic Concurrency & Idempotence](wiki/Optimistic-Concurrency-&-Idempotence)
 - [Client Error Handling](wiki/Client-Error-Handling)
+- [Which API to Use?] (wiki/WhichAPI)
 
 ###HTTP API
 

@@ -1,0 +1,26 @@
+There are multiple ways of interacting with your Event Store. This document aims at describing them briefly and helping you to choose which one may be best for your scenario.
+
+###TCP
+
+A low level protocol is offered in the form of an asynchronous TCP protocol that exchanges protobuf objects. At present this protocol only had adapters in .NET and node.js though more adapters are being written for other platforms including the JVM.
+
+###HTTP
+
+One of the interfaces is HTTP based. In particular it is based upon the AtomPub protocol http://tools.ietf.org/html/rfc5023. This protocol as it operates over HTTP will be less efficient than the TCP protocol (seemingly!) but it can easily be supported in nearly any environment.
+
+
+###Which to use?
+
+There are many factors that go into the choice of which of the protocols (TCP vs HTTP) that you want to use both have their strengths and weaknesses.
+
+TCP will be faster. Especially for subscribers as the events will be pushed to the subscriber where as with Atom the subscribers will poll the head of the atom feed to check if new events are available. The difference here is likely 2-3 orders of magnitude (sub 10ms vs seconds).
+
+When discussing performance of writes the numbers seen locally on an appliance are also drastically in favor of TCP. As of writing the appliance can handle about 2000 writes/second over http or 15,000-20,000/second over TCP! This is not a small difference and is one that you should consider if you need to be in a high performance environment.
+
+AtomPub is however far more scalable for large numbers of subscribers. This is due to the ability to use intermediary caching with atom feeds. Most uris handed out by the event store point to immutable data and are infinitely cachable. As such on a replay of a projection likely much of the data will be coming off the local cache or an intermediary cache. This can also lead suprisingly to lower network traffic being used.
+
+AtomPub will also tend to operate better in a large heterogenous environment where you have many callers from many different platforms. This is especially true if you have to integrate with many teams/external vendors. Atom is an industry standard and well documented protocol that you can point them to where as the TCP protocol is a custom protocol they would need to understand. 
+
+There is also a ton of existing tooling for Atom in existence in many platforms including the ability to do things like view feeds in other tools. None of this tooling exists at this point for the analyzing of traffic with the TCP protocol.
+
+In general our recommendation would be to use AtomPub as your primary protocol unless you have low subscriber SLAs or need higher throughput on reads and writes than Atom can offer. This is largely due to the openess and ease of use of the Atom protocol. Very often in integration scenarios there ideas are more important than raw performance.
