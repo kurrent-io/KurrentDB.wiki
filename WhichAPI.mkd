@@ -2,7 +2,7 @@ There are multiple ways of interacting with your Event Store. This document aims
 
 ###TCP
 
-A low level protocol is offered in the form of an asynchronous TCP protocol that exchanges protobuf objects. At present this protocol only had adapters in .NET and node.js though more adapters are being written for other platforms including the JVM.
+A low level protocol is offered in the form of an asynchronous TCP protocol that exchanges protobuf objects. At present this protocol only has adapters in .NET and node.js though more adapters are being written for other platforms including the JVM.
 
 ###HTTP
 
