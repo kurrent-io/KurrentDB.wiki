@@ -10,7 +10,7 @@ The latest build of the .NET Client API is available as a package named [EventSt
 
 ###Introduction
 
-- [What is an Event Store?](wiki/What-is-an-Event-Store%3F)
+- [Event Sourcing Basics](wiki/Event-Sourcing-Basics)
 - [Running the Event Store](wiki/Running-the-Event-Store)
 	- [Windows / .NET](wiki/Running-the-Event-Store#on-windows-and-net)
 	- [Linux / Mono](wiki/Running-the-Event-Store#on-linux-and-mono)
