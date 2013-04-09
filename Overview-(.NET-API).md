@@ -10,6 +10,20 @@ All operations are handled fully asynchronously, returning either a Task or a Ta
 
 To get maximum performance from the connection, it is recommended that it be used asynchronously.
 
+###Creating a connection
+
+A new connection can be created using the following static methods on the EventStoreConnection class:
+
+- <code>public static EventStoreConnection Create()</code>
+- <code>public static EventStoreConnection Create(ConnectionSettings settings)</code>
+
+Before use, the instance must be connected to a server using one of:
+
+- <code>public void Connect(IPEndPoint tcpEndPoint)</code>
+- <code>public Task ConnectAsync(IPEndPoint tcpEndPoint)</code>
+
+In both cases, an IPEndPoint is passed as a parameter in order to specify the IP address and port of the server.
+
 ###ConnectionSettings
 
 The settings for the EventStoreConnection are specified via a builder.
