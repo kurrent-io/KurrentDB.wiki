@@ -276,3 +276,5 @@ These functions are then chained over the event stream resulting at the end with
  [4]: img/replaying-without-snapshot.png "An event stream"
  [5]: img/replaying-with-snapshot.png "An event stream with embedded snapshot"
  [6]: http://en.wikipedia.org/wiki/Fold_%28higher-order_function%29
+
+![Google analytics pixel](https://gaproxy-1.apphb.com/UA-40176181-1/Wiki/Event-Sourcing-Basics/)
