@@ -82,3 +82,4 @@ The parameters are:
 
 - <code>bool **resolveLinkTos**</code> - Determines whether or not any link events encountered in the stream will be resolved. See the discussion on [Resolved Events](wiki/NET-ResolvedEvents) for more information on this.
 
+![Google analytics pixel](https://gaproxy-1.apphb.com/UA-40176181-1/Wiki/Reading-Streams-NET-API)
