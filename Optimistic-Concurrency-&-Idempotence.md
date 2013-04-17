@@ -47,3 +47,5 @@ The idempotence check will yield one of three results:
 - **None of the events were previously committed** - the events will be written and the write will be acknowledged.
 
 - **Some of the events were previously committed** - this is considered a bad request. If the write contains the same events as a previous request, either all or none of the events should have been previously committed. This currently surfaces as a <code>WrongExpectedVersionException</code>.
+
+![Google analytics pixel](https://gaproxy-1.apphb.com/UA-40176181-1/Wiki/Optimistic-Concurrency-Idempotence)
