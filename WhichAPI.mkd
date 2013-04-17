@@ -24,3 +24,5 @@ AtomPub will also tend to operate better in a large heterogenous environment whe
 There is also a ton of existing tooling for Atom in existence in many platforms including the ability to do things like view feeds in other tools. None of this tooling exists at this point for the analyzing of traffic with the TCP protocol.
 
 In general our recommendation would be to use AtomPub as your primary protocol unless you have low subscriber SLAs or need higher throughput on reads and writes than Atom can offer. This is largely due to the openess and ease of use of the Atom protocol. Very often in integration scenarios there ideas are more important than raw performance.
+
+![Google analytics pixel](https://gaproxy-1.apphb.com/UA-40176181-1/Wiki/Which-API)
