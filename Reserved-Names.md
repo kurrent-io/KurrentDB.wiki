@@ -45,3 +45,5 @@ The following names **must not** be used as stream names, as they are reserved f
 - <code>$errors</code> - reserved, error messages from the system will appear here
 
 - <code>$stats-[endpoint]</code> - reserved, statistics of the system will appear here
+
+![Google analytics pixel](https://gaproxy-1.apphb.com/UA-40176181-1/Wiki/Reserved-Names)
