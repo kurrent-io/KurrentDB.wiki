@@ -84,3 +84,5 @@ There is also a [video of Greg Young's "In The Brain" session](http://skillsmatt
 - [Ensuring Writes](http://geteventstore.com/blog/20130301/ensuring-writes-multi-node-replication/) - describes how writing works in our commercial highly available product.
 - [The Cost of Creating a Stream](http://geteventstore.com/blog/20130210/the-cost-of-creating-a-stream/)
 - [Various Hash Implementations (BSD Licensed!)](http://geteventstore.com/blog/20120921/a-useful-piece-of-code-1/)
+
+![Google analytics pixel](https://gaproxy-1.apphb.com/UA-40176181-1/Wiki/Home/)

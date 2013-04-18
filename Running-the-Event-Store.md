@@ -112,3 +112,5 @@ The Event Store has an HTTP interface - consequently the identity under which yo
 ###On Linux and Mono
 
 Event Store runs well only on our patched version of Mono. See the build instructions for further information on this.
+
+![Google analytics pixel](https://gaproxy-1.apphb.com/UA-40176181-1/Wiki/Running-the-Event-Store/)

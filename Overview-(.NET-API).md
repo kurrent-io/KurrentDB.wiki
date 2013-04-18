@@ -102,3 +102,5 @@ The settings for the EventStoreConnection are specified via a builder.
 <td><code>.OnReconnecting(Action<EventStoreConnection> handler)</code></td>
 <td>Sets callback for when reconnection attempt is made.</td>
 </tr></table>
+
+![Google analytics pixel](https://gaproxy-1.apphb.com/UA-40176181-1/Wiki/Overview-NET-API)

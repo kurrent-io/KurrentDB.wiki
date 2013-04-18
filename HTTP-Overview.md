@@ -372,3 +372,5 @@ Keep-Alive: timeout=15,max=100
 ###Batching
 
 It is possible to post multiple items into a stream using a single request. Events posted in the same request are treated transactionally. The way to do this is to provide multiple entries for events/metadata. It is assumed that all events should be written in the order they are given.
+
+![Google analytics pixel](https://gaproxy-1.apphb.com/UA-40176181-1/Wiki/Http-Overview)

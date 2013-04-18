@@ -27,7 +27,7 @@ simple-event.txt:
 Then posting this data to the /streams/newstream resource will result in the stream being created.
 
 ```http
-ouro@ouroboros:~$ curl -i -d @/home/ouro/Downloads/simpleevent.txt "http://127.0.0.1:2113/streams/newstream" -H "Content-Type:text/json"
+ouro@ouroboros:~$ curl -i -d @/home/ouro/Downloads/simpleevent.txt "http://127.0.0.1:2113/streams/newstream" -H "Content-Type:application/json"
 HTTP/1.1 201 Created
 Access-Control-Allow-Origin: *
 Access-Control-Allow-Methods: POST, GET, PUT, DELETE
@@ -99,3 +99,5 @@ Example response:
 	Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER
 	Access-Control-Allow-Origin: *
 	Date: Mon, 18 Mar 2013 14:32:35 GMT
+
+![Google analytics pixel](https://gaproxy-1.apphb.com/UA-40176181-1/Wiki/Creating-A-Stream-HTTP)

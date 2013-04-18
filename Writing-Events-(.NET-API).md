@@ -71,3 +71,5 @@ The parameters are:
 - <code>int **expectedVersion**</code> - the version at which we currently expect the stream to be in order that an optimistic concurrency check can be performed. This should either be a positive integer, or one of the constants <code>ExpectedVersion.NoStream</code>, <code>ExpectedVersion.EmptyStream</code>, or to disable the check, <code>ExpectedVersion.Any</code>. See [here](wiki/Optimistic-Concurrency-&-Idempotence) for a broader discussion of this.
 
 - <code>IEnumerable&lt;EventData&gt; **events**</code> - the events to append. There is also an overload of each method which takes the events as a <code>params</code> array.
+
+![Google analytics pixel](https://gaproxy-1.apphb.com/UA-40176181-1/Wiki/Writing-Events-NET-API)
