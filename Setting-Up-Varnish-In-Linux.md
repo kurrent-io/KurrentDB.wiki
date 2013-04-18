@@ -2,7 +2,7 @@ This document provides a brief guide on how to install the Event Store with varn
 
 The Event Store makes heavy use of caching for many items if not being secured. A reverse proxy can dramatically speed up the Event Store. 
 
-A reverse proxy can also be used to limit access to the Event Store without breaking http caching (authenticate to the proxy not to the Event Store itself). Since the Event Store is running http only on the loopback adapter users must enter through the reverse proxy to reach the Event Store.
+A reverse proxy can also be used to limit access to the Event Store without breaking http caching (authenticate to the proxy not to the Event Store itself). Since the Event Store is running http only on the loopback adapter users must enter through the reverse proxy to reach the Event Store. https://gist.github.com/benclark/2695148 contains a more configured varnish config that includes basic authentication as well as some other niceties such as putting headers on for hits/misses). 
 
 The first thing that we will need to do is to install varnish
 
