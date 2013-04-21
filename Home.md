@@ -30,6 +30,7 @@ The latest build of the .NET Client API is available as a package named [EventSt
 - [Writing to a stream](wiki/Writing-to-a-Stream-%28HTTP%29)
 - [Reading streams] (wiki/Reading-Streams-%28HTTP%29)
 - [Deleting a stream](wiki/Deleting-a-Stream-%28HTTP%29)
+- [Architecture Setup] (wiki/Architecture-Setup-%28HTTP%29)
 - [Setting up SSL in Linux] (wiki/Setting-Up-SSL-In-Linux)
 - [Setting up SSL in Windows] (wiki/Setting-Up-SSL-In-Windows)
 - [Setting up Varnish in Linux] (wiki/Setting-Up-Varnish-In-Linux)
