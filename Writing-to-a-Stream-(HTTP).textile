@@ -1,5 +1,3 @@
-#Writing to a stream
-
 Writing to a stream over http is simply a POST to the resource of the stream. If the stream does not exist then the stream will be implicitly created.
 
 Posts to the stream must be of the following form.
