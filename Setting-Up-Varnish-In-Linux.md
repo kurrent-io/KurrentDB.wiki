@@ -44,3 +44,5 @@ backend default {
 ```
 
 Now you would sudo service varnish restart to restart varnish and you should be up and running with a reverse proxy. If you want to check out the status of varnish you can check with varnishstat from the command line.
+
+![Google analytics pixel](https://gaproxy-1.apphb.com/UA-40176181-1/SettingUpVarnish)

@@ -23,3 +23,6 @@ As the Event Store itself is handling all security requests it will have all inf
 #Hybrid Options
 
 Even if using a reserse proxy in a trusted solution like above you can support external authentication from the Event Store itself.
+
+
+![Google analytics pixel](https://gaproxy-1.apphb.com/UA-40176181-1/ArchitectureSetup)
