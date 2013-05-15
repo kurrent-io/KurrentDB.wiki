@@ -38,11 +38,9 @@ The latest build of the .NET Client API is available as a package named [EventSt
 ###.NET API
 
 - [Overview](wiki/Overview-%28.NET-API%29)
-- Creating a stream
 - [Writing to a stream](wiki/Writing-Events-%28.NET-API%29)
 - [Reading streams](wiki/Reading-Streams-%28.NET-API%29)
-- Deleting a stream
-- Subscriptions
+- [Subscriptions](wiki/Subscriptions-%28.NET-API%29)
 - Implementing a repository
 
 ###Projections
@@ -89,6 +87,7 @@ The following blog posts talk about the Event Store and may be useful for featur
 - [Part 10 - Projections from multiple streams](http://codeofrob.com/entries/evented-github-adventure---crossing-the-streams-to-gain-real-insights.html)
 - [Part 11 - Temporal averages](http://codeofrob.com/entries/evented-github-adventure---temporal-averages.html)
 - [Part 12 - (Aside) Database storage and backing up](http://codeofrob.com/entries/evented-github-adventure---database-storage-and-backing-up.html)
+- [Part 13 - Sentiment analysis of github commits](http://codeofrob.com/entries/evented-github-adventure---sentiment-analysis-of-github-commits.html)
 
 There is also a [video of Greg Young's "In The Brain" session](http://skillsmatter.com/podcast/design-architecture/event-store-as-a-read-model) recorded at SkillsMatter in London about using projections for Complex Event Processing.
 
