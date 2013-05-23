@@ -14,7 +14,7 @@ On Windows and .NET:
 
 On Linux and Mono:
 
-<pre>$ mono EventStore.SingleNode.exe --db ./ESData --run-projections</pre>
+<pre>$ mono-sgen EventStore.SingleNode.exe --db ./ESData --run-projections</pre>
 
 ###Longer version
 
