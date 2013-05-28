@@ -8,7 +8,7 @@ The Event Store runs as a server, to which many clients can connect either over 
 
 A typical command line for starting the Event Store is:
 
-On Windows and .NET:
+On Windows and .NET (from an account with permission to listen for HTTP traffic):
 
 <pre>c:\EventStore> EventStore.SingleNode.exe --db .\ESData --run-projections</pre>
 
@@ -108,6 +108,16 @@ The following command line parameters can be passed to <code>EventStore.SingleNo
 ###On Windows and .NET
 
 The Event Store has an HTTP interface - consequently the identity under which you want to run the Event Store must be configured have permission to listen to incoming HTTP requests, as detailed [here](http://msdn.microsoft.com/en-us/library/ms733768.aspx).
+
+In order to configure an account with permission to listen for incoming HTTP
+requests, you can execute the following in PowerShell or CMD running as
+administrator (replace `DOMAIN\username` with the actual account, and the port number if not running on the default of 2113)
+
+```
+netsh http add urlacl url=http://+:2113/ user=DOMAIN\username
+```
+
+Also but the port may need to be opened on the machine or corporate firewall to allow access to the service.
 
 ###On Linux and Mono
 
