@@ -6,7 +6,55 @@ The metadata stored with the stream is stored internally as json. All of the met
 
 #Reading Stream Metadata
 
-To read the metadata a GET to the attached metadata resource should be used. The resource is http://domain.com/streams/metadata if you do a get to this resource you will be returned the metadata for the associated stream.
+To read the metadata a GET to the attached metadata resource should be used. The resource is http://domain.com/streams/metadata if you do a get to this resource you will be returned the metadata for the associated stream. In general however you should not access metadata by bookmarking it however. If you access the main stream feed of a stream there is a rel link that tells you where the metadata lives. While it is possible to bookmark the link on your own it is highly not recommended and you should use the rel link as we retain the ability to change our internal link structures without breaking your client.
+
+```http
+ouro@ouroboros:>curl -i http://127.0.0.1:2113/streams/$users --user admin:changeit
+HTTP/1.1 200 OK
+Cache-Control: max-age=0, no-cache, must-revalidate
+Content-Length: 1267
+Content-Type: application/vnd.eventstore.atom+json; charset: utf-8
+ETag: "0;-2060438500"
+Vary: Accept
+Server: Microsoft-HTTPAPI/2.0
+Access-Control-Allow-Methods: POST, DELETE, GET, OPTIONS
+Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER
+Access-Control-Allow-Origin: *
+Date: Sun, 16 Jun 2013 15:08:49 GMT
+
+{
+  "title": "Event stream '$users'",
+  "id": "http://127.0.0.1:2113/streams/%24users",
+  "updated": "2013-06-16T15:08:47.5245306Z",
+  "author": {
+    "name": "EventStore"
+  },
+  "links": [
+    {
+      "uri": "http://127.0.0.1:2113/streams/%24users",
+      "relation": "self"
+    },
+    {
+      "uri": "http://127.0.0.1:2113/streams/%24users/head/backward/20",
+      "relation": "first"
+    },
+    {
+      "uri": "http://127.0.0.1:2113/streams/%24users/0/forward/20",
+      "relation": "last"
+    },
+    {
+      "uri": "http://127.0.0.1:2113/streams/%24users/1/forward/20",
+      "relation": "previous"
+    },
+    {
+      "uri": "http://127.0.0.1:2113/streams/%24users/metadata",
+      "relation": "metadata"
+    }
+  ],
+
+```
+
+Once you have the URI of the metadata, a simple get will get the metadata associated with the stream.
 
 ```http
 ouro@ouroboros:> curl -i http://127.0.0.1:2113/streams/$users/metadata --user admin:chang
