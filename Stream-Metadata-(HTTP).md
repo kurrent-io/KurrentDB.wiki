@@ -6,7 +6,7 @@ The metadata stored with the stream is stored internally as json. All of the met
 
 #Reading Stream Metadata
 
-To read the metadata a GET to the attached metadata resource should be used. The resource is http://domain.com/streams/metadata if you do a get to this resource you will be returned the metadata for the associated stream. In general however you should not access metadata by bookmarking it however. If you access the main stream feed of a stream there is a rel link that tells you where the metadata lives. While it is possible to bookmark the link on your own it is highly not recommended and you should use the rel link as we retain the ability to change our internal link structures without breaking your client.
+To read the metadata a GET to the attached metadata resource should be used. The resource is http://domain.com/streams/metadata if you do a get to this resource you will be returned the metadata for the associated stream. In general however you should not access metadata by bookmarking it. If you access the main stream feed of a stream there is a rel link that tells you where the metadata lives. While it is possible to bookmark the link on your own it is highly not recommended and you should use the rel link as we retain the ability to change our internal link structures without breaking your client.
 
 ```http
 ouro@ouroboros:>curl -i http://127.0.0.1:2113/streams/$users --user admin:changeit
