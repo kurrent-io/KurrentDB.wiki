@@ -57,4 +57,4 @@ writes than Atom can offer.** This is largely due to the open nature and ease of
 use of the Atom protocol. Very often in integration scenarios these are more
 important than raw performance.
 
-[Google analytics pixel](https://gaproxy-1.apphb.com/UA-40176181-1/Wiki/Which-API)
+![Google analytics pixel](https://gaproxy-1.apphb.com/UA-40176181-1/Wiki/Which-API)
