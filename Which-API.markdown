@@ -21,7 +21,7 @@ any environment.
 There are many factors that go into the choice of which of the protocols (TCP
 vs HTTP) that you want to use - both have their strengths and weaknesses.
 
-- *TCP will be faster.* This especially applies to subscribers, as events will
+- **TCP will be faster.** This especially applies to subscribers, as events will
   be pushed to the subscriber, whereas with Atom the subscribers will poll the
   head of the atom feed to check if new events are available. The difference
   here is can be as high as 2-3 orders of magnitude (sub-10ms for TCP vs
@@ -33,7 +33,7 @@ vs HTTP) that you want to use - both have their strengths and weaknesses.
   to 15,000-20,000/second over TCP! If you are in a high-performance environment,
   this might be a deciding factor.
 
-- *AtomPub is more scalable for large numbers of subscribers.* This is due to
+- **AtomPub is more scalable for large numbers of subscribers.** This is due to
   the ability to use intermediary caching with Atom feeds. Most URIs handed out
   by the Event Store point to immutable data and are therefore infinitely
   cachable. Therefore, on a replay of a projection much of the data required is
@@ -51,9 +51,9 @@ vs HTTP) that you want to use - both have their strengths and weaknesses.
    readers (e.g. Fiddler). None of this tooling exists at this point for the
    analyzing of traffic with the TCP protocol.
 
-*In general our recommendation would be to use AtomPub as your primary protocol
+**In general our recommendation would be to use AtomPub as your primary protocol
 unless you have low subscriber SLAs or need higher throughput on reads and
-writes than Atom can offer.* This is largely due to the open nature and ease of
+writes than Atom can offer.** This is largely due to the open nature and ease of
 use of the Atom protocol. Very often in integration scenarios these are more
 important than raw performance.
 
