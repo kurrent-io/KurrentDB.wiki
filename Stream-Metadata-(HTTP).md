@@ -1,15 +1,29 @@
 Reading and Writing Stream Metadata over HTTP
 
-Every stream in the Event Store has metadata associated with it. Internally the stream metadata includes such information as the ACL of that stream as well as the maxlength/maxage for that stream. Client code can also put information into stream metadata for use with projections or for use through the client api. 
+Every stream in the Event Store has metadata associated with it. Internally,
+the metadata includes such information as the ACL of the stream and the maximum
+count and age for the events in the stream. Client code can also put
+information into stream metadata for use with projections or through the client
+API. 
 
-The metadata stored with the stream is stored internally as json. All of the metadata can be accessed over the HTTP restful APIs. 
+Stream metadata is stored internally as JSON, and can be accessed over the HTTP
+APIs. 
 
 #Reading Stream Metadata
 
-To read the metadata a GET to the attached metadata resource should be used. The resource is http://domain.com/streams/metadata if you do a get to this resource you will be returned the metadata for the associated stream. In general however you should not access metadata by bookmarking it. If you access the main stream feed of a stream there is a rel link that tells you where the metadata lives. While it is possible to bookmark the link on your own it is highly not recommended and you should use the rel link as we retain the ability to change our internal link structures without breaking your client.
+To read the metadata, a `GET` request is issued to the attached metadata
+resource, which is currently of the form:
+
+`http://{eventstore}/streams/{stream-name}/metadata`
+
+However, you should not access metadata by constructing this URL yourself, as
+the right to change the resource address is reserved. Instead, you should
+follow the link for from the stream itself, which will enable your client to
+tolerate future changes to the addressing structure without breaking.
+
+`ouro@ouroboros:>curl -i http://127.0.0.1:2113/streams/$users --user admin:changeit`
 
 ```http
-ouro@ouroboros:>curl -i http://127.0.0.1:2113/streams/$users --user admin:changeit
 HTTP/1.1 200 OK
 Cache-Control: max-age=0, no-cache, must-revalidate
 Content-Length: 1267
@@ -51,14 +65,15 @@ Date: Sun, 16 Jun 2013 15:08:49 GMT
       "relation": "metadata"
     }
   ],
-
+...
 ```
 
-Once you have the URI of the metadata, a simple get will get the metadata associated with the stream.
+Once you have the URI of the metadata stream, a `GET` request will retrieve the
+metadata:
+
+`ouro@ouroboros:> curl -i http://127.0.0.1:2113/streams/$users/metadata --user admin:changeit`
 
 ```http
-ouro@ouroboros:> curl -i http://127.0.0.1:2113/streams/$users/metadata --user admin:chang
-eit
 HTTP/1.1 200 OK
 Cache-Control: max-age=31536000, public
 Content-Length: 652
@@ -101,10 +116,13 @@ Date: Sun, 16 Jun 2013 13:18:29 GMT
 }
 ```
 
-Note that reading metadata may require that you pass credentials if you have security enabled. If you do not pass credentials and they are required you will receive a 401 unauthorized.
+Note that reading metadata may require that you pass credentials if you have
+security enabled, as in the examples above. If you do not pass credentials and
+they are required you will receive a 401 Unauthorized response.
+
+`ouro@ouroboros:> curl -i http://127.0.0.1:2113/streams/$users/metadata`
 
 ```http
-ouro@ouroboros:> curl -i http://127.0.0.1:2113/streams/$users/metadata
 HTTP/1.1 401 Unauthorized
 Content-Length: 0
 Content-Type: text/plain; charset: utf-8
@@ -117,27 +135,37 @@ Date: Sun, 16 Jun 2013 13:20:22 GMT
 ```
 
 #Writing Metadata
-To update metadata for a stream just post back to the {stream}/metadata resource. This will replace the metadata of the stream with the information posted.
 
+To update the metadata for a stream, a `POST` should be made to the metadata
+resource. This will replace the current metadata with the information posted.
+
+metadata.txt
 ```json
-content of data.txt
-  [
+[
     {
-      "eventId": "7c314750-05e1-439f-b2eb-f5b0e019be72",
-      "eventType": "$user-updated",
-      "data": {
-                "readRole": "$all",
-                "metaReadRole": "$all" 
-            }
+        "eventId": "7c314750-05e1-439f-b2eb-f5b0e019be72",
+        "eventType": "$user-updated",
+        "data": {
+            "readRole": "$all",
+            "metaReadRole": "$all" 
+        }
     }
-  ]
+]
 ```
 
-Then this information can be posted to the stream. You can of course add your own information to stream metadata such as what adapter a stream came from or anything else you can imagine. To post this information to the stream metadata use a webclient and issue the equivalent of the following curl command.
+User-specified metadata can also be added here. Some examples of good uses of
+user-specified metadata:
+
+- which adapter is responsible for populating a stream
+- which projection caused a stream to be created
+- a correlation ID of some business process
+- plenty more!
+
+This information is then posted to the stream.
+
+`oruo@ouroboros:> curl -i -d @data.txt http://127.0.0.1:2113/streams/$users/metadata --user admin:changeit -H "Content-Type: application/json"`
 
 ```http
-oruo@ouroboros:> curl -i -d @data.txt http://127.0.0.1:2113/streams/$users/metadata --use
-r admin:changeit -H "Content-Type: application/json"
 HTTP/1.1 201 Created
 Content-Length: 0
 Content-Type: text/plain; charset: utf-8
@@ -150,12 +178,12 @@ Date: Sun, 16 Jun 2013 14:50:21 GMT
 
 ```
 
-It is possible that the user defined does not have permissions to write the metadata of the stream. If this is the case the system will respond with a 401 unauthorized.
+If the specified user does not have permissions to write to the stream
+metadata, a 401 Unauthorized response will be given:
 
+`ouro@ouroboros:> curl -i -d @data.txt http://127.0.0.1:2113/streams/$users/metadata --user invaliduser:invalidpass -H "Content-Type: application/json"`
 
 ```http
-ouro@ouroboros:> curl -i -d @data.txt http://127.0.0.1:2113/streams/$users/metadata --use
-r admin2:changeit -H "Content-Type: application/json"
 HTTP/1.1 401 Unauthorized
 Content-Length: 0
 Server: Microsoft-HTTPAPI/2.0
