@@ -1,5 +1,3 @@
-Reading and Writing Stream Metadata over HTTP
-
 Every stream in the Event Store has metadata associated with it. Internally,
 the metadata includes such information as the ACL of the stream and the maximum
 count and age for the events in the stream. Client code can also put
