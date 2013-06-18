@@ -46,7 +46,7 @@ The latest build of the .NET Client API is available as a package named [EventSt
 
 ###Projections
 
-*Note: Projections are still experimental and as such we have documented them here. However, there are two series of blog posts about how they can be used, which are listed below under the Related Blog Posts section below.*
+*Note: Projections are still experimental and as such we have not yet documented them here. However, there are two series of blog posts about how they can be used, which are listed below under the Related Blog Posts section below.*
 
 ###Miscellaneous
 
