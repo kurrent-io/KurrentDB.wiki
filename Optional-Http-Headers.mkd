@@ -1,0 +1,134 @@
+Http Headers
+
+The Event Store supports the use of a few custom HTTP headers for requests. 
+
+Note that the headers have previously been in the form "X-ES-ExpectedVersion" but have been changed to ES-ExpectedVersion in compliance with RFC-6648 http://tools.ietf.org/html/rfc6648
+
+###Expected Version
+
+When writing to a stream it is often wanted to use an "Expected Version". This allows for optimistic concurrency with a stream (my write can only succeed if I have seen everyone else's writes. This is used most commonly for a domain object projection. ExpectedVersion can be set as ES-ExpectedVersion: #.
+
+By default the ES-ExpectedVersion is -2 (just append). You can set an actual version number as well or -1 to say that the stream should not exist when processing (eg you expect to be creating it).
+
+In the following curl command ExpectedVersion is not set (and it will append or create/append to the stream).
+
+```http
+ouro@ouroboros:~/src/EventStore.wiki$ curl -i -d @/home/greg/test.js "http://127.0.0.1:2113/streams/newstream" -H "Content-Type:application/json"
+HTTP/1.1 201 Created
+Access-Control-Allow-Methods: POST, DELETE, GET, OPTIONS
+Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER
+Access-Control-Allow-Origin: *
+Location: http://127.0.0.1:2113/streams/newstream/0
+Content-Type: text/plain; charset: utf-8
+Server: Mono-HTTPAPI/1.0
+Date: Thu, 27 Jun 2013 14:26:14 GMT
+Content-Length: 0
+Keep-Alive: timeout=15,max=100
+```
+
+the stream "a new stream" would now have one event in it. If appending with an expected version of 3 this will not work.
+
+```http
+
+ouro@ouroboros:~/src/EventStore.wiki$ curl -i -d @/home/greg/test.js "http://127.0.0.1:2113/streams/newstream" -H "Content-Type:application/json" -H "ES-ExpectedVersion: 3"
+HTTP/1.1 400 Wrong expected EventNumber
+Access-Control-Allow-Methods: POST, DELETE, GET, OPTIONS
+Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER
+Access-Control-Allow-Origin: *
+Content-Type: text/plain; charset: utf-8
+Server: Mono-HTTPAPI/1.0
+Date: Thu, 27 Jun 2013 14:27:24 GMT
+Content-Length: 0
+Connection: close
+```
+
+###Resolve Link Tos
+
+When using projections you can have links placed into another stream. By default the Event Store will always resolve linkTos for you returning the event that the link points to. You can use the ES-ResolveLinkTos: false HTTP header to tell the Event Store to return you the actual link and to not resolve it.
+
+The differences in behaviour can be seen in the following curl commands.
+
+
+```http
+ouro@ouroboros:~/src/EventStore.wiki$ curl -i -u admin:changeit http://127.0.0.:2113/streams/testing2/7 -H "ES-ResolveLinkTos: true"
+HTTP/1.1 200 OK
+Access-Control-Allow-Methods: GET, OPTIONS
+Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER
+Access-Control-Allow-Origin: *
+Cache-Control: max-age=31536000, public
+Vary: Accept
+Content-Type: application/vnd.eventstore.atom+json; charset: utf-8
+Server: Mono-HTTPAPI/1.0
+Date: Thu, 27 Jun 2013 14:17:42 GMT
+Content-Length: 462
+Keep-Alive: timeout=15,max=100
+
+{
+  "title": "4@$projections-$all",
+  "id": "http://127.0.0.1:2113/streams/%24projections-%24all/4",
+  "updated": "2013-06-27T10:55:32.408301Z",
+  "author": {
+    "name": "EventStore"
+  },
+  "summary": "$ProjectionCreated",
+  "links": [
+    {
+      "uri": "http://127.0.0.1:2113/streams/%24projections-%24all/4",
+      "relation": "edit"
+    },
+    {
+      "uri": "http://127.0.0.1:2113/streams/%24projections-%24all/4",
+      "relation": "alternate"
+    }
+  ]
+}
+```
+
+Note that the content links are pointing back to the original $projections-$all stream (the linked events are being resolved back to where they point). With the header set the links (or embedded content) will instead point back to the actual linkTo events.
+
+```http
+ouro@ouroboros:~/src/EventStore.wiki$ curl -i -u admin:changeit http://127.0.0.:2113/streams/testing2/7 -H "ES-ResolveLinkTos: false"
+HTTP/1.1 200 OK
+Access-Control-Allow-Methods: GET, OPTIONS
+Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER
+Access-Control-Allow-Origin: *
+Cache-Control: max-age=31536000, public
+Vary: Accept
+Content-Type: application/vnd.eventstore.atom+json; charset: utf-8
+Server: Mono-HTTPAPI/1.0
+Date: Thu, 27 Jun 2013 14:16:37 GMT
+Content-Length: 673
+Keep-Alive: timeout=15,max=100
+
+{
+  "title": "7@testing2",
+  "id": "http://127.0.0.1:2113/streams/testing2/7",
+  "updated": "2013-06-27T11:16:04.171969Z",
+  "author": {
+    "name": "EventStore"
+  },
+  "summary": "$>",
+  "content": {
+    "eventStreamId": "testing2",
+    "eventNumber": 7,
+    "eventType": "$>",
+    "data": "4@$projections-$all",
+    "metadata": {
+      "$v": "7:-1:0:2",
+      "$c": 2046,
+      "$p": 1538,
+      "$causedBy": "8ac4f769-7bfb-49aa-bd87-c591cc116697"
+    }
+  },
+  "links": [
+    {
+      "uri": "http://127.0.0.1:2113/streams/testing2/7",
+      "relation": "edit"
+    },
+    {
+      "uri": "http://127.0.0.1:2113/streams/testing2/7",
+      "relation": "alternate"
+    }
+  ]
+}
+```
