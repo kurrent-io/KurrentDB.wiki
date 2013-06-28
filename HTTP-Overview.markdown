@@ -36,7 +36,6 @@ There is also a latency increase when using AtomPub, as a component wishing to s
 
 Although the Event Store is intended to be compatible with the AtomPub protocol, there are a number of places where extensions have been made to the protocol.
 
-*NOTE: Although the Event Store currently returns a media type of <code>application/atom+x.json</code>, this will change in a subsequent release to be a vendor specific media type.*
 
 It is not recommended to rely on any behaviour which is in conflict with the AtomPub protocol unless it is explictly listed here, as such behaviour is likely to be fixed in subsequent releases of the Event Store.
 
@@ -53,9 +52,9 @@ The accepted content types for POST requests are currently:
 In addition to those, these content types are also accepted for GET requests:
 
 - <code>application/atom+xml</code>
-- <code>application/atom+x.json</code> *(As noted above, this will change to be a vendor specific media type)*
+- <code>vnd.eventstore/atom+json</code> 
 
-As an example you can either use content-type or you can use a ?format=xml in the URL to decide the format type that you receive. This is due to some clients not dealing well with HTTP headers, it can also be useful with some caching systems as the URLs then are unique. This applies to all URLs used within the AtomPub system including /event/{id} links. The general prefered mechanism however is for you to set [Accept Headers] in your http request. All http based interactions with the Event Store support multipl formats. As of time of the writing the accepted content types for streams are application/atom+xml, application/atom+x.json, application/xml, application/json, and text. This pattern is followed for atomsvc and atomcat as well. If you were to post with an accept of application/atom+xml then your repsonse will be application/atom+xml, if you did the same post with application/xml you will get back the atom feed in an xml format but without the atom+xml content type. as an example:
+As an example you can either use content-type or you can use a ?format=xml in the URL to decide the format type that you receive. This is due to some clients not dealing well with HTTP headers, it can also be useful with some caching systems as the URLs then are unique. This applies to all URLs used within the AtomPub system including /event/{id} links. The general prefered mechanism however is for you to set [Accept Headers] in your http request. All http based interactions with the Event Store support multiple formats. As of time of the writing the accepted content types for streams are application/atom+xml, vnd.eventstore.atom+json, application/xml, application/json, and text. This pattern is followed for atomsvc and atomcat as well. If you were to post with an accept of application/atom+xml then your repsonse will be application/atom+xml, if you did the same post with application/xml you will get back the atom feed in an xml format but without the atom+xml content type. as an example:
 
 ```http
 ouro@ouroboros:~$ curl -i -H "Accept:application/atom+xml" "http://127.0.0.1:2113/streams/anewstream"
