@@ -111,163 +111,147 @@ Keep-Alive: timeout=15,max=100
 or
 
 ```http
-ouro@ouroboros:~$ curl -i -H "Accept:text/xml" "http://127.0.0.1:2113/streams/anewstream"
+greg@ouroboros:~/src/EventStore.wiki$ curl -i -H "Accept:text/xml" "http://127.0.0.1:2113/streams/newstream"
 HTTP/1.1 200 OK
-Access-Control-Allow-Origin: *
-Access-Control-Allow-Methods: POST, GET, PUT, DELETE
-Content-Type: text/xml
-Server: Mono-HTTPAPI/1.0
-Date: Sat, 08 Sep 2012 11:14:53 GMT
-Content-Length: 1743
-Keep-Alive: timeout=15,max=100
-
-<?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom">
-  <title>Event stream 'anewstream'</title>
-  <id>http://127.0.0.1:2113/streams/anewstream</id>
-  <updated>2012-09-08T08:14:08.348643Z</updated>
-  <author>
-    <name>EventStore</name>
-  </author>
-  <link href="http://127.0.0.1:2113/streams/anewstream" rel="self" />
-  <link href="http://127.0.0.1:2113/streams/anewstream" rel="first" />
-  <link href="http://127.0.0.1:2113/streams/anewstream/range/0/20" rel="prev" />
-  <link href="http://127.0.0.1:2113/streams/anewstream/range/20/20" rel="next" />
-  <entry>
-    <title>anewstream #1</title>
-    <id>http://127.0.0.1:2113/streams/anewstream/1</id>
-    <updated>2012-09-08T08:14:08.348643Z</updated>
-    <author>
-      <name>EventStore</name>
-    </author>
-    <summary>Entry #1</summary>
-    <link href="http://127.0.0.1:2113/streams/anewstream/1" rel="edit" />
-    <link href="http://127.0.0.1:2113/streams/anewstream/event/1?format=text" type="text/plain" />
-    <link href="http://127.0.0.1:2113/streams/anewstream/event/1?format=json" rel="alternate" type="application/json" />
-    <link href="http://127.0.0.1:2113/streams/anewstream/event/1?format=xml" rel="alternate" type="text/xml" />
-  </entry>
-  <entry>
-    <title>anewstream #0</title>
-    <id>http://127.0.0.1:2113/streams/anewstream/0</id>
-    <updated>2012-09-08T08:14:08.345651Z</updated>
-    <author>
-      <name>EventStore</name>
-    </author>
-    <summary>Entry #0</summary>
-    <link href="http://127.0.0.1:2113/streams/anewstream/0" rel="edit" />
-    <link href="http://127.0.0.1:2113/streams/anewstream/event/0?format=text" type="text/plain" />
-    <link href="http://127.0.0.1:2113/streams/anewstream/event/0?format=json" rel="alternate" type="application/json" />
-    <link href="http://127.0.0.1:2113/streams/anewstream/event/0?format=xml" rel="alternate" type="text/xml" />
-  </entry>
-</feed>
-```
-
-The same feed could also be acquired as vnd.eventstore.atom.json or application/json depending on accept headers given.
-
-```http
-ouro@ouroboros:~$ curl -i -H "Accept:application/json" "http://127.0.0.1:2113/streams/newstream"
-HTTP/1.1 200 OK
-Access-Control-Allow-Methods: DELETE, GET, POST, OPTIONS
+Access-Control-Allow-Methods: POST, DELETE, GET, OPTIONS
 Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER
 Access-Control-Allow-Origin: *
 Cache-Control: max-age=0, no-cache, must-revalidate
 Vary: Accept
-ETag: "1;-43840953"
-Content-Type: application/json; charset: utf-8
+ETag: "1;-1004727243"
+Content-Type: text/xml; charset: utf-8
 Server: Mono-HTTPAPI/1.0
-Date: Thu, 04 Apr 2013 11:00:04 GMT
-Content-Length: 2414
+Date: Fri, 28 Jun 2013 16:29:42 GMT
+Content-Length: 1345
+Keep-Alive: timeout=15,max=100
+
+
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+   <title>Event stream 'newstream'</title>
+   <id>http://127.0.0.1:2113/streams/newstream</id>
+   <updated>2013-06-28T09:32:18.546342Z</updated>
+   <author>
+      <name>EventStore</name>
+   </author>
+   <link href="http://127.0.0.1:2113/streams/newstream" rel="self" />
+   <link href="http://127.0.0.1:2113/streams/newstream/head/backward/20" rel="first" />
+   <link href="http://127.0.0.1:2113/streams/newstream/0/forward/20" rel="last" />
+   <link href="http://127.0.0.1:2113/streams/newstream/2/forward/20" rel="previous" />
+   <link href="http://127.0.0.1:2113/streams/newstream/metadata" rel="metadata" />
+   <entry>
+      <title>1@newstream</title>
+      <id>http://127.0.0.1:2113/streams/newstream/1</id>
+      <updated>2013-06-28T09:32:18.546342Z</updated>
+      <author>
+         <name>EventStore</name>
+      </author>
+      <summary>event-type</summary>
+      <link href="http://127.0.0.1:2113/streams/newstream/1" rel="edit" />
+      <link href="http://127.0.0.1:2113/streams/newstream/1" rel="alternate" />
+   </entry>
+   <entry>
+      <title>0@newstream</title>
+      <id>http://127.0.0.1:2113/streams/newstream/0</id>
+      <updated>2013-06-28T09:17:59.666655Z</updated>
+      <author>
+         <name>EventStore</name>
+      </author>
+      <summary>event-type</summary>
+      <link href="http://127.0.0.1:2113/streams/newstream/0" rel="edit" />
+      <link href="http://127.0.0.1:2113/streams/newstream/0" rel="alternate" />
+   </entry>
+</feed>
+```
+
+The same feed could also be acquired as vnd.eventstore.atom+json or application/json depending on accept headers given.
+
+```http
+ouro@ouroboros:~/src/EventStore.wiki$ curl -i "http://127.0.0.1:2113/streams/newstream" -H "Content-Type:application/json" -u admin:changeit
+HTTP/1.1 200 OK
+Access-Control-Allow-Methods: POST, DELETE, GET, OPTIONS
+Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER
+Access-Control-Allow-Origin: *
+Cache-Control: max-age=0, no-cache, must-revalidate
+Vary: Accept
+ETag: "1;248368668"
+Content-Type: application/vnd.eventstore.atom+json; charset: utf-8
+Server: Mono-HTTPAPI/1.0
+Date: Fri, 28 Jun 2013 15:45:19 GMT
+Content-Length: 1750
 Keep-Alive: timeout=15,max=100
 
 {
   "title": "Event stream 'newstream'",
   "id": "http://127.0.0.1:2113/streams/newstream",
-  "updated": "2013-04-04T07:59:40.089954Z",
+  "updated": "2013-06-28T09:32:18.546342Z",
+  "streamId": "newstream",
   "author": {
     "name": "EventStore"
   },
-  "headOfStream": true,
-  "selfUrl": "http://127.0.0.1:2113/streams/newstream",
-  "eTag": "1;-43840953",
   "links": [
     {
       "uri": "http://127.0.0.1:2113/streams/newstream",
       "relation": "self"
     },
     {
-      "uri": "http://127.0.0.1:2113/streams/newstream",
+      "uri": "http://127.0.0.1:2113/streams/newstream/head/backward/20",
       "relation": "first"
     },
     {
-      "uri": "http://127.0.0.1:2113/streams/newstream/range/19/20",
+      "uri": "http://127.0.0.1:2113/streams/newstream/0/forward/20",
       "relation": "last"
     },
     {
-      "uri": "http://127.0.0.1:2113/streams/newstream/range/21/20",
+      "uri": "http://127.0.0.1:2113/streams/newstream/2/forward/20",
       "relation": "previous"
+    },
+    {
+      "uri": "http://127.0.0.1:2113/streams/newstream/metadata",
+      "relation": "metadata"
     }
   ],
   "entries": [
     {
       "title": "1@newstream",
       "id": "http://127.0.0.1:2113/streams/newstream/1",
-      "updated": "2013-04-04T07:59:40.089954Z",
+      "updated": "2013-06-28T09:32:18.546342Z",
       "author": {
         "name": "EventStore"
       },
-      "summary": "Type",
+      "summary": "event-type",
       "links": [
         {
           "uri": "http://127.0.0.1:2113/streams/newstream/1",
           "relation": "edit"
         },
         {
-          "uri": "http://127.0.0.1:2113/streams/newstream/event/1?format=text",
-          "type": "text/plain"
-        },
-        {
-          "uri": "http://127.0.0.1:2113/streams/newstream/event/1?format=json",
-          "relation": "alternate",
-          "type": "application/json"
-        },
-        {
-          "uri": "http://127.0.0.1:2113/streams/newstream/event/1?format=xml",
-          "relation": "alternate",
-          "type": "text/xml"
+          "uri": "http://127.0.0.1:2113/streams/newstream/1",
+          "relation": "alternate"
         }
       ]
     },
     {
       "title": "0@newstream",
       "id": "http://127.0.0.1:2113/streams/newstream/0",
-      "updated": "2013-04-04T07:59:40.089928Z",
+      "updated": "2013-06-28T09:17:59.666655Z",
       "author": {
         "name": "EventStore"
       },
-      "summary": "$stream-created-implicit",
+      "summary": "event-type",
       "links": [
         {
           "uri": "http://127.0.0.1:2113/streams/newstream/0",
           "relation": "edit"
         },
         {
-          "uri": "http://127.0.0.1:2113/streams/newstream/event/0?format=text",
-          "type": "text/plain"
-        },
-        {
-          "uri": "http://127.0.0.1:2113/streams/newstream/event/0?format=json",
-          "relation": "alternate",
-          "type": "application/json"
-        },
-        {
-          "uri": "http://127.0.0.1:2113/streams/newstream/event/0?format=xml",
-          "relation": "alternate",
-          "type": "text/xml"
+          "uri": "http://127.0.0.1:2113/streams/newstream/0",
+          "relation": "alternate"
         }
       ]
     }
   ]
-
+}
 ```
 
 Going along with this when posting content it listens to what you said it is. If for example you were to post new content with accept: json or ?format=json you must put your content in that format or else you will get an error. Consider the following:
