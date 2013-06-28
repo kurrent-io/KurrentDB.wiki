@@ -1,6 +1,6 @@
 To delete a stream over the Atom interface is quite simple. Simply DELETE the resource. This process can be seen in the following curl commands and should be available from any environment.
 
-It is important to notice that as of now a deleted stream cannot be recreated. This is due to issues that can arise with HTTP caching. If you want to "delete but reuse" a stream. Just soft delete it by putting an application level "deleted" event into the stream. We have been looking at supporting internally these types of soft deletes.
+It is important to notice that as of now a deleted stream cannot be recreated. This is due to issues that can arise with HTTP caching. If you want to "delete but reuse" a stream. Just soft delete it by putting an application level "deleted" event into the stream. We have been looking at supporting internally these types of soft deletes so events prior to the soft delete can be eligible for scavenging and the stream later recreated. This will likely be implemented in 2.1
 
 Example:
 We can create a stream.
