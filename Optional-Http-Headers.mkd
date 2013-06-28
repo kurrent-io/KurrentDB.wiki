@@ -1,4 +1,3 @@
-Http Headers
 
 The Event Store supports the use of a few custom HTTP headers for requests. 
 
