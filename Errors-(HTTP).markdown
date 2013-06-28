@@ -46,3 +46,20 @@ Date: Tue, 02 Apr 2013 14:48:27 GMT
 Content-Length: 0
 Connection: close
 ```
+
+Security Denied
+```http
+ouro@ouroboros:~/src/EventStore.wiki$ curl -i "http://127.0.0.1:2113/streams/newstream" -H "Content-Type:application/json" -u admin:foo
+HTTP/1.1 401 Unauthorized
+Access-Control-Allow-Methods: 
+Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER
+Access-Control-Allow-Origin: *
+WWW-Authenticate: Basic realm="ES"
+Content-Type: 
+Server: Mono-HTTPAPI/1.0
+Date: Fri, 28 Jun 2013 12:45:30 GMT
+Content-Length: 0
+Keep-Alive: timeout=15,max=100
+
+```
+
