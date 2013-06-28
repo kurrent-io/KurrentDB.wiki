@@ -21,21 +21,27 @@ Unknown Content Type On Read of Stream
 Write to Stream with Invalid Content for Content Type
 
 ```http
-ouro@ouroboros:~$ cat ~/simpleevent.txt
-{
-	"CorrelationId" : "0f7fac5b-d9cb-469f-a167-70867728950e",
-	"ExpectedVersion" : "-1",
-	"Events" : [
-			{
-				"EventId" : "0f9fad5b-d9cb-469f-a165-70867728951e",
-				"EventType" : "Type",
-				"Data" : { "Foo" : "Bar" },
-				"Metadata" : { "Something" : "AValue"}
-			}
-		   ]
-}
+oruo@ouroboros:~/src/EventStore.wiki$ cat ~/simpleevent.txt
+[
+  {
+    "eventId": "fbf4b1a1-b4a3-4dfe-a01f-ec52c34e16e4",
+    "eventType": "event-type",
+    "data": {
 
-ouro@ouroboros:~$  curl -i -d @/home/greg/Downloads/simpleevent.txt "http://127.0.0.1:2113/streams/newstream" -H "Content-Type:text/xml"
+      "a": "1"
+    }
+  },
+  {
+    "eventId": "0f9fad5b-d9cb-469f-a165-70867728951e",
+    "eventType": "event-type",
+    "data": {
+
+      "a": "1"
+    }
+  }
+]
+
+ouro@ouroboros:~$  curl -i -d @/home/ouro/simpleevent.txt "http://127.0.0.1:2113/streams/newstream" -H "Content-Type:text/xml"
 HTTP/1.1 400 Write request body invalid
 Access-Control-Allow-Methods: DELETE, GET, POST, OPTIONS
 Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER
