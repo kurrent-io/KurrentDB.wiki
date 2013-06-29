@@ -242,7 +242,7 @@ Keep-Alive: timeout=15,max=100
 
 
 
-Using the rel links in this response it is capable to walk through all of the events in the stream either by going to the "last" url and walking forward or by walking backwards from the "first" link.
+Using the rel links in this response it is capable to walk through all of the events in the stream either by going to the "last" url and walking prev or by walking next from the "first" link.
 
 If you go to the "last" rel link you will receive:
 
@@ -296,7 +296,7 @@ Keep-Alive: timeout=15,max=100
   "entries": [ <SNIP>
 
 ```
-You would then follow its "previous" link until you got back to the head of the document. This is the general way of reading back a stream. Once at the end you can continue reading events as they happen by polling the head/next previous link and you will get events in near real time as they happen.
+You would then follow its "previous" link until you got back to the head of the document. This is the general way of reading back a stream. Once at the end you can continue reading events as they happen by polling the previous link and you will get events in near real time as they happen.
 
 It is also important to note that all links with the exception of the head link are fully cachable as seen in the http header Cache-Control: max-age=31536000, public. This is very important when discussing intermediaries and performance as if you commonly replay a stream it probably is coming off of your hard drive.
 
