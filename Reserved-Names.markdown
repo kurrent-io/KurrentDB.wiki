@@ -20,7 +20,7 @@ The Event Store will take use the most stringent of criteria between <code>$maxA
 
 The following names **must not** be used as event types:
 
-- <code>$stream-created</code> - this is used as the first event (sequence number 0) in each stream. Currently, stream metadata is stored in this event.
+- <code>$stream-created</code> - this is created whenever a stream is created. 
 
 ##Event Metadata
 
@@ -45,5 +45,7 @@ The following names **must not** be used as stream names, as they are reserved f
 - <code>$errors</code> - reserved, error messages from the system will appear here
 
 - <code>$stats-[endpoint]</code> - reserved, statistics of the system will appear here
+
+- <code>$$[name] - reserved for the stream metadata associated to stream of name
 
 ![Google analytics pixel](https://gaproxy-1.apphb.com/UA-40176181-1/Wiki/Reserved-Names)
