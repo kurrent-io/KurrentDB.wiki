@@ -389,6 +389,31 @@ It is possible to post multiple items into a stream using a single request. Even
 ]
 ```
 
+```xml
+<Events>
+    <Event>
+         <EventId>fbf4a1a1-b4a3-4dfe-a01f-ec52c34e16e4</EventId>
+         <EventType>event-type</EventType>
+         <Data>
+	       <MyEvent>
+                    <Something>1</Something>
+               </MyEvent>
+         </Data>
+    </Event>
+    <Event>
+         <EventId>0f9fad5b-d9cb-469f-a165-70867728951e</EventId>
+         <EventType>event-type2</EventType>
+         <Data>
+	       <MyEvent>
+                    <SomethingElse>1</SomethingElse>
+               </MyEvent>
+         </Data>
+    </Event>
+
+</Events>
+```
+
+
 ```http
 ouro@ouroboros:~$ curl -i -d @/home/greg/Downloads/simpleevent.txt "http://127.0.0.1:2113/streams/newstream" -H "Content-Type:application/json"
 HTTP/1.1 201 Created
