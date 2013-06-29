@@ -17,6 +17,24 @@ simple-event.txt:
 ]
 ```
 
+or for xml
+
+```
+xml
+<Events>
+    <Event>
+         <EventId>fbf4a1a1-b4a3-4dfe-a01f-ec52c34e16e4</EventId>
+         <EventType>event-type</EventType>
+         <Data>
+	       <MyEvent>
+                    <Something>1</Something>
+               </MyEvent>
+         </Data>
+    </Event>
+</Events>
+```
+
+
 *note if you are going through these examples one by one you will need to edit the event id between requests to a new guid or you may have problems with idempotent responses*
 
 ###Create
