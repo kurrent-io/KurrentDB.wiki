@@ -21,80 +21,99 @@ The first thing to learn about an AtomFeed is to do a simple read. The stream wi
 ```http
 ouro@ouroboros:~$ curl -i -H "Accept:application/atom+xml" "http://127.0.0.1:2113/streams/newstream"
 HTTP/1.1 200 OK
-Access-Control-Allow-Methods: DELETE, GET, POST, OPTIONS
+Access-Control-Allow-Methods: POST, DELETE, GET, OPTIONS
 Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER
 Access-Control-Allow-Origin: *
 Cache-Control: max-age=0, no-cache, must-revalidate
 Vary: Accept
-ETag: "2;-1296467268"
+ETag: "0;-1296467268"
 Content-Type: application/atom+xml; charset: utf-8
 Server: Mono-HTTPAPI/1.0
-Date: Wed, 03 Apr 2013 17:45:55 GMT
-Content-Length: 2319
+Date: Sat, 29 Jun 2013 18:02:21 GMT
+Content-Length: 998
 Keep-Alive: timeout=15,max=100
 
 <?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
    <title>Event stream 'newstream'</title>
    <id>http://127.0.0.1:2113/streams/newstream</id>
-   <updated>2013-04-03T12:21:53.704218Z</updated>
+   <updated>2013-06-29T14:45:06.550308Z</updated>
    <author>
       <name>EventStore</name>
    </author>
    <link href="http://127.0.0.1:2113/streams/newstream" rel="self" />
-   <link href="http://127.0.0.1:2113/streams/newstream" rel="first" />
-   <link href="http://127.0.0.1:2113/streams/newstream/range/19/20" rel="last" />
-   <link href="http://127.0.0.1:2113/streams/newstream/range/22/20" rel="previous" />
-   <entry>
-      <title>2@newstream</title>
-      <id>http://127.0.0.1:2113/streams/newstream/2</id>
-      <updated>2013-04-03T12:21:53.704218Z</updated>
-      <author>
-         <name>EventStore</name>
-      </author>
-      <summary>Type</summary>
-      <link href="http://127.0.0.1:2113/streams/newstream/2" rel="edit" />
-      <link href="http://127.0.0.1:2113/streams/newstream/event/2?format=text" type="text/plain" />
-      <link href="http://127.0.0.1:2113/streams/newstream/event/2?format=json" rel="alternate" type="application/json" />
-      <link href="http://127.0.0.1:2113/streams/newstream/event/2?format=xml" rel="alternate" type="text/xml" />
-   </entry>
-   <entry>
-      <title>1@newstream</title>
-      <id>http://127.0.0.1:2113/streams/newstream/1</id>
-      <updated>2013-04-03T12:21:06.400278Z</updated>
-      <author>
-         <name>EventStore</name>
-      </author>
-      <summary>Type</summary>
-      <link href="http://127.0.0.1:2113/streams/newstream/1" rel="edit" />
-      <link href="http://127.0.0.1:2113/streams/newstream/event/1?format=text" type="text/plain" />
-      <link href="http://127.0.0.1:2113/streams/newstream/event/1?format=json" rel="alternate" type="application/json" />
-      <link href="http://127.0.0.1:2113/streams/newstream/event/1?format=xml" rel="alternate" type="text/xml" />
-   </entry>
+   <link href="http://127.0.0.1:2113/streams/newstream/head/backward/20" rel="first" />
+   <link href="http://127.0.0.1:2113/streams/newstream/0/forward/20" rel="last" />
+   <link href="http://127.0.0.1:2113/streams/newstream/1/forward/20" rel="previous" />
+   <link href="http://127.0.0.1:2113/streams/newstream/metadata" rel="metadata" />
    <entry>
       <title>0@newstream</title>
       <id>http://127.0.0.1:2113/streams/newstream/0</id>
-      <updated>2013-04-03T12:21:06.400256Z</updated>
+      <updated>2013-06-29T14:45:06.550308Z</updated>
       <author>
          <name>EventStore</name>
       </author>
-      <summary>$stream-created-implicit</summary>
+      <summary>event-type</summary>
       <link href="http://127.0.0.1:2113/streams/newstream/0" rel="edit" />
-      <link href="http://127.0.0.1:2113/streams/newstream/event/0?format=text" type="text/plain" />
-      <link href="http://127.0.0.1:2113/streams/newstream/event/0?format=json" rel="alternate" type="application/json" />
-      <link href="http://127.0.0.1:2113/streams/newstream/event/0?format=xml" rel="alternate" type="text/xml" />
+      <link href="http://127.0.0.1:2113/streams/newstream/0" rel="alternate" />
    </entry>
 </feed>
 
 ```
 
-There some important bits to notice here. The Feed here has three items in it (0-2). The newest items are always first going to the oldest items. For each entry there are a series of links. These links are links to the events themselves. You can select which media type to get the events in by using the alternate rel links.
+There some important bits to notice here. The Feed here has 1 item in it. The newest items are always first going to the oldest items. For each entry there are a series of links. These links are links to the events themselves though the events can also be embedded using the ?embed parameter. To get an event follow the alternate link and set your Accept headers to the mime type you would like to get the event in.
+
+```http
+ouro@ouroboros:~/src/EventStore.wiki$ curl -i http://127.0.0.1:2113/streams/newstream/0 -H "Accept: application/json"
+HTTP/1.1 200 OK
+Access-Control-Allow-Methods: GET, OPTIONS
+Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER
+Access-Control-Allow-Origin: *
+Cache-Control: max-age=31536000, public
+Vary: Accept
+Content-Type: application/json; charset: utf-8
+Server: Mono-HTTPAPI/1.0
+Date: Sat, 29 Jun 2013 18:05:40 GMT
+Content-Length: 43
+Keep-Alive: timeout=15,max=100
+
+{
+  "MyEvent": {
+    "Something": "1"
+  }
+}
+```
+
+or for xml
+
+```http
+ouro@ouroboros:~/src/EventStore.wiki$ curl -i http://127.0.0.1:2113/streams/newstream/0 -H "Accept: application/xml"
+HTTP/1.1 200 OK
+Access-Control-Allow-Methods: GET, OPTIONS
+Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER
+Access-Control-Allow-Origin: *
+Cache-Control: max-age=31536000, public
+Vary: Accept
+Content-Type: application/xml; charset: utf-8
+Server: Mono-HTTPAPI/1.0
+Date: Sat, 29 Jun 2013 18:06:21 GMT
+Content-Length: 56
+Keep-Alive: timeout=15,max=100
+
+<data>
+   <MyEvent>
+      <Something>1</Something>
+   </MyEvent>
+</data>
+```
 
 If I wanted to get the events for this feed I would go to each entry and follow the link to the event. You can either select based on the alternate through media type or you can 
 
 #Feed Paging
 
 The next thing towards understanding how to read a stream is understanding the first/last/previous/next links that are given within a stream. These links conform to http://www.w3.org/TR/1999/REC-html401-19991224/types.html#type-links. The basic idea is that the server will give you links so that you can walk through a stream.
+
+To read through the stream we will follow the pattern defined in RFC 5005 http://tools.ietf.org/html/rfc5005.
 
 In the example above the server had returned as part of its result:
 
@@ -105,7 +124,7 @@ In the example above the server had returned as part of its result:
    <link href="http://127.0.0.1:2113/streams/newstream/range/22/20" rel="previous" />
 ```
 
-This is saying that there is not a next rel url. It is also saying that this url is the first link. When dealing with these urls there are two ways of reading the data in the stream. You can either go to the last link and then move forward following next or you can go to the first link and follow the previous links.
+This is saying that there is not a next rel url (this means all the information is in this request). It is also saying that this url is the first link. When dealing with these urls there are two ways of reading the data in the stream. You can either go to the last link and then move forward following next or you can go to the first link and follow the previous links.
 
 When parsing an atom subscription the ids of events will always stay the same. This is important for figuring out when things are pointing to the same event.
 
