@@ -1,4 +1,4 @@
-Reading from streams with AtomPub can be a bit confusing if you have not done it before but we will go through in this document how reading works. Luckily for many environments the AtomPub protocol has already been implemented! *Being listed or not listed here by no means shows our official support for any of these.*
+Reading from streams with AtomPub can be a bit confusing if you have not done it before but we will go through in this document how reading works. Luckily for many environments the AtomPub protocol has already been implemented! *Being listed or not listed here by no means shows our official support for any of these.* The Event Store meets 
 
 #Existing Implementations
 
@@ -361,7 +361,7 @@ When we do the conditional GET we will be returned a 304 not modified. If howeve
 
 #Embedding Data into Stream
 
-Up until now the feeds that have come down have contained links that point back to the actual event data. This is normally a preferable mechanism for a few reasons. The first is that they can be in a different media type and can be negotiated separately than the feed itself. They can also be cached separately from the feed and can be pointed to by many feeds (if you use a linkTo() in projections this is actually what happens in your atom feeds). You can however also tell the atom feeds to embed your events into the stream as opposed to providing links.
+Up until now the feeds that have come down have contained links that point back to the actual event data. This is normally a preferable mechanism for a few reasons. The first is that they can be in a different media type than the feed and can be negotiated separately than the feed itself (eg feed in json event in xml). They can also be cached separately from the feed and can be pointed to by many feeds (if you use a linkTo() in projections this is actually what happens in your atom feeds). You can however also tell the atom feeds to embed your events into the stream as opposed to providing links. This can help cut down on the number of requests in some situations but the messages will be larger.
 
 Though these are mostly used by the StreamUI component in the webapi at present there are ways of embedding events and/or further metadata into your stream that are controlled by the embed= parameter.
 
@@ -369,120 +369,75 @@ Though these are mostly used by the StreamUI component in the webapi at present 
 The Rich embed mode will return more properties about the event (eventtype, streamid, position, etc) as can be seen in the following request.
 
 ```http
-ouro@ouroboros:~$ curl -i -H "Accept:application/json" "http://127.0.0.1:2113/streams/newstream?embed=rich"
+greg@ouroboros:~/src/EventStore.wiki$ curl -i http://127.0.0.1:2113/streams/newstream?embed=rich
 HTTP/1.1 200 OK
-Access-Control-Allow-Methods: DELETE, GET, POST, OPTIONS
+Access-Control-Allow-Methods: POST, DELETE, GET, OPTIONS
 Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER
 Access-Control-Allow-Origin: *
 Cache-Control: max-age=0, no-cache, must-revalidate
 Vary: Accept
-ETag: "1;-43840953"
-Content-Type: application/json; charset: utf-8
+ETag: "0;248368668"
+Content-Type: application/vnd.eventstore.atom+json; charset: utf-8
 Server: Mono-HTTPAPI/1.0
-Date: Thu, 04 Apr 2013 11:27:36 GMT
-Content-Length: 2901
+Date: Sat, 29 Jun 2013 18:18:22 GMT
+Content-Length: 1501
 Keep-Alive: timeout=15,max=100
 
 {
   "title": "Event stream 'newstream'",
   "id": "http://127.0.0.1:2113/streams/newstream",
-  "updated": "2013-04-04T07:59:40.089954Z",
+  "updated": "2013-06-29T15:12:53.570125Z",
+  "streamId": "newstream",
   "author": {
     "name": "EventStore"
   },
-  "headOfStream": true,
-  "selfUrl": "http://127.0.0.1:2113/streams/newstream",
-  "eTag": "1;-43840953",
   "links": [
     {
       "uri": "http://127.0.0.1:2113/streams/newstream",
       "relation": "self"
     },
     {
-      "uri": "http://127.0.0.1:2113/streams/newstream",
+      "uri": "http://127.0.0.1:2113/streams/newstream/head/backward/20",
       "relation": "first"
     },
     {
-      "uri": "http://127.0.0.1:2113/streams/newstream/range/19/20",
+      "uri": "http://127.0.0.1:2113/streams/newstream/0/forward/20",
       "relation": "last"
     },
     {
-      "uri": "http://127.0.0.1:2113/streams/newstream/range/21/20",
+      "uri": "http://127.0.0.1:2113/streams/newstream/1/forward/20",
       "relation": "previous"
+    },
+    {
+      "uri": "http://127.0.0.1:2113/streams/newstream/metadata",
+      "relation": "metadata"
     }
   ],
   "entries": [
     {
-      "eventType": "Type",
-      "eventNumber": 1,
-      "streamId": "newstream",
-      "isJson": true,
-      "isMetaData": false,
-      "isLinkMetaData": false,
-      "positionEventNumber": 1,
-      "positionStreamId": "newstream",
-      "title": "1@newstream",
-      "id": "http://127.0.0.1:2113/streams/newstream/1",
-      "updated": "2013-04-04T07:59:40.089954Z",
-      "author": {
-        "name": "EventStore"
-      },
-      "summary": "Type",
-      "links": [
-        {
-          "uri": "http://127.0.0.1:2113/streams/newstream/1",
-          "relation": "edit"
-        },
-        {
-          "uri": "http://127.0.0.1:2113/streams/newstream/event/1?format=text",
-          "type": "text/plain"
-        },
-        {
-          "uri": "http://127.0.0.1:2113/streams/newstream/event/1?format=json",
-          "relation": "alternate",
-          "type": "application/json"
-        },
-        {
-          "uri": "http://127.0.0.1:2113/streams/newstream/event/1?format=xml",
-          "relation": "alternate",
-          "type": "text/xml"
-        }
-      ]
-    },
-    {
-      "eventType": "$stream-created-implicit",
+      "eventType": "event-type",
       "eventNumber": 0,
       "streamId": "newstream",
-      "isJson": false,
+      "isJson": true,
       "isMetaData": false,
       "isLinkMetaData": false,
       "positionEventNumber": 0,
       "positionStreamId": "newstream",
       "title": "0@newstream",
       "id": "http://127.0.0.1:2113/streams/newstream/0",
-      "updated": "2013-04-04T07:59:40.089928Z",
+      "updated": "2013-06-29T15:12:53.570125Z",
       "author": {
         "name": "EventStore"
       },
-      "summary": "$stream-created-implicit",
+      "summary": "event-type",
       "links": [
         {
           "uri": "http://127.0.0.1:2113/streams/newstream/0",
           "relation": "edit"
         },
         {
-          "uri": "http://127.0.0.1:2113/streams/newstream/event/0?format=text",
-          "type": "text/plain"
-        },
-        {
-          "uri": "http://127.0.0.1:2113/streams/newstream/event/0?format=json",
-          "relation": "alternate",
-          "type": "application/json"
-        },
-        {
-          "uri": "http://127.0.0.1:2113/streams/newstream/event/0?format=xml",
-          "relation": "alternate",
-          "type": "text/xml"
+          "uri": "http://127.0.0.1:2113/streams/newstream/0",
+          "relation": "alternate"
         }
       ]
     }
@@ -491,124 +446,79 @@ Keep-Alive: timeout=15,max=100
 ```
 
 ###body
-The body embed parameter will put the json body of the events into the feed as well. This can be seen in the following http request (note the field "data" that is added).
+The body embed parameter will put the json/xml body of the events into the feed as well depending on the type of the feed. This can be seen in the following http request (note the field "data" that is added).
 
 ```http
-ouro@ouroboros:~$ curl -i -H "Accept:application/json" "htt://127.0.0.1:2113/streams/newstream?embed=body"
+ouro@ouroboros:~/src/EventStore.wiki$ curl -i http://127.0.0.1:2113/streams/newstream?embed=body
 HTTP/1.1 200 OK
-Access-Control-Allow-Methods: DELETE, GET, POST, OPTIONS
+Access-Control-Allow-Methods: POST, DELETE, GET, OPTIONS
 Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER
 Access-Control-Allow-Origin: *
 Cache-Control: max-age=0, no-cache, must-revalidate
 Vary: Accept
-ETag: "1;-43840953"
-Content-Type: application/json; charset: utf-8
+ETag: "0;248368668"
+Content-Type: application/vnd.eventstore.atom+json; charset: utf-8
 Server: Mono-HTTPAPI/1.0
-Date: Thu, 04 Apr 2013 11:29:20 GMT
-Content-Length: 2943
+Date: Sat, 29 Jun 2013 18:17:05 GMT
+Content-Length: 1572
 Keep-Alive: timeout=15,max=100
 
 {
   "title": "Event stream 'newstream'",
   "id": "http://127.0.0.1:2113/streams/newstream",
-  "updated": "2013-04-04T07:59:40.089954Z",
+  "updated": "2013-06-29T15:12:53.570125Z",
+  "streamId": "newstream",
   "author": {
     "name": "EventStore"
   },
-  "headOfStream": true,
-  "selfUrl": "http://127.0.0.1:2113/streams/newstream",
-  "eTag": "1;-43840953",
   "links": [
     {
       "uri": "http://127.0.0.1:2113/streams/newstream",
       "relation": "self"
     },
     {
-      "uri": "http://127.0.0.1:2113/streams/newstream",
+      "uri": "http://127.0.0.1:2113/streams/newstream/head/backward/20",
       "relation": "first"
     },
     {
-      "uri": "http://127.0.0.1:2113/streams/newstream/range/19/20",
+      "uri": "http://127.0.0.1:2113/streams/newstream/0/forward/20",
       "relation": "last"
     },
     {
-      "uri": "http://127.0.0.1:2113/streams/newstream/range/21/20",
+      "uri": "http://127.0.0.1:2113/streams/newstream/1/forward/20",
       "relation": "previous"
+    },
+    {
+      "uri": "http://127.0.0.1:2113/streams/newstream/metadata",
+      "relation": "metadata"
     }
   ],
   "entries": [
     {
-      "eventType": "Type",
-      "eventNumber": 1,
-      "data": "{\n  \"Foo\": \"Bar\"\n}",
+      "eventType": "event-type",
+      "eventNumber": 0,
+      "data": "{\n  \"MyEvent\": {\n    \"Something\": \"1\"\n  }\n}",
       "streamId": "newstream",
       "isJson": true,
-      "isMetaData": false,
-      "isLinkMetaData": false,
-      "positionEventNumber": 1,
-      "positionStreamId": "newstream",
-      "title": "1@newstream",
-      "id": "http://127.0.0.1:2113/streams/newstream/1",
-      "updated": "2013-04-04T07:59:40.089954Z",
-      "author": {
-        "name": "EventStore"
-      },
-      "summary": "Type",
-      "links": [
-        {
-          "uri": "http://127.0.0.1:2113/streams/newstream/1",
-          "relation": "edit"
-        },
-        {
-          "uri": "http://127.0.0.1:2113/streams/newstream/event/1?format=text",
-          "type": "text/plain"
-        },
-        {
-          "uri": "http://127.0.0.1:2113/streams/newstream/event/1?format=json",
-          "relation": "alternate",
-          "type": "application/json"
-        },
-        {
-          "uri": "http://127.0.0.1:2113/streams/newstream/event/1?format=xml",
-          "relation": "alternate",
-          "type": "text/xml"
-        }
-      ]
-    },
-    {
-      "eventType": "$stream-created-implicit",
-      "eventNumber": 0,
-      "streamId": "newstream",
-      "isJson": false,
       "isMetaData": false,
       "isLinkMetaData": false,
       "positionEventNumber": 0,
       "positionStreamId": "newstream",
       "title": "0@newstream",
       "id": "http://127.0.0.1:2113/streams/newstream/0",
-      "updated": "2013-04-04T07:59:40.089928Z",
+      "updated": "2013-06-29T15:12:53.570125Z",
       "author": {
         "name": "EventStore"
       },
-      "summary": "$stream-created-implicit",
+      "summary": "event-type",
       "links": [
         {
           "uri": "http://127.0.0.1:2113/streams/newstream/0",
           "relation": "edit"
         },
         {
-          "uri": "http://127.0.0.1:2113/streams/newstream/event/0?format=text",
-          "type": "text/plain"
-        },
-        {
-          "uri": "http://127.0.0.1:2113/streams/newstream/event/0?format=json",
-          "relation": "alternate",
-          "type": "application/json"
-        },
-        {
-          "uri": "http://127.0.0.1:2113/streams/newstream/event/0?format=xml",
-          "relation": "alternate",
-          "type": "text/xml"
+          "uri": "http://127.0.0.1:2113/streams/newstream/0",
+          "relation": "alternate"
         }
       ]
     }
@@ -616,6 +526,50 @@ Keep-Alive: timeout=15,max=100
 }
 ```
 
+or in xml
+
+```http
+ouro@ouroboros:~/src/EventStore.wiki$ curl -i http://127.0.0.1:2113/streams/newstream?embed=body -H "Accept: application/atom+xml"
+HTTP/1.1 200 OK
+Access-Control-Allow-Methods: POST, DELETE, GET, OPTIONS
+Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER
+Access-Control-Allow-Origin: *
+Cache-Control: max-age=0, no-cache, must-revalidate
+Vary: Accept
+ETag: "0;-1296467268"
+Content-Type: application/atom+xml; charset: utf-8
+Server: Mono-HTTPAPI/1.0
+Date: Sat, 29 Jun 2013 18:20:25 GMT
+Content-Length: 998
+Keep-Alive: timeout=15,max=100
+
+
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+   <title>Event stream 'newstream'</title>
+   <id>http://127.0.0.1:2113/streams/newstream</id>
+   <updated>2013-06-29T15:12:53.570125Z</updated>
+   <author>
+      <name>EventStore</name>
+   </author>
+   <link href="http://127.0.0.1:2113/streams/newstream" rel="self" />
+   <link href="http://127.0.0.1:2113/streams/newstream/head/backward/20" rel="first" />
+   <link href="http://127.0.0.1:2113/streams/newstream/0/forward/20" rel="last" />
+   <link href="http://127.0.0.1:2113/streams/newstream/1/forward/20" rel="previous" />
+   <link href="http://127.0.0.1:2113/streams/newstream/metadata" rel="metadata" />
+   <entry>
+      <title>0@newstream</title>
+      <id>http://127.0.0.1:2113/streams/newstream/0</id>
+      <updated>2013-06-29T15:12:53.570125Z</updated>
+      <author>
+         <name>EventStore</name>
+      </author>
+      <summary>event-type</summary>
+      <link href="http://127.0.0.1:2113/streams/newstream/0" rel="edit" />
+      <link href="http://127.0.0.1:2113/streams/newstream/0" rel="alternate" />
+   </entry>
+</feed>
+```
 There are two other modes are just variants of body. There is PrettyBody which will try to reformat the json to make it "pretty to read" and there is TryHarder that will work even harder to try to parse and reformat json from an event to allow it to be returned in the feed. These do not however include further information, they are focused on what the feed looks like. 
 
 
