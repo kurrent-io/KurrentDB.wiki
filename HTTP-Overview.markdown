@@ -34,10 +34,7 @@ There is also a latency increase when using AtomPub, as a component wishing to s
 
 ##Compatibility with AtomPub
 
-Although the Event Store is intended to be compatible with the AtomPub protocol, there are a number of places where extensions have been made to the protocol.
-
-
-It is not recommended to rely on any behaviour which is in conflict with the AtomPub protocol unless it is explictly listed here, as such behaviour is likely to be fixed in subsequent releases of the Event Store.
+The Event Store is fully compatible with the 1.0 version of the Atom Protocol. If problems are found the protocol specified behaviour will be followed in future releases. There are however extensions to the protocol that have been made such as headers for control and some custom rel links.
 
 ###Content Types
 
@@ -53,6 +50,9 @@ In addition to those, these content types are also accepted for GET requests:
 
 - <code>application/atom+xml</code>
 - <code>vnd.eventstore/atom+json</code> 
+- <code>text/html<code>
+
+There will likely be additions in the future for protobufs and bson.
 
 As an example you can either use content-type or you can use a ?format=xml in the URL to decide the format type that you receive. This is due to some clients not dealing well with HTTP headers, it can also be useful with some caching systems as the URLs then are unique. This applies to all URLs used within the AtomPub system including /event/{id} links. The general prefered mechanism however is for you to set [Accept Headers] in your http request. All http based interactions with the Event Store support multiple formats. As of time of the writing the accepted content types for streams are application/atom+xml, vnd.eventstore.atom+json, application/xml, application/json, and text. This pattern is followed for atomsvc and atomcat as well. If you were to post with an accept of application/atom+xml then your repsonse will be application/atom+xml, if you did the same post with application/xml you will get back the atom feed in an xml format but without the atom+xml content type. as an example:
 
@@ -367,5 +367,40 @@ Keep-Alive: timeout=15,max=100
 ###Batching
 
 It is possible to post multiple items into a stream using a single request. Events posted in the same request are treated transactionally. The way to do this is to provide multiple entries for events/metadata. It is assumed that all events should be written in the order they are given.
+
+```json
+[
+  {
+    "eventId": "fbf4b1a1-b4a3-4dfe-a01f-ec52c34e16e4",
+    "eventType": "event-type",
+    "data": {
+
+      "a": "1"
+    }
+  },
+  {
+    "eventId": "0f9fad5b-d9cb-469f-a165-70867728951e",
+    "eventType": "event-type",
+    "data": {
+
+      "a": "1"
+    }
+  }
+]
+```
+
+```http
+ouro@ouroboros:~$ curl -i -d @/home/greg/Downloads/simpleevent.txt "http://127.0.0.1:2113/streams/newstream" -H "Content-Type:application/json"
+HTTP/1.1 201 Created
+Access-Control-Allow-Methods: DELETE, GET, POST, OPTIONS
+Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER
+Access-Control-Allow-Origin: *
+Location: http://127.0.0.1:2113/streams/newstream/2
+Content-Type: ; charset: utf-8
+Server: Mono-HTTPAPI/1.0
+Date: Wed, 03 Apr 2013 15:21:53 GMT
+Content-Length: 0
+Keep-Alive: timeout=15,max=100
+```
 
 ![Google analytics pixel](https://gaproxy-1.apphb.com/UA-40176181-1/Wiki/Http-Overview)
