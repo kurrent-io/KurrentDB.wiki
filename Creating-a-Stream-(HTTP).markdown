@@ -5,40 +5,111 @@ Streams can be created explicitly, however if events are written to a non-existe
 *NOTE: it is not currently possible to specify metadata for streams which are created implicitly. This is a known limitation which will be corrected in a future release of Event Store.*
 
 ##Creating a Stream Implicitly
-Any write operation to a non-existent stream will result in that stream being created implicitly. A <code>$stream-created</code> event will appear as the first event in the stream.
+Any write operation to a non-existent stream will result in that stream being created implicitly. 
 
 simple-event.txt:
 
 ```json
-{
-	"CorrelationId" : "0f7fac5b-d9cb-469f-a167-70867728950e",
-	"ExpectedVersion" : "-1",
-	"Events" : [
-			{
-				"EventId" : "0f9fad5b-d9cb-469f-a165-70867728951e",
-   				"EventType" : "Type",
-				"Data" : { "Foo" : "Bar" },
-				"Metadata" : { "Something" : "AValue"}
-			}
-		   ]
-}
+[
+  {
+    "eventId": "fbf4b1a1-b4a3-4dfe-a01f-ec52c34e16e4",
+    "eventType": "event-type",
+    "data": {
+
+      "a": "1"
+    }
+  }
+]
+
 ```
 
-Then posting this data to the /streams/newstream resource will result in the stream being created.
+Then posting this data to the /streams/anewstream resource will result in the stream being created.
 
 ```http
-ouro@ouroboros:~$ curl -i -d @/home/ouro/Downloads/simpleevent.txt "http://127.0.0.1:2113/streams/newstream" -H "Content-Type:application/json"
+ouro@ouroboros:~/src/EventStore.wiki$ curl -i -d @/home/ouro/test.js http://127.0.0.1:2113/streams/newstream -H "Content-Type: application/json"
 HTTP/1.1 201 Created
+Access-Control-Allow-Methods: POST, DELETE, GET, OPTIONS
+Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER
 Access-Control-Allow-Origin: *
-Access-Control-Allow-Methods: POST, GET, PUT, DELETE
 Location: http://127.0.0.1:2113/streams/newstream/1
-Content-Type: application/json
+Content-Type: text/plain; charset: utf-8
 Server: Mono-HTTPAPI/1.0
-Date: Wed, 12 Sep 2012 11:26:28 GMT
+Date: Sat, 29 Jun 2013 18:27:17 GMT
 Content-Length: 0
 Keep-Alive: timeout=15,max=100
+
 ```
 
+We can see it has been created by then trying to read from that stream
+
+```http
+ouro@ouroboros:~/src/EventStore.wiki$ curl -i http://127.0.0.1:2113/streams/anewstream
+HTTP/1.1 200 OK
+Access-Control-Allow-Methods: POST, DELETE, GET, OPTIONS
+Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER
+Access-Control-Allow-Origin: *
+Cache-Control: max-age=0, no-cache, must-revalidate
+Vary: Accept
+ETag: "1;248368668"
+Content-Type: application/vnd.eventstore.atom+json; charset: utf-8
+Server: Mono-HTTPAPI/1.0
+Date: Sat, 29 Jun 2013 18:28:50 GMT
+Content-Length: 1766
+Keep-Alive: timeout=15,max=100
+
+{
+  "title": "Event stream 'anewstream'",
+  "id": "http://127.0.0.1:2113/streams/anewstream",
+  "updated": "2013-06-29T15:28:41.218481Z",
+  "streamId": "anewstream",
+  "author": {
+    "name": "EventStore"
+  },
+  "links": [
+    {
+      "uri": "http://127.0.0.1:2113/streams/anewstream",
+      "relation": "self"
+    },
+    {
+      "uri": "http://127.0.0.1:2113/streams/anewstream/head/backward/20",
+      "relation": "first"
+    },
+    {
+      "uri": "http://127.0.0.1:2113/streams/anewstream/0/forward/20",
+      "relation": "last"
+    },
+    {
+      "uri": "http://127.0.0.1:2113/streams/anewstream/1/forward/20",
+      "relation": "previous"
+    },
+    {
+      "uri": "http://127.0.0.1:2113/streams/anewstream/metadata",
+      "relation": "metadata"
+    }
+  ],
+  "entries": [
+    {
+      "title": "0@anewstream",
+      "id": "http://127.0.0.1:2113/streams/anewstream/0",
+      "updated": "2013-06-29T15:28:41.218456Z",
+      "author": {
+        "name": "EventStore"
+      },
+      "summary": "event-type",
+      "links": [
+        {
+          "uri": "http://127.0.0.1:2113/streams/anewstream/0",
+          "relation": "edit"
+        },
+        {
+          "uri": "http://127.0.0.1:2113/streams/anewstream/0",
+          "relation": "alternate"
+        }
+      ]
+    }
+  ]
+}
+```
 
 ##Creating a Stream Explicitly
 
