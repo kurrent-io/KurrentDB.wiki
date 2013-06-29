@@ -119,12 +119,64 @@ In the example above the server had returned as part of its result:
 
 ```xml
    <link href="http://127.0.0.1:2113/streams/newstream" rel="self" />
-   <link href="http://127.0.0.1:2113/streams/newstream" rel="first" />
-   <link href="http://127.0.0.1:2113/streams/newstream/range/19/20" rel="last" />
-   <link href="http://127.0.0.1:2113/streams/newstream/range/22/20" rel="previous" />
+   <link href="http://127.0.0.1:2113/streams/newstream/head/backward/20" rel="first" />
+   <link href="http://127.0.0.1:2113/streams/newstream/0/forward/20" rel="last" />
+   <link href="http://127.0.0.1:2113/streams/newstream/1/forward/20" rel="previous" />
+   <link href="http://127.0.0.1:2113/streams/newstream/metadata" rel="metadata" />
 ```
 
-This is saying that there is not a next rel url (this means all the information is in this request). It is also saying that this url is the first link. When dealing with these urls there are two ways of reading the data in the stream. You can either go to the last link and then move forward following next or you can go to the first link and follow the previous links.
+This is saying that there is not a next rel url (this means all the information is in this request). It is also saying that this url is the first link. When dealing with these urls there are two ways of reading the data in the stream. You can either go to the last link and then move forward following prev or you can go to the first link and follow the next links.  The last item will not have a next rel link.
+
+If you want to follow a live stream then you would keep following the prev links. When you reach the end (current portion) of a stream you will receive an empty document that does not have entries (or a prev rel link). You should then continue polling this uri (in the future a document will appear here). This can be seen by trying the previous link from the above feed.
+
+```http
+ouro@ouroboros:~/src/EventStore.wiki$ curl -i http://127.0.0.1:2113/streams/newstream/1/forward/20 
+HTTP/1.1 200 OK
+Access-Control-Allow-Methods: GET, OPTIONS
+Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER
+Access-Control-Allow-Origin: *
+Cache-Control: max-age=0, no-cache, must-revalidate
+Vary: Accept
+ETag: "0;248368668"
+Content-Type: application/vnd.eventstore.atom+json; charset: utf-8
+Server: Mono-HTTPAPI/1.0
+Date: Sat, 29 Jun 2013 18:12:58 GMT
+Content-Length: 762
+Keep-Alive: timeout=15,max=100
+
+{
+  "title": "Event stream 'newstream'",
+  "id": "http://127.0.0.1:2113/streams/newstream",
+  "updated": "0001-01-01T00:00:00Z",
+  "streamId": "newstream",
+  "author": {
+    "name": "EventStore"
+  },
+  "links": [
+    {
+      "uri": "http://127.0.0.1:2113/streams/newstream",
+      "relation": "self"
+    },
+    {
+      "uri": "http://127.0.0.1:2113/streams/newstream/head/backward/20",
+      "relation": "first"
+    },
+    {
+      "uri": "http://127.0.0.1:2113/streams/newstream/0/forward/20",
+      "relation": "last"
+    },
+    {
+      "uri": "http://127.0.0.1:2113/streams/newstream/0/backward/20",
+      "relation": "next"
+    },
+    {
+      "uri": "http://127.0.0.1:2113/streams/newstream/metadata",
+      "relation": "metadata"
+    }
+  ],
+  "entries": []
+}
+```
 
 When parsing an atom subscription the ids of events will always stay the same. This is important for figuring out when things are pointing to the same event.
 
