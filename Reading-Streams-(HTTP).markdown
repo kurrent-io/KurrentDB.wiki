@@ -304,7 +304,7 @@ It is also important to note that you should **never** bookmark links aside from
 
 #Reading All Events
 
-There is a special paged feed for all events that is named $all. The same paged form of reading described above can be used to read all events for the entire node by pointing the stream at /streams/$all.
+There is a special paged feed for all events that is named $all. The same paged form of reading described above can be used to read all events for the entire node by pointing the stream at /streams/$all. As it is just a stream in the system, all other things can be done with it (eg headers/embed body/etc). You are not however allowed to post to this stream.
 
 ```http
 greg@ouroboros:~/src/retrospective/research/stupidmono$ curl -i http://127.0.0.:2113/streams/%24all
@@ -500,7 +500,7 @@ Keep-Alive: timeout=15,max=100
 ```
 
 ###body
-The body embed parameter will put the json/xml body of the events into the feed as well depending on the type of the feed. This can be seen in the following http request (note the field "data" that is added). As it is just a stream in the system, all other things can be done with it (eg headers/embed body/etc).
+The body embed parameter will put the json/xml body of the events into the feed as well depending on the type of the feed. This can be seen in the following http request (note the field "data" that is added). 
 
 ```http
 ouro@ouroboros:~/src/EventStore.wiki$ curl -i http://127.0.0.1:2113/streams/newstream?embed=body
