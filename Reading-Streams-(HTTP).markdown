@@ -302,6 +302,60 @@ It is also important to note that all links with the exception of the head link 
 
 It is also important to note that you should **never** bookmark links aside from the head of the stream resource. You should always be following links to get to things. We may in the future change how our internal linkings are working. If you bookmark things other than the head you will break in these scenarios.
 
+#Reading All Events
+
+There is a special paged feed for all events that is named $all. The same paged form of reading described above can be used to read all events for the entire node by pointing the stream at /streams/$all.
+
+```http
+greg@ouroboros:~/src/retrospective/research/stupidmono$ curl -i http://127.0.0.:2113/streams/%24all
+HTTP/1.1 200 OK
+Access-Control-Allow-Methods: POST, DELETE, GET, GET, OPTIONS
+Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER
+Access-Control-Allow-Origin: *
+Cache-Control: max-age=0, no-cache, must-revalidate
+Vary: Accept
+ETag: "26260;248368668"
+Content-Type: application/vnd.eventstore.atom+json; charset: utf-8
+Server: Mono-HTTPAPI/1.0
+Date: Sun, 30 Jun 2013 15:28:56 GMT
+Content-Length: 10000
+Keep-Alive: timeout=15,max=100
+
+{
+  "title": "All events",
+  "id": "http://127.0.0.1:2113/streams/%24all",
+  "updated": "2013-06-30T12:28:47.022528Z",
+  "author": {
+    "name": "EventStore"
+  },
+  "links": [
+    {
+      "uri": "http://127.0.0.1:2113/streams/%24all",
+      "relation": "self"
+    },
+    {
+      "uri": "http://127.0.0.1:2113/streams/%24all/head/backward/20",
+      "relation": "first"
+    },
+    {
+      "uri": "http://127.0.0.1:2113/streams/%24all/00000000000000000000000000000000/forward/20",
+      "relation": "last"
+    },
+    {
+      "uri": "http://127.0.0.1:2113/streams/%24all/000000000000669400000000000066D2/forward/20",
+      "relation": "previous"
+    },
+    {
+      "uri": "http://127.0.0.1:2113/streams/%24all/metadata",
+      "relation": "metadata"
+    }
+  ],
+  "entries": [
+    //snip
+]
+
+```
+
 
 #Conditional Gets
 
@@ -446,7 +500,7 @@ Keep-Alive: timeout=15,max=100
 ```
 
 ###body
-The body embed parameter will put the json/xml body of the events into the feed as well depending on the type of the feed. This can be seen in the following http request (note the field "data" that is added).
+The body embed parameter will put the json/xml body of the events into the feed as well depending on the type of the feed. This can be seen in the following http request (note the field "data" that is added). As it is just a stream in the system, all other things can be done with it (eg headers/embed body/etc).
 
 ```http
 ouro@ouroboros:~/src/EventStore.wiki$ curl -i http://127.0.0.1:2113/streams/newstream?embed=body
