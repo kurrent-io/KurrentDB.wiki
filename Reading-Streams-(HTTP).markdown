@@ -419,7 +419,7 @@ Up until now the feeds that have come down have contained links that point back 
 
 Though these are mostly used by the StreamUI component in the webapi at present there are ways of embedding events and/or further metadata into your stream that are controlled by the embed= parameter.
 
-###rich
+###Rich
 The Rich embed mode will return more properties about the event (eventtype, streamid, position, etc) as can be seen in the following request.
 
 ```http
@@ -499,79 +499,107 @@ Keep-Alive: timeout=15,max=100
 }
 ```
 
-###body
+###Body
 The body embed parameter will put the json/xml body of the events into the feed as well depending on the type of the feed. This can be seen in the following http request (note the field "data" that is added). 
 
 ```http
-ouro@ouroboros:~/src/EventStore.wiki$ curl -i http://127.0.0.1:2113/streams/newstream?embed=body
+ouro@ouroboros:~/src/retrospective/research/stupidmono$ curl -i http://127.0.0.1:2113/streams/aaa?embed=body
 HTTP/1.1 200 OK
 Access-Control-Allow-Methods: POST, DELETE, GET, OPTIONS
 Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER
 Access-Control-Allow-Origin: *
 Cache-Control: max-age=0, no-cache, must-revalidate
 Vary: Accept
-ETag: "0;248368668"
+ETag: "1;248368668"
 Content-Type: application/vnd.eventstore.atom+json; charset: utf-8
 Server: Mono-HTTPAPI/1.0
-Date: Sat, 29 Jun 2013 18:17:05 GMT
-Content-Length: 1572
+Date: Mon, 01 Jul 2013 14:43:27 GMT
+Content-Length: 2184
 Keep-Alive: timeout=15,max=100
 
 {
-  "title": "Event stream 'newstream'",
-  "id": "http://127.0.0.1:2113/streams/newstream",
-  "updated": "2013-06-29T15:12:53.570125Z",
-  "streamId": "newstream",
+  "title": "Event stream 'aaa'",
+  "id": "http://127.0.0.1:2113/streams/aaa",
+  "updated": "2013-07-01T11:43:21.129594Z",
+  "streamId": "aaa",
   "author": {
     "name": "EventStore"
   },
   "links": [
     {
-      "uri": "http://127.0.0.1:2113/streams/newstream",
+      "uri": "http://127.0.0.1:2113/streams/aaa",
       "relation": "self"
     },
     {
-      "uri": "http://127.0.0.1:2113/streams/newstream/head/backward/20",
+      "uri": "http://127.0.0.1:2113/streams/aaa/head/backward/20",
       "relation": "first"
     },
     {
-      "uri": "http://127.0.0.1:2113/streams/newstream/0/forward/20",
+      "uri": "http://127.0.0.1:2113/streams/aaa/0/forward/20",
       "relation": "last"
     },
     {
-      "uri": "http://127.0.0.1:2113/streams/newstream/1/forward/20",
+      "uri": "http://127.0.0.1:2113/streams/aaa/2/forward/20",
       "relation": "previous"
     },
     {
-      "uri": "http://127.0.0.1:2113/streams/newstream/metadata",
+      "uri": "http://127.0.0.1:2113/streams/aaa/metadata",
       "relation": "metadata"
     }
   ],
   "entries": [
     {
       "eventType": "event-type",
-      "eventNumber": 0,
-      "data": "{\n  \"MyEvent\": {\n    \"Something\": \"1\"\n  }\n}",
-      "streamId": "newstream",
+      "eventNumber": 1,
+      "data": "{\n  \"a\": \"1\"\n}",
+      "streamId": "aaa",
       "isJson": true,
       "isMetaData": false,
       "isLinkMetaData": false,
-      "positionEventNumber": 0,
-      "positionStreamId": "newstream",
-      "title": "0@newstream",
-      "id": "http://127.0.0.1:2113/streams/newstream/0",
-      "updated": "2013-06-29T15:12:53.570125Z",
+      "positionEventNumber": 1,
+      "positionStreamId": "aaa",
+      "title": "1@aaa",
+      "id": "http://127.0.0.1:2113/streams/aaa/1",
+      "updated": "2013-07-01T11:43:21.129594Z",
       "author": {
         "name": "EventStore"
       },
       "summary": "event-type",
       "links": [
         {
-          "uri": "http://127.0.0.1:2113/streams/newstream/0",
+          "uri": "http://127.0.0.1:2113/streams/aaa/1",
           "relation": "edit"
         },
         {
-          "uri": "http://127.0.0.1:2113/streams/newstream/0",
+          "uri": "http://127.0.0.1:2113/streams/aaa/1",
+          "relation": "alternate"
+        }
+      ]
+    },
+    {
+      "eventType": "event-type",
+      "eventNumber": 0,
+      "data": "{\n  \"a\": \"1\"\n}",
+      "streamId": "aaa",
+      "isJson": true,
+      "isMetaData": false,
+      "isLinkMetaData": false,
+      "positionEventNumber": 0,
+      "positionStreamId": "aaa",
+      "title": "0@aaa",
+      "id": "http://127.0.0.1:2113/streams/aaa/0",
+      "updated": "2013-07-01T11:43:21.129559Z",
+      "author": {
+        "name": "EventStore"
+      },
+      "summary": "event-type",
+      "links": [
+        {
+          "uri": "http://127.0.0.1:2113/streams/aaa/0",
+          "relation": "edit"
+        },
+        {
+          "uri": "http://127.0.0.1:2113/streams/aaa/0",
           "relation": "alternate"
         }
       ]
