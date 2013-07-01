@@ -278,7 +278,7 @@ The following command line parameters can be passed to <code>EventStore.SingleNo
 	<td>na</td>
 </tr>
 <tr>
-	<td><code>--manager-ip</code>|<code>--int-manager-ip</code>|<code>--internal-manager-ip=VALUE</code></td>
+	<td><code>--manager-ip</code><br><code>--int-manager-ip</code><br><code>--internal-manager-ip=VALUE</code></td>
 	<td>INT_MANAGER_IP</td>
 	<td>internalManagerIp</td>
 	<td>The internal ip address of the node manager</td>
