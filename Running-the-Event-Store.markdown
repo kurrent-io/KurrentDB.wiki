@@ -134,7 +134,7 @@ The following command line parameters can be passed to <code>EventStore.SingleNo
 <tr>
 	<td><code>--worker-threads=VALUE</code></td>
 	<td>WORKER_THREADS</td>
-	<td>workerThreads<td>
+	<td>workerThreads</td>
 	<td>The number of threads in pool for worker services.</td>
 </tr>
 <tr>
