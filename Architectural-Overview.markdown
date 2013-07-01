@@ -60,4 +60,6 @@ PTables also get compacted into larger PTables over time. During this operation 
 
 1 million items takes about 3 seconds to rebuild an index for from the transaction file so even in catastrophic scenarios in reasonably large systems a rebuild of an index is a strategy to consider.
 
+This may sound like a familiar setup for a transactional engine. It is known as a log structured merge tree.
+
 ![Google analytics pixel](https://gaproxy-1.apphb.com/UA-40176181-1/Wiki/Architectural-Overview)
