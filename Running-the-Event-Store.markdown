@@ -98,13 +98,13 @@ The following command line parameters can be passed to <code>EventStore.SingleNo
 <tr>
 	<td><code>-c</code>, <code>--chunkcache</code>, <code>--cached-chunks=VALUE</code></td>
 	<td>CACHED_CHUNKS</td>
-	<td>cachedChunks<td>
+	<td>cachedChunks</td>
 	<td>The number of chunks to cache in unmanaged memory.</td>
 </tr>
 <tr>
 	<td><code>-c</code>, <code>--chunk-cache-size</code>, <code>--cached-chunks=VALUE</code></td>
 	<td>CHUNKS_CACHE_SIZE</td>
-	<td>chunksCacheSize<td>
+	<td>chunksCacheSize</td>
 	<td>The amount of unmanaged memory (in MB) to use for caching chunks.</td>
 </tr>
 <tr>
