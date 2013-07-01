@@ -23,14 +23,14 @@ The following command line parameters can be passed to <code>EventStore.SingleNo
 	<td>na</td>
 </tr>
 <tr>
-	<td><code>--log</code>, <code>--logsdir=VALUE</code></td>
+	<td><code>--log</code><br><code>--logsdir=VALUE</code></td>
 	<td>LOGSDIR</td>
 	<td>logsdir</td>
 	<td>Path on which to keep log files.</td>
 	<td>./logs</td>
 </tr>
 <tr>
-	<td><code>--cfg</code>, <code>--config=VALUE</code></td>
+	<td><code>--cfg</code><br><code>--config=VALUE</code></td>
 	<td>CONFIGS</td>
 	<td>configs</td>
 	<td>Configuration files.</td>
@@ -44,14 +44,14 @@ The following command line parameters can be passed to <code>EventStore.SingleNo
 	<td>127.0.0.1</td>
 </tr>
 <tr>
-	<td><code>-st</code>, <code>--sec-tcp-port=VALUE</code></td>
+	<td><code>-st</code><br><code>--sec-tcp-port=VALUE</code></td>
 	<td>SEC_TCP_PORT</td>
 	<td>secureTcpPort</td>
 	<td>The port to run the secure (SSL) TCP server on.</td>
 	<td>na</td>
 </tr>
 <tr>
-	<td><code>-h</code>, <code>--http-port=VALUE</code></td>
+	<td><code>-h</code><br><code>--http-port=VALUE</code></td>
 	<td>HTTP_PORT</td>
 	<td>httpPort</td>
 	<td>The port to run the HTTP server on.</td>
@@ -65,35 +65,35 @@ The following command line parameters can be passed to <code>EventStore.SingleNo
 	<td>1113</td>
 </tr>
 <tr>
-	<td><code>def</code>|<code>define=</code></td>
+	<td><code>def</code><br><code>define=</code></td>
 	<td>DEFINES</td>
 	<td>defines</td>
 	<td>Run-time conditionals.</td>
 	<td>na</td>
 </tr>
 <tr>
-	<td><code>-s</code>, <code>--stats-period-sec=VALUE</code></td>
+	<td><code>-s</code><br><code>--stats-period-sec=VALUE</code></td>
 	<td>STATS_PERIOD_SEC</td>
 	<td>statsPeriodSec</td>
 	<td>The number of seconds between statistics gathers.</td>
 	<td>15</td>
 </tr>
 <tr>
-	<td><code>-c</code>, <code>--chunkcache</code>, <code>--cached-chunks=VALUE</code></td>
+	<td><code>-c</code><br><code>--chunkcache</code>, <code>--cached-chunks=VALUE</code></td>
 	<td>CACHED_CHUNKS</td>
 	<td>cachedChunks</td>
 	<td>The number of chunks to cache in unmanaged memory.</td>
 	<td>0</td>
 </tr>
 <tr>
-	<td><code>-c</code>, <code>--chunk-cache-size</code>, <code>--cached-chunks=VALUE</code></td>
+	<td><code>-c</code><br><code>--chunk-cache-size</code>, <code>--cached-chunks=VALUE</code></td>
 	<td>CHUNKS_CACHE_SIZE</td>
 	<td>chunksCacheSize</td>
 	<td>The amount of unmanaged memory (in MB) to use for caching chunks.</td>
 	<td>0</td>
 </tr>
 <tr>
-	<td><code>-d</code>, <code>--db=VALUE</code></td>
+	<td><code>-d</code><br><code>--db=VALUE</code></td>
 	<td>DB</TD>
 	<td>db</TD>
 	<td>The path the db should be loaded/saved to.</td>
@@ -128,21 +128,21 @@ The following command line parameters can be passed to <code>EventStore.SingleNo
 	<td>5</td>
 </tr>
 <tr>
-	<td><code>--prefixes</code>|<code>--http-prefix=VALUE</code></td>
+	<td><code>--prefixes</code><br><code>--http-prefix=VALUE</code></td>
 	<td>HTTP_PREFIXES</td>
 	<td>httpPrefixes</td>
 	<td>The prefixes that the http server should respond to.</td>
 	<td>na</td>
 </tr>
 <tr>
-	<td><code>--pt</code>|<code>--prepare-timeout=VALUE</code></td>
+	<td><code>--pt</code><br><code>--prepare-timeout=VALUE</code></td>
 	<td>PREPARE_TIMEOUT_MS</td>
 	<td>prepareTimeoutMs</td>
 	<td>The timeout in milliseconds of a prepare.</td>
 	<td>2000</td>
 </tr>
 <tr>
-	<td><code>--ct</code>|<code>--commit-timeout=VALUE</code></td>
+	<td><code>--ct</code><br><code>--commit-timeout=VALUE</code></td>
 	<td>COMMIT_TIMEOUT_MS</td>
 	<td>commitTimeoutMs</td>
 	<td>The timeout in milliseconds of a commit.</td>
@@ -180,56 +180,56 @@ The following command line parameters can be passed to <code>EventStore.SingleNo
 	<td span="4">In high availability version only</td>
 </tr>
 <tr>
-	<td><code>--int-ip</code>|<code>--internal-ip=VALUE</code></td>
+	<td><code>--int-ip</code><br><code>--internal-ip=VALUE</code></td>
 	<td>INT_IP</td>
 	<td>internalIp</td>
 	<td>Internal IP Address. (eg for replication, ui, and internal communications)</td>
 	<td>127.0.0.1</td>
 </tr>
 <tr>
-	<td><code>--ext-ip</code>|<code>--internal-ip=VALUE</code></td>
+	<td><code>--ext-ip</code><br><code>--internal-ip=VALUE</code></td>
 	<td>EXT_IP</td>
 	<td>externalIp</td>
 	<td>External IP Address. (eg for clients to talk to)</td>
 	<td>127.0.0.1</td>
 </tr>
 <tr>
-	<td><code>--int-http-port</code>|<code>--internal-http-port=VALUE</code></td>
+	<td><code>--int-http-port</code><br><code>--internal-http-port=VALUE</code></td>
 	<td>INT_HTTP_PORT</td>
 	<td>internalHttpPort</td>
 	<td>Internal Http Port. (eg for Gossip and UI)</td>
 	<td>2112</td>
 </tr>
 <tr>
-	<td><code>--ext-http-port</code>|<code>--external-http-port=VALUE</code></td>
+	<td><code>--ext-http-port</code><br><code>--external-http-port=VALUE</code></td>
 	<td>EXT_HTTP_PORT</td>
 	<td>externalHttpPort</td>
 	<td>External Http Port. (eg for clients over ATOM)</td>
 	<td>2113</td>
 </tr>
 <tr>
-	<td><code>--int-tcp-port</code>|<code>--internal-tcp-port=VALUE</code></td>
+	<td><code>--int-tcp-port</code><br><code>--internal-tcp-port=VALUE</code></td>
 	<td>INT_TCP_PORT</td>
 	<td>internalTcpPort</td>
 	<td>Internal Tcp Port (eg for replication)</td>
 	<td>1112</td>
 </tr>
 <tr>
-	<td><code>--int-sec-tcp-port</code>|<code>--internal-secure-tcp-port=VALUE</code></td>
+	<td><code>--int-sec-tcp-port</code><br><code>--internal-secure-tcp-port=VALUE</code></td>
 	<td>INT_SEC_TCP_PORT</td>
 	<td>internalSecureTcpPort</td>
 	<td>Internal Secure Tcp Port (eg for replication over SSL)</td>
 	<td>na</td>
 </tr>
 <tr>
-	<td><code>--ext-tcp-port</code>|<code>--external-tcp-port=VALUE</code></td>
+	<td><code>--ext-tcp-port</code><br><code>--external-tcp-port=VALUE</code></td>
 	<td>EXT_TCP_PORT</td>
 	<td>externalTcpPort</td>
 	<td>External Tcp Port (eg for clients)</td>
 	<td>1113</td>
 </tr>
 <tr>
-	<td><code>--ext-sec-tcp-port</code>|<code>--external-secure-tcp-port=VALUE</code></td>
+	<td><code>--ext-sec-tcp-port</code><br><code>--external-secure-tcp-port=VALUE</code></td>
 	<td>EXT_SEC_TCP_PORT</td>
 	<td>externalSecureTcpPort</td>
 	<td>External Secure Tcp Port (eg for clients SSL)</td>
@@ -243,7 +243,7 @@ The following command line parameters can be passed to <code>EventStore.SingleNo
 	<td>na</td>
 </tr>
 <tr>
-	<td><code>--nodes-count</code>|<code>--cluster-size=VALUE</code></td>
+	<td><code>--nodes-count</code><br><code>--cluster-size=VALUE</code></td>
 	<td>CLUSTER_SIZE</td>
 	<td>clusterSize</td>
 	<td>The overall size of the cluster (active nodes)</td>
@@ -264,7 +264,7 @@ The following command line parameters can be passed to <code>EventStore.SingleNo
 	<td>2</td>
 </tr>
 <tr>
-	<td><code>--f<code>|<code>--fake-dns=VALUE</code></td>
+	<td><code>--f<code><br><code>--fake-dns=VALUE</code></td>
 	<td>FAKE_DNS</td>
 	<td>fakeDns</td>
 	<td>Used to do discovery without a dns setup for the cluster</td>
