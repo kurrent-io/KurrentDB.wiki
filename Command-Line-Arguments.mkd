@@ -285,21 +285,21 @@ The following command line parameters can be passed to <code>EventStore.SingleNo
 	<td>127.0.0.1</td>
 </tr>
 <tr>
-	<td><code>--ext-manager-ip</code>|<code>--external-manager-ip=VALUE</code></td>
+	<td><code>--ext-manager-ip</code><br><code>--external-manager-ip=VALUE</code></td>
 	<td>EXT_MANAGER_IP</td>
 	<td>externalManagerIp</td>
 	<td>The external ip address of the node manager</td>
 	<td>127.0.0.1</td>
 </tr>
 <tr>
-	<td><code>--manager-port</code>|<code>--int-manager-http-port</code>|<code>--internal-manager-http-port=VALUE</code></td>
+	<td><code>--manager-port</code><br><code>--int-manager-http-port</code><br><code>--internal-manager-http-port=VALUE</code></td>
 	<td>INT_MANAGER_HTTP_PORT</td>
 	<td>internalManagerHttpPort</td>
 	<td>The internal http port of the node manager</td>
 	<td>30777</td>
 </tr>
 <tr>
-	<td><code>--ext-manager-http-port</code>|<code>--external-manager-http-port=VALUE</code></td>
+	<td><code>--ext-manager-http-port</code><br><code>--external-manager-http-port=VALUE</code></td>
 	<td>EXT_MANAGER_HTTP_PORT</td>
 	<td>externalManagerHttpPort</td>
 	<td>The external http port of the node manager</td>
