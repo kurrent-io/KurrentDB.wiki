@@ -90,10 +90,6 @@ The following command line parameters can be passed to <code>EventStore.SingleNo
 	<td>Run-time conditionals.</td>
 </tr>
 <tr>
-	<td><code>-h</code>, <code>--http-port=VALUE</code></td>
-	<td>The port to run the HTTP server on.</td>
-</tr>
-<tr>
 	<td><code>-s</code>, <code>--stats-period-sec=VALUE</code></td>
 	<td>STATS_PERIOD_SEC</td>
 	<td>statsPeriodSec</td>
