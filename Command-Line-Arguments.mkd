@@ -128,21 +128,21 @@ The following command line parameters can be passed to <code>EventStore.SingleNo
 	<td>5</td>
 </tr>
 <tr>
-	<td><code>--prefixes, --http-prefix=VALUE</code></td>
+	<td><code>--prefixes</code>|<code>--http-prefix=VALUE</code></td>
 	<td>HTTP_PREFIXES</td>
 	<td>httpPrefixes</td>
 	<td>The prefixes that the http server should respond to.</td>
 	<td>na</td>
 </tr>
 <tr>
-	<td><code>--pt, --prepare-timeout=VALUE</code></td>
+	<td><code>--pt</code>|<code>--prepare-timeout=VALUE</code></td>
 	<td>PREPARE_TIMEOUT_MS</td>
 	<td>prepareTimeoutMs</td>
 	<td>The timeout in milliseconds of a prepare.</td>
 	<td>2000</td>
 </tr>
 <tr>
-	<td><code>--ct, --commit-timeout=VALUE</code></td>
+	<td><code>--ct</code>|<code>--commit-timeout=VALUE</code></td>
 	<td>COMMIT_TIMEOUT_MS</td>
 	<td>commitTimeoutMs</td>
 	<td>The timeout in milliseconds of a commit.</td>
@@ -180,56 +180,56 @@ The following command line parameters can be passed to <code>EventStore.SingleNo
 	<td span="4">In high availability version only</td>
 </tr>
 <tr>
-	<td><code>--int-ip|internal-ip=VALUE</code></td>
+	<td><code>--int-ip</code>|<code>--internal-ip=VALUE</code></td>
 	<td>INT_IP</td>
 	<td>internalIp</td>
 	<td>Internal IP Address. (eg for replication, ui, and internal communications)</td>
 	<td>127.0.0.1</td>
 </tr>
 <tr>
-	<td><code>--ext-ip|internal-ip=VALUE</code></td>
+	<td><code>--ext-ip</code>|<code>--internal-ip=VALUE</code></td>
 	<td>EXT_IP</td>
 	<td>externalIp</td>
 	<td>External IP Address. (eg for clients to talk to)</td>
 	<td>127.0.0.1</td>
 </tr>
 <tr>
-	<td><code>--int-http-port|internal-http-port=VALUE</code></td>
+	<td><code>--int-http-port</code>|<code>--internal-http-port=VALUE</code></td>
 	<td>INT_HTTP_PORT</td>
 	<td>internalHttpPort</td>
 	<td>Internal Http Port. (eg for Gossip and UI)</td>
 	<td>2112</td>
 </tr>
 <tr>
-	<td><code>--ext-http-port|external-http-port=VALUE</code></td>
+	<td><code>--ext-http-port</code>|<code>--external-http-port=VALUE</code></td>
 	<td>EXT_HTTP_PORT</td>
 	<td>externalHttpPort</td>
 	<td>External Http Port. (eg for clients over ATOM)</td>
 	<td>2113</td>
 </tr>
 <tr>
-	<td><code>--int-tcp-port|internal-tcp-port=VALUE</code></td>
+	<td><code>--int-tcp-port</code>|<code>--internal-tcp-port=VALUE</code></td>
 	<td>INT_TCP_PORT</td>
 	<td>internalTcpPort</td>
 	<td>Internal Tcp Port (eg for replication)</td>
 	<td>1112</td>
 </tr>
 <tr>
-	<td><code>--int-sec-tcp-port|internal-secure-tcp-port=VALUE</code></td>
+	<td><code>--int-sec-tcp-port</code>|<code>--internal-secure-tcp-port=VALUE</code></td>
 	<td>INT_SEC_TCP_PORT</td>
 	<td>internalSecureTcpPort</td>
 	<td>Internal Secure Tcp Port (eg for replication over SSL)</td>
 	<td>na</td>
 </tr>
 <tr>
-	<td><code>--ext-tcp-port|external-tcp-port=VALUE</code></td>
+	<td><code>--ext-tcp-port</code>|<code>--external-tcp-port=VALUE</code></td>
 	<td>EXT_TCP_PORT</td>
 	<td>externalTcpPort</td>
 	<td>External Tcp Port (eg for clients)</td>
 	<td>1113</td>
 </tr>
 <tr>
-	<td><code>--ext-sec-tcp-port|external-secure-tcp-port=VALUE</code></td>
+	<td><code>--ext-sec-tcp-port</code>|<code>--external-secure-tcp-port=VALUE</code></td>
 	<td>EXT_SEC_TCP_PORT</td>
 	<td>externalSecureTcpPort</td>
 	<td>External Secure Tcp Port (eg for clients SSL)</td>
@@ -243,7 +243,7 @@ The following command line parameters can be passed to <code>EventStore.SingleNo
 	<td>na</td>
 </tr>
 <tr>
-	<td><code>--nodes-count|cluster-size=VALUE</code></td>
+	<td><code>--nodes-count</code>|<code>--cluster-size=VALUE</code></td>
 	<td>CLUSTER_SIZE</td>
 	<td>clusterSize</td>
 	<td>The overall size of the cluster (active nodes)</td>
@@ -264,7 +264,7 @@ The following command line parameters can be passed to <code>EventStore.SingleNo
 	<td>2</td>
 </tr>
 <tr>
-	<td><code>--f|fake-dns=VALUE</code></td>
+	<td><code>--f<code>|<code>--fake-dns=VALUE</code></td>
 	<td>FAKE_DNS</td>
 	<td>fakeDns</td>
 	<td>Used to do discovery without a dns setup for the cluster</td>
@@ -278,28 +278,28 @@ The following command line parameters can be passed to <code>EventStore.SingleNo
 	<td>na</td>
 </tr>
 <tr>
-	<td><code>--manager-ip|int-manager-ip|internal-manager-ip=VALUE</code></td>
+	<td><code>--manager-ip</code>|<code>--int-manager-ip</code>|<code>--internal-manager-ip=VALUE</code></td>
 	<td>INT_MANAGER_IP</td>
 	<td>internalManagerIp</td>
 	<td>The internal ip address of the node manager</td>
 	<td>127.0.0.1</td>
 </tr>
 <tr>
-	<td><code>--ext-manager-ip|external-manager-ip=VALUE</code></td>
+	<td><code>--ext-manager-ip</code>|<code>--external-manager-ip=VALUE</code></td>
 	<td>EXT_MANAGER_IP</td>
 	<td>externalManagerIp</td>
 	<td>The external ip address of the node manager</td>
 	<td>127.0.0.1</td>
 </tr>
 <tr>
-	<td><code>--manager-port|int-manager-http-port|internal-manager-http-port=VALUE</code></td>
+	<td><code>--manager-port</code>|<code>--int-manager-http-port</code>|<code>--internal-manager-http-port=VALUE</code></td>
 	<td>INT_MANAGER_HTTP_PORT</td>
 	<td>internalManagerHttpPort</td>
 	<td>The internal http port of the node manager</td>
 	<td>30777</td>
 </tr>
 <tr>
-	<td><code>--ext-manager-http-port|external-manager-http-port=VALUE</code></td>
+	<td><code>--ext-manager-http-port</code>|<code>--external-manager-http-port=VALUE</code></td>
 	<td>EXT_MANAGER_HTTP_PORT</td>
 	<td>externalManagerHttpPort</td>
 	<td>The external http port of the node manager</td>
