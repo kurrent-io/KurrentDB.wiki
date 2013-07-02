@@ -57,7 +57,7 @@ Keep-Alive: timeout=15,max=100
 
 ```
 
-If you go to your UI after this command and to the "Streams" tab. You will see your stream has recently been created. You can then click on it to get an html representation of your stream (or you can navigate directly to http://127.0.0.1:2113/streams/newstream).
+If you go to your UI after this command and to the "Streams" tab. You will see your stream has recently been created, if you post to a stream that doesn't exist the Event Store will create it. You can then click on it to get an html representation of your stream (or you can navigate directly to http://127.0.0.1:2113/streams/newstream).
 
 ###Reading From a Stream
 
@@ -107,3 +107,5 @@ Keep-Alive: timeout=15,max=100
    </entry>
 </feed>
 ```
+
+This curl command told the system that we wanted the feed returned to us in atom+xml (*pro tip: you can also try vnd.eventstore.atom+json if you prefer json like we do!). The feed that we pulled has a single item inside of it, the one we recently posted.
