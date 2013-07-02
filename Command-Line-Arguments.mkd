@@ -219,17 +219,24 @@ The following parameters are supported by the Event Store
 	<td>na</td>
 </tr>
 <tr>
-	<td><code>certificate-file=VALUE</code></td>
+	<td><code>--certificate-file=VALUE</code></td>
 	<td>CERTIFICATE_FIL</td>
 	<td>certificateFile</td>
 	<td>The file of the certificate to use</td>
 	<td>na</td>
 </tr>
 <tr>
-	<td><code>certificate-password=VALUE</code></td>
+	<td><code>--certificate-password=VALUE</code></td>
 	<td>CERTIFICATE_PASSWORD</td>
 	<td>certificatePassword</td>
 	<td>The password to certificate in file.</td>
+	<td>na</td>
+</tr>
+<tr>
+	<td><code>--min-flush-delay=VALUE</code></td>
+	<td>MIN_FLUSH_DELAY</td>
+	<td>minFlushDelay</td>
+	<td>The minimum flush delay to be added when writing under heavy load. Not normally set</td>
 	<td>na</td>
 </tr>
 <tr>
