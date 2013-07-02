@@ -23,7 +23,7 @@ The latest build of the .NET Client API is available as a package named [EventSt
 - [Client Error Handling](wiki/Client-Error-Handling)
 - [Which API to Use?] (wiki/Which-API)
 - [Stream Metadata] (wiki/Stream-Metadata-Parameters)
-
+- [Config Options] (wiki/Command-Line-Arguments)
 ###HTTP API
 
 - [Overview](wiki/HTTP-Overview)
