@@ -22,7 +22,7 @@ As the Event Store itself is handling all security requests it will have all inf
 
 #Hybrid Options
 
-Even if using a reserse proxy in a trusted solution like above you can support external authentication from the Event Store itself.
+Even if using a reserse proxy in a trusted solution like above you can support external authentication from the Event Store itself. This can be done but turning on the trusted intermediary option in your config. This allows the intermediary to write a header with the user information that the Event Store will use. You can further discussion on this in the [HTTP headers section] (wiki/Optional-Http-Headers)
 
 
 ![Google analytics pixel](https://gaproxy-1.apphb.com/UA-40176181-1/ArchitectureSetup)
