@@ -40,7 +40,7 @@ To begin let's open notepad. Copy and paste the following event definition into 
 
 Now to write our event to a stream we would issue the following curl command.
 
-`ouro@ouroboros:~/src/EventStore.wiki$ curl -i -d @/home/ouro/test.js "http://127.0.0.1:2113/streams/newstream" -H "Content-Type:application/json"`
+`ouro@ouroboros:~/src/EventStore.wiki$ curl -i -d @event.txt "http://127.0.0.1:2113/streams/newstream" -H "Content-Type:application/json"`
 
 ```http
 HTTP/1.1 201 Created
