@@ -1,0 +1,63 @@
+This document describes how to "Get Started" with the Event Store providing you are interested in using Atom as your primary interface. We will cover installation of the Event Store and taking you through the basic operation such as writing to a stream, reading from a stream, and subscribing to a stream.
+
+**This setup is intended as an experimental setup or for a developer's machine, it is not intended to describe a production setup**
+
+This document assumes that you also have [curl](http://curl.haxx.se/) installed on your machine.
+
+###Installation
+
+To start go to http://geteventstore.com and download the binaries into a folder. For this document it is assumed that you are in windows. If you are in linux or in another environment the Event Store likely works there but you will have to follow further instructions for setup. See [Installing on non-windows platforms](Installing).
+
+Once you have the zip file unzipped, open up an administrator console. cd into the directory where you have installed the Event Store. On the command line enter:
+
+<code>EventStore.SingleNode.exe --db ./db --log ./logs --run-projections</code>
+
+This will start the EventStore and will put the database in the path ./db and the logs in ./logs. You can view further command line options (there are many!) [here](Command-Line-Arguments). It is important to note that it is being run in an admin context because it will start a HTTP server through IIS. If you were to be running in a more permanent situation you would likely want to provide for an ACL in windows such as:
+
+<code>netsh http add urlacl url=http://+:2113/ user=DOMAIN\username</code>
+
+The Event Store should be now up and running on your machine. You can browse to http://127.0.0.1:2113/ to see the admin console. The console will ask for a username and password. By default it is admin:changeit.
+
+#Writing Events to an Event Stream
+
+The first operation we will look at is how to write to a stream. The Event Store operates on a concept of Event Streams. These are partition points in the system. If you are Event Sourcing a domain model a stream would equate to an aggregate. The Event Store can easily handle hundreds of millions of streams. Don't be afraid to make many of them.
+
+To begin let's open notepad. Copy and paste the following event definition into notepad and save it as event.txt.
+
+```json
+[
+  {
+    "eventId": "fbf4a1a1-b4a3-4dfe-a01f-ec52c34e16e4",
+    "eventType": "event-type",
+    "data": {
+
+      "a": "1"
+    }
+  }
+
+]
+```
+
+Now to write our event to a stream we would issue the following curl command.
+
+`ouro@ouroboros:~/src/EventStore.wiki$ curl -i -d @/home/ouro/test.js "http://127.0.0.1:2113/streams/newstream" -H "Content-Type:application/json"`
+
+```http
+HTTP/1.1 201 Created
+Access-Control-Allow-Methods: POST, DELETE, GET, OPTIONS
+Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER
+Access-Control-Allow-Origin: *
+Location: http://127.0.0.1:2113/streams/newstream/0
+Content-Type: text/plain; charset: utf-8
+Server: Mono-HTTPAPI/1.0
+Date: Fri, 28 Jun 2013 12:17:59 GMT
+Content-Length: 0
+Keep-Alive: timeout=15,max=100
+
+```
+
+If you go to your UI after this command and to the "streams" tab. You will see your stream has recently been created. You can then click on it to get an html representation of your stream (or you can navigate directly to http://127.0.0.1:2113/streams/newstream).
+
+###Reading From a Stream
+
+
