@@ -4,7 +4,7 @@ This document describes how to "Get Started" with the Event Store providing you 
 
 This document assumes that you also have [curl](http://curl.haxx.se/) installed on your machine.
 
-###Installation
+#Installation
 
 To start go to http://geteventstore.com and download the binaries into a folder. For this document it is assumed that you are in windows. If you are in linux or in another environment the Event Store likely works there but you will have to follow further instructions for setup. See [Installing on non-windows platforms](Installing).
 
@@ -12,7 +12,7 @@ Once you have the zip file unzipped, open up an administrator console. cd into t
 
 <code>EventStore.SingleNode.exe --db ./db --log ./logs --run-projections</code>
 
-This will start the EventStore and will put the database in the path ./db and the logs in ./logs. You can view further command line options (there are many!) [here](Command-Line-Arguments). It is important to note that it is being run in an admin context because it will start a HTTP server through IIS. If you were to be running in a more permanent situation you would likely want to provide for an ACL in windows such as:
+This will start the EventStore and will put the database in the path ./db and the logs in ./logs. You can view further command line options (there are many!) [here](Command-Line-Arguments). It is important to note that it is being run in an admin context because it will start a HTTP server through http.sys. If you were to be running in a more permanent situation you would likely want to provide for an ACL in windows such as:
 
 <code>netsh http add urlacl url=http://+:2113/ user=DOMAIN\username</code>
 
@@ -40,7 +40,7 @@ To begin let's open notepad. Copy and paste the following event definition into 
 
 Now to write our event to a stream we would issue the following curl command.
 
-`ouro@ouroboros:~/src/EventStore.wiki$ curl -i -d @event.txt "http://127.0.0.1:2113/streams/newstream" -H "Content-Type:application/json"`
+`ouro@ouroboros:~/src/EventStore.wiki$ curl -i -d @/home/ouro/test.js "http://127.0.0.1:2113/streams/newstream" -H "Content-Type:application/json"`
 
 ```http
 HTTP/1.1 201 Created
@@ -58,6 +58,6 @@ Keep-Alive: timeout=15,max=100
 
 If you go to your UI after this command and to the "streams" tab. You will see your stream has recently been created. You can then click on it to get an html representation of your stream (or you can navigate directly to http://127.0.0.1:2113/streams/newstream).
 
-###Reading From a Stream
+#Reading From a Stream
 
 
