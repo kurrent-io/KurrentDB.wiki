@@ -5,6 +5,7 @@ Posts to the stream must be of the following forms.
 simple-event.txt:
 
 ```json
+[
   {
     "eventId": "fbf4a1a1-b4a3-4dfe-a01f-ec52c34e16e4",
     "eventType": "event-type",
