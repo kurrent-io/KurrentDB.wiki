@@ -33,7 +33,7 @@ The latest build of the .NET Client API is available as a package named [EventSt
 - [Reading streams] (wiki/Reading-Streams-%28HTTP%29)
 - [Deleting a stream](wiki/Deleting-a-Stream-%28HTTP%29)
 - [Stream Metadata](wiki/Stream-Metadata-%28HTTP%29)
-- [Optional HTTP Headers] (wiki/wiki/Optional-Http-Headers)
+- [Optional HTTP Headers] (wiki/Optional-Http-Headers)
 - [Setup] (wiki/Architecture-Setup%28HTTP%29)
 - [Setting up SSL in Linux] (wiki/Setting-Up-SSL-In-Linux)
 - [Setting up SSL in Windows] (wiki/Setting-Up-SSL-In-Windows)
