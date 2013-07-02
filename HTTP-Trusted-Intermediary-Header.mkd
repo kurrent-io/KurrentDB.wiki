@@ -9,3 +9,5 @@ X-ES-TrustedAuth: "root; admin, other"
 The header has the form of "{user}; group, group1". This information will then be used with the internal Event Store ACLs to handle security. 
 
 It is important to note that this feature is <B>DISABLED</B> by default. You must specifically opt into this feature by running the Event Store with the Enable Trusted Intermediary command/config option.
+
+![Google analytics pixel](https://gaproxy-1.apphb.com/UA-40176181-1/Wiki/HTTP-Trusted-Intermediary-Header)

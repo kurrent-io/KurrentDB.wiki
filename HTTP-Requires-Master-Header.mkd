@@ -91,3 +91,4 @@ Access-Control-Allow-Origin: *
 Date: Thu, 27 Jun 2013 14:48:28 GMT
 
 ```
+![Google analytics pixel](https://gaproxy-1.apphb.com/UA-40176181-1/Wiki/HTTP-RequiresMaster-Header)

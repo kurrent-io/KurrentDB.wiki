@@ -51,3 +51,4 @@ Date: Thu, 27 Jun 2013 14:47:10 GMT
 Content-Length: 0
 Keep-Alive: timeout=15,max=100
 ```
+![Google analytics pixel](https://gaproxy-1.apphb.com/UA-40176181-1/Wiki/HTTP-ExpectedVersionHeader)
