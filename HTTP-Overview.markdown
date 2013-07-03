@@ -111,7 +111,7 @@ Keep-Alive: timeout=15,max=100
 
 or
 
-`greg@ouroboros:~/src/EventStore.wiki$ curl -i -H "Accept:text/xml"` "http://127.0.0.1:2113/streams/newstream"
+`greg@ouroboros:~/src/EventStore.wiki$ curl -i -H "Accept:text/xml" "http://127.0.0.1:2113/streams/newstream"`
 
 ```http
 
