@@ -293,8 +293,9 @@ Connection: close
 
 I will get an error if I try to post this as XML. I can however post it as JSON.
 
+`ouro@ouroboros:~$ curl -i -d @/home/ouro/Downloads/simpleevent.txt "http://127.0.0.1:2113/streams/newstream" -H "Content-Type:application/json"`
+
 ```http
-ouro@ouroboros:~$ curl -i -d @/home/ouro/Downloads/simpleevent.txt "http://127.0.0.1:2113/streams/newstream" -H "Content-Type:application/json"
 HTTP/1.1 201 Created
 Access-Control-Allow-Origin: *
 Access-Control-Allow-Methods: POST, GET, PUT, DELETE
