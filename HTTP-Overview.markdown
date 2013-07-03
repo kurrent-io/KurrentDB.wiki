@@ -56,8 +56,9 @@ There will likely be additions in the future for protobufs and bson.
 
 As an example you can either use content-type or you can use a ?format=xml in the URL to decide the format type that you receive. This is due to some clients not dealing well with HTTP headers, it can also be useful with some caching systems as the URLs then are unique. This applies to all URLs used within the AtomPub system including /event/{id} links. The general prefered mechanism however is for you to set [Accept Headers] in your http request. All http based interactions with the Event Store support multiple formats. As of time of the writing the accepted content types for streams are application/atom+xml, vnd.eventstore.atom+json, application/xml, application/json, and text. This pattern is followed for atomsvc and atomcat as well. If you were to post with an accept of application/atom+xml then your repsonse will be application/atom+xml, if you did the same post with application/xml you will get back the atom feed in an xml format but without the atom+xml content type. as an example:
 
+`ouro@ouroboros:~$ curl -i -H "Accept:application/atom+xml" "http://127.0.0.1:2113/streams/anewstream"`
+
 ```http
-ouro@ouroboros:~$ curl -i -H "Accept:application/atom+xml" "http://127.0.0.1:2113/streams/anewstream"
 HTTP/1.1 200 OK
 Access-Control-Allow-Origin: *
 Access-Control-Allow-Methods: POST, GET, PUT, DELETE
@@ -110,8 +111,10 @@ Keep-Alive: timeout=15,max=100
 
 or
 
+`greg@ouroboros:~/src/EventStore.wiki$ curl -i -H "Accept:text/xml"` "http://127.0.0.1:2113/streams/newstream"
+
 ```http
-greg@ouroboros:~/src/EventStore.wiki$ curl -i -H "Accept:text/xml" "http://127.0.0.1:2113/streams/newstream"
+
 HTTP/1.1 200 OK
 Access-Control-Allow-Methods: POST, DELETE, GET, OPTIONS
 Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER
@@ -166,8 +169,10 @@ Keep-Alive: timeout=15,max=100
 
 The same feed could also be acquired as vnd.eventstore.atom+json or application/json depending on accept headers given.
 
+`ouro@ouroboros:~/src/EventStore.wiki$ curl -i "http://127.0.0.1:2113/streams/newstream" -H "Content-Type:application/json" -u admin:changeit`
+
 ```http
-ouro@ouroboros:~/src/EventStore.wiki$ curl -i "http://127.0.0.1:2113/streams/newstream" -H "Content-Type:application/json" -u admin:changeit
+
 HTTP/1.1 200 OK
 Access-Control-Allow-Methods: POST, DELETE, GET, OPTIONS
 Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER
@@ -273,8 +278,10 @@ simple-event.txt:
 }
 ```
 
+`greg@ouroboros:~$ curl -i -d @simple-event.txt "http://127.0.0.1:2113/streams/newstream" -H "Content-Type:text/xml"`
+
+
 ```http
-greg@ouroboros:~$ curl -i -d @simple-event.txt "http://127.0.0.1:2113/streams/newstream" -H "Content-Type:text/xml"
 HTTP/1.1 400 Write request body cannot be deserialized
 Access-Control-Allow-Methods: DELETE, GET, POST
 Server: Mono-HTTPAPI/1.0
@@ -301,15 +308,12 @@ Keep-Alive: timeout=15,max=100
 
 When dealing with retreiving an event from a stream you can also ask for it in either xml or json (internally it will be converted for you). As we saw in the above example the event was pushed in json. It can be requested as XML or as json. *You should not in general be bookmarking these links (they come from the atomfeed where you can also select the media type that you want).*
 
-```http
-ouro@ouroboros:~/src/EventStoreDocs$ curl -i http://127.0.0.1:2113/streams/newstream/event/1?format=xml
-```
+`ouro@ouroboros:~/src/EventStoreDocs$ curl -i http://127.0.0.1:2113/streams/newstream/event/1?format=xml`
+
 
 or
 
-```http
-ouro@ouroboros:~/src/EventStoreDocs$ curl -i http://127.0.0.1:2113/streams/newstream/event/1 -H "Accept: text/xml"
-```
+`ouro@ouroboros:~/src/EventStoreDocs$ curl -i http://127.0.0.1:2113/streams/newstream/event/1 -H "Accept: text/xml"`
 
 ```http
 HTTP/1.1 200 OK
@@ -337,9 +341,10 @@ Keep-Alive: timeout=15,max=100
 
 and as json
 
-```http
-ouro@ouroboros:~/src/EventStoreDocs$ curl -i http://127.0.0.1:2113/streams/newstream/event/1 -H "Accept: application/json"
+`ouro@ouroboros:~/src/EventStoreDocs$ curl -i http://127.0.0.1:2113/streams/newstream/event/1 -H "Accept: application/json"`
 
+
+```http
 ouro@ouroboros:~/src/EventStoreDocs$ curl -i http://127.0.0.1:2113/streams/newstream/event/1?format=json
 HTTP/1.1 200 OK
 Access-Control-Allow-Methods: GET
@@ -413,9 +418,9 @@ It is possible to post multiple items into a stream using a single request. Even
 </Events>
 ```
 
+`ouro@ouroboros:~$ curl -i -d @/home/greg/Downloads/simpleevent.txt "http://127.0.0.1:2113/streams/newstream" -H "Content-Type:application/json"`
 
 ```http
-ouro@ouroboros:~$ curl -i -d @/home/greg/Downloads/simpleevent.txt "http://127.0.0.1:2113/streams/newstream" -H "Content-Type:application/json"
 HTTP/1.1 201 Created
 Access-Control-Allow-Methods: DELETE, GET, POST, OPTIONS
 Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER
