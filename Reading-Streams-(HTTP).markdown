@@ -18,8 +18,9 @@ http://www.phpclasses.org/package/4548-PHP-Parse-RSS-and-ATOM-feeds.html
 
 The first thing to learn about an AtomFeed is to do a simple read. The stream will be exposed as a resource located at http(s)://yourdomain.com:port/streams/{stream}. If you do a simple GET to this resource you will get a standard AtomFeed document.
 
+`ouro@ouroboros:~$ curl -i -H "Accept:application/atom+xml" "http://127.0.0.1:2113/streams/newstream"`
+
 ```http
-ouro@ouroboros:~$ curl -i -H "Accept:application/atom+xml" "http://127.0.0.1:2113/streams/newstream"
 HTTP/1.1 200 OK
 Access-Control-Allow-Methods: POST, DELETE, GET, OPTIONS
 Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER
@@ -63,8 +64,9 @@ Keep-Alive: timeout=15,max=100
 
 There some important bits to notice here. The Feed here has 1 item in it. The newest items are always first going to the oldest items. For each entry there are a series of links. These links are links to the events themselves though the events can also be embedded using the ?embed parameter. To get an event follow the alternate link and set your Accept headers to the mime type you would like to get the event in.
 
+`ouro@ouroboros:~/src/EventStore.wiki$ curl -i http://127.0.0.1:2113/streams/newstream/0 -H "Accept: application/json"`
+
 ```http
-ouro@ouroboros:~/src/EventStore.wiki$ curl -i http://127.0.0.1:2113/streams/newstream/0 -H "Accept: application/json"
 HTTP/1.1 200 OK
 Access-Control-Allow-Methods: GET, OPTIONS
 Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER
@@ -86,8 +88,9 @@ Keep-Alive: timeout=15,max=100
 
 or for xml
 
+`ouro@ouroboros:~/src/EventStore.wiki$ curl -i http://127.0.0.1:2113/streams/newstream/0 -H "Accept: application/xml"`
+
 ```http
-ouro@ouroboros:~/src/EventStore.wiki$ curl -i http://127.0.0.1:2113/streams/newstream/0 -H "Accept: application/xml"
 HTTP/1.1 200 OK
 Access-Control-Allow-Methods: GET, OPTIONS
 Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER
@@ -129,8 +132,9 @@ This is saying that there is not a next rel url (this means all the information 
 
 If you want to follow a live stream then you would keep following the prev links. When you reach the end (current portion) of a stream you will receive an empty document that does not have entries (or a prev rel link). You should then continue polling this uri (in the future a document will appear here). This can be seen by trying the previous link from the above feed.
 
+`ouro@ouroboros:~/src/EventStore.wiki$ curl -i http://127.0.0.1:2113/streams/newstream/1/forward/20`
+
 ```http
-ouro@ouroboros:~/src/EventStore.wiki$ curl -i http://127.0.0.1:2113/streams/newstream/1/forward/20 
 HTTP/1.1 200 OK
 Access-Control-Allow-Methods: GET, OPTIONS
 Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER
@@ -184,8 +188,9 @@ While the simple example above is easy to look at, let's try an example with mor
 
 Going to the link http://127.0.0.1:2113/streams/account-28 will return us:
 
+`ouro@ouroboros:~$ curl -v http://127.0.0.1:2113/streams/account-28`
+
 ```html
-ouro@ouroboros:~$ curl -v http://127.0.0.1:2113/streams/account-28
 GET /streams/account-28 HTTP/1.1
 User-Agent: curl/7.22.0 (x86_64-pc-linux-gnu) libcurl/7.22.0 OpenSSL/1.0.1 zlib/1.2.3.4 libidn/1.23 librtmp/2.3
 Host: 127.0.0.1:2113
@@ -246,9 +251,9 @@ Using the rel links in this response it is capable to walk through all of the ev
 
 If you go to the "last" rel link you will receive:
 
+`curl -v http://127.0.0.1:2113/streams/account-28/range/19/20`
+
 ```http
-curl -v http://127.0.0.1:2113/streams/account-28/range/19/20
-About to connect() to 127.0.0.1 port 2113 (#0)
 GET /streams/account-28/range/19/20 HTTP/1.1
 User-Agent: curl/7.22.0 (x86_64-pc-linux-gnu) libcurl/7.22.0 OpenSSL/1.0.1 zlib/1.2.3.4 libidn/1.23 librtmp/2.3
 Host: 127.0.0.1:2113
@@ -306,8 +311,9 @@ It is also important to note that you should **never** bookmark links aside from
 
 There is a special paged feed for all events that is named $all. The same paged form of reading described above can be used to read all events for the entire node by pointing the stream at /streams/$all. As it is just a stream in the system, all other things can be done with it (eg headers/embed body/etc). You are not however allowed to post to this stream.
 
+`ouro@ouroboros:~/src/retrospective/research/stupidmono$ curl -i http://127.0.0.:2113/streams/%24all`
+
 ```http
-greg@ouroboros:~/src/retrospective/research/stupidmono$ curl -i http://127.0.0.:2113/streams/%24all
 HTTP/1.1 200 OK
 Access-Control-Allow-Methods: POST, DELETE, GET, GET, OPTIONS
 Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER
@@ -361,8 +367,9 @@ Keep-Alive: timeout=15,max=100
 
 The head link also supports conditional gets through the use of ETAGS. The use of ETAGS is a well known HTTP construct described http://en.wikipedia.org/wiki/HTTP_ETag. The basic idea is that you can include the ETAG of your last request and issue a conditional get to the server. If nothing has changed it will not return the full feed. As an example consider we make the request:
 
+`ouro@ouroboros:~/src/EventStore.wiki$  curl -v http://127.0.0.1:2113/streams/newstream`
+
 ```http
-}greg@ouroboros:~/src/EventStore.wiki$  curl -v http://127.0.0.1:2113/streams/newstream
 GET /streams/newstream HTTP/1.1
 User-Agent: curl/7.22.0 (x86_64-pc-linux-gnu) libcurl/7.22.0 OpenSSL/1.0.1 zlib/1.2.3.4 libidn/1.23 librtmp/2.3
 Host: 127.0.0.1:2113
@@ -387,8 +394,10 @@ Keep-Alive: timeout=15,max=100
 
 The server has told us in the headers that the ETag for this content is ETag: "2;248368668". We can use this in our next request if we are polling the stream for changes. We will put it in the header If-None-Match. This tells the server to check if the response will be the one we already know. 
 
+`ouro@ouroboros:~/src/EventStore.wiki$  curl -v --header 'If-None-Match: "2;248368668"`
+
 ```http
-greg@ouroboros:~/src/EventStore.wiki$  curl -v --header 'If-None-Match: "2;248368668"' http://127.0.0.1:2113/streams/newstream
+http://127.0.0.1:2113/streams/newstream
 GET /streams/newstream HTTP/1.1
 User-Agent: curl/7.22.0 (x86_64-pc-linux-gnu) libcurl/7.22.0 OpenSSL/1.0.1 zlib/1.2.3.4 libidn/1.23 librtmp/2.3
 Host: 127.0.0.1:2113
@@ -422,8 +431,9 @@ Though these are mostly used by the StreamUI component in the webapi at present 
 ###Rich
 The Rich embed mode will return more properties about the event (eventtype, streamid, position, etc) as can be seen in the following request.
 
+`ouro@ouroboros:~/src/EventStore.wiki$ curl -i http://127.0.0.1:2113/streams/newstream?embed=rich`
+
 ```http
-greg@ouroboros:~/src/EventStore.wiki$ curl -i http://127.0.0.1:2113/streams/newstream?embed=rich
 HTTP/1.1 200 OK
 Access-Control-Allow-Methods: POST, DELETE, GET, OPTIONS
 Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER
@@ -502,8 +512,9 @@ Keep-Alive: timeout=15,max=100
 ###Body
 The body embed parameter will put the json/xml body of the events into the feed as well depending on the type of the feed. This can be seen in the following http request (note the field "data" that is added). 
 
+`ouro@ouroboros:~/src/retrospective/research/stupidmono$ curl -i http://127.0.0.1:2113/streams/aaa?embed=body`
+
 ```http
-ouro@ouroboros:~/src/retrospective/research/stupidmono$ curl -i http://127.0.0.1:2113/streams/aaa?embed=body
 HTTP/1.1 200 OK
 Access-Control-Allow-Methods: POST, DELETE, GET, OPTIONS
 Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER
