@@ -11,10 +11,10 @@ The latest build of the .NET Client API is available as a package named [EventSt
 ###Introduction
 
 - [Event Sourcing Basics](wiki/Event-Sourcing-Basics)
+- [Getting Started with HTTP API](wiki/Getting-Started-HTTP)
 - [Running the Event Store](wiki/Running-the-Event-Store)
 	- [Windows / .NET](wiki/Running-the-Event-Store#on-windows-and-net)
 	- [Linux / Mono](wiki/Running-the-Event-Store#on-linux-and-mono)
-- [Internal Architectural Overview](wiki/Architectural-Overview)
 - [Reliability](wiki/Reliability)
 
 ###Cross-API Concepts
@@ -25,6 +25,7 @@ The latest build of the .NET Client API is available as a package named [EventSt
 - [Which API to Use?] (wiki/Which-API)
 - [Stream Metadata] (wiki/Stream-Metadata-Parameters)
 - [Config Options] (wiki/Command-Line-Arguments)
+- [Internal Architectural Overview](wiki/Architectural-Overview)
 
 ###HTTP API
 
