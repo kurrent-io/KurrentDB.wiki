@@ -6,6 +6,14 @@ For SSDs the best indicator that a SSD can actually make data durable is the exi
 
 These issues do not only affect the Event Store. Others have created great tests to check whether you may be losing data. We recommend running one of [these such tests](http://highperfpostgres.com/disk-plug-pull-testing/) against your production environment.
 
-You can also get in and look at the state of your drives very easily on linux. From a command line type sudo hdparm -I {drive} eg /dev/sda to see whether caching is enabled on your drive. Be wary though as just because caching is disabled does not mean that all writes will actually be made fully durable.
+You can also get in and look at the state of your drives very easily on linux. From a command line type sudo hdparm -I {drive} eg /dev/sda to see whether caching is enabled on your drive. Be wary though as just because caching is disabled does not mean that all writes will actually be made fully durable. If you are in linux you might want to consider adding
 
-If you are running the clustered version you may wish to allow these unlikely events to happen. The drives will run faster with caching enabled and it is extraordinarily unlikely that would lose three machines at the same time with corruption (providing you don't plug then all into the same outlet!). If you did end up with a problem on a node then you would just truncate your data and re-replicate from the other nodes. 
+```json
+ /dev/yourdrive {
+        write_cache = off
+}
+```
+
+to your /etc/hdparm.conf
+
+If you are running the clustered version you may wish to allow these unlikely events to happen. The drives will run faster with caching enabled and it is extraordinarily unlikely that would lose three machines at the same time with corruption (providing you don't plug then all into the same outlet!). If this were to happen you would just truncate your data and re-replicate from the other nodes. 
