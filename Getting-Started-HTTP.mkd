@@ -157,6 +157,11 @@ namespace AtomPoller
 {
     class Program
     {
+        private static SyndicationLink
+GetNamedLink(IEnumerable<SyndicationLink> links, string name)
+        {
+            return links.FirstOrDefault(link => link.RelationshipType == name);
+        }
         static Uri GetLast(Uri head)
         {
             var request = (HttpWebRequest)WebRequest.Create(head);
@@ -185,6 +190,24 @@ HttpStatusCode.NotFound) return null;
                 throw;
             }
         }
+
+        private static void ProcessItem(SyndicationItem item)
+        {
+            Console.WriteLine(item.Title.Text);
+            //get events
+            var request =
+(HttpWebRequest)WebRequest.Create(GetNamedLink(item.Links,
+"alternate").Uri);
+            request.Credentials = new NetworkCredential("admin", "changeit");
+            request.Accept = "application/json";
+            using (var response = request.GetResponse())
+            {
+                var streamReader = new
+StreamReader(response.GetResponseStream());
+                Console.WriteLine(streamReader.ReadToEnd());
+            }
+        }
+
         static Uri ReadPrevious(Uri uri)
         {
             var request = (HttpWebRequest)WebRequest.Create(uri);
@@ -203,29 +226,6 @@ XmlReader.Create(response.GetResponseStream()))
                     var prev = GetNamedLink(feed.Links, "previous");
                     return prev == null ? uri : prev.Uri;
                 }
-            }
-        }
-
-        private static SyndicationLink
-GetNamedLink(IEnumerable<SyndicationLink> links, string name)
-        {
-            return links.FirstOrDefault(link => link.RelationshipType == name);
-        }
-
-        private static void ProcessItem(SyndicationItem item)
-        {
-            Console.WriteLine(item.Title.Text);
-            //get events
-            var request =
-(HttpWebRequest)WebRequest.Create(GetNamedLink(item.Links,
-"alternate").Uri);
-            request.Credentials = new NetworkCredential("admin", "changeit");
-            request.Accept = "application/json";
-            using (var response = request.GetResponse())
-            {
-                var streamReader = new
-StreamReader(response.GetResponseStream());
-                Console.WriteLine(streamReader.ReadToEnd());
             }
         }
 
@@ -283,4 +283,3 @@ Uri("http://127.0.0.1:2113/streams/yourstream"));
     }
 }
 ```
-
