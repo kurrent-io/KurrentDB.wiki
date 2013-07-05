@@ -8,6 +8,10 @@ The latest build of the .NET Client API is available as a package named [EventSt
 
 ##Contents
 
+###Getting Started
+
+- [Getting Started with the Atom HTTP API](wiki/Getting-Started-HTTP)
+
 ###Introduction
 
 - [Event Sourcing Basics](wiki/Event-Sourcing-Basics)
