@@ -59,6 +59,8 @@ Keep-Alive: timeout=15,max=100
 
 If you go to your UI after this command and to the "Streams" tab. You will see your stream has recently been created, if you post to a stream that doesn't exist the Event Store will create it. You can then click on it to get an html representation of your stream (or you can navigate directly to http://127.0.0.1:2113/streams/newstream).
 
+You can also setup [Access Control Lists](HTTP-Security) on your streams by changing the metadata of the stream.
+
 ###Reading From a Stream
 
 Reading from a stream is quite easy as all streams are exposed as [atom feeds](http://tools.ietf.org/html/rfc4287). Many environments have an existing method for reading atom feeds. 
