@@ -12,7 +12,7 @@ The last way that arguments can be set it to put them into a (many) config file(
 ```json
 {
     "logsDir" : "~/logs",
-    "httpPrt" : 2111
+    "httpPort" : 2111
 }
 ```
 
