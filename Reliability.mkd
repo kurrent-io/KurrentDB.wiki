@@ -8,7 +8,7 @@ These issues do not only affect the Event Store. Others have created great tests
 
 You can also get in and look at the state of your drives very easily on linux. From a command line type sudo hdparm -I {drive} eg /dev/sda to see whether caching is enabled on your drive. Be wary though as just because caching is disabled does not mean that all writes will actually be made fully durable. If you are in linux you might want to consider adding
 
-```json
+```
  /dev/yourdrive {
         write_cache = off
 }
