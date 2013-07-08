@@ -24,6 +24,8 @@ The executable for the open source version of Event Store is <code>EventStore.Si
 
 **Unless passed a database path, the Event Store will write to new database created in the system temporary files path each time it is started.** for more on [Command Line Arguments](Command-Line-Arguments)
 
+
+
 ##Platform Specifics
 
 ###On Windows and .NET

@@ -1,5 +1,6 @@
 The Event Store supports many configuration points. There are three distinct ways to set any parameter in the system. Items can be set via command line, environment variables, or put in json files. Each of these configuration options has its own trade offs.
 
+
 To pass a configuration value over the command line you just add the configuration to the line executing the Event Store eg <code>EventStore.SingleNode.exe --log ~/logs</code>
 
 While command line arguments tend to be very useful in development scenarios, they are often not the prefered way to handle configuration in a production system.
@@ -162,11 +163,11 @@ The following parameters are supported by the Event Store
 	<td>false</td>
 </tr>
 <tr>
-	<td><code>--no-projections</code></td>
-	<td>NO_PROJECTIONS</td>
-	<td>noProjections</td>
-	<td>Disables the running of JavaScript projections.</td>
-	<td>false</td>
+	<td><code>--run-projections</code></td>
+	<td>RUN_PROJECTIONS</td>
+	<td>runProjections</td>
+	<td>Enables the running of JavaScript projections (experimental).</td>
+	<td>true</td>
 </tr>
 <tr>
 	<td><code>--projection-threads=VALUE</code></td>
