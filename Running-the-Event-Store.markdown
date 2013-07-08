@@ -10,23 +10,19 @@ A typical command line for starting the Event Store is:
 
 On Windows and .NET (from an account with permission to listen for HTTP traffic):
 
-<pre>c:\EventStore> EventStore.SingleNode.exe --db .\ESData --run-projections</pre>
+<pre>c:\EventStore> EventStore.SingleNode.exe --db .\ESData</pre>
 
 On Linux and Mono:
 
-<pre>$ mono-sgen EventStore.SingleNode.exe --db ./ESData --run-projections</pre>
+<pre>$ mono-sgen EventStore.SingleNode.exe --db ./ESData</pre>
 
 ###Longer version
 
 The open source version of Event Store is distributed as a console application. There are separate distributions for Windows on .NET and Linux on Mono.
 
-*Important Note: As of major version 1, projections are experimental, and whilst they are mostly complete, backwards compatibility in the API is not guaranteed. Consequently, projections are disabled by default in version 1 builds. In order to enable them, ensure you start the Event Store with the <code>--run-projections</code> command line argument. This is necessary to run the built-in chat room sample.*
-
 The executable for the open source version of Event Store is <code>EventStore.SingleNode.exe</code>.
 
 **Unless passed a database path, the Event Store will write to new database created in the system temporary files path each time it is started.** for more on [Command Line Arguments](Command-Line-Arguments)
-
-
 
 ##Platform Specifics
 
