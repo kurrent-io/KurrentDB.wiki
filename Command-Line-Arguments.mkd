@@ -220,7 +220,7 @@ The following parameters are supported by the Event Store
 </tr>
 <tr>
 	<td><code>--certificate-file=VALUE</code></td>
-	<td>CERTIFICATE_FIL</td>
+	<td>CERTIFICATE_FILE</td>
 	<td>certificateFile</td>
 	<td>The file of the certificate to use</td>
 	<td>na</td>
