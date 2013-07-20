@@ -1,0 +1,1 @@
+When installing the Event Store a default user is created. This user is "admin" and the password is "changeit" both without quotes. It is highly recommended that you change the password of this user.
