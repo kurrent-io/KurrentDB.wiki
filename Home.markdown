@@ -48,6 +48,7 @@ The latest build of the .NET Client API is available as a package named [EventSt
 ###.NET API
 
 - [Overview](wiki/Overview-%28.NET-API%29)
+- [Connection Options](wiki/Connection-Options-%28.NET-API%29)
 - [Writing to a stream](wiki/Writing-Events-%28.NET-API%29)
 - [Reading streams](wiki/Reading-Streams-%28.NET-API%29)
 - [Subscriptions](wiki/Subscriptions-%28.NET-API%29)
