@@ -163,7 +163,11 @@ The following parameters are supported by the Event Store
 	<td>false</td>
 </tr>
 <tr>
-	<td><code>--run-projections</code></td>
+	<td>
+              <code>--run-projections=NONE</code><br>
+              <code>--run-projections=SYSTEM</code><BR>
+              <code>--run-projections=ALL</code>
+        </td>
 	<td>RUN_PROJECTIONS</td>
 	<td>runProjections</td>
 	<td>Enables the running of JavaScript projections (experimental). Can be either none, system, or all</td>
@@ -390,4 +394,3 @@ The following parameters are supported by the Event Store
 	<td>true</td>
 </tr>
 </table>
-
