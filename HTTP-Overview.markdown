@@ -49,12 +49,12 @@ The accepted content types for POST requests are currently:
 In addition to those, these content types are also accepted for GET requests:
 
 - <code>application/atom+xml</code>
-- <code>vnd.eventstore/atom+json</code> 
+- <code>application/vnd.eventstore.atom+json</code> 
 - <code>text/html<code>
 
 There will likely be additions in the future for protobufs and bson.
 
-As an example you can either use content-type or you can use a ?format=xml in the URL to decide the format type that you receive. This is due to some clients not dealing well with HTTP headers, it can also be useful with some caching systems as the URLs then are unique. This applies to all URLs used within the AtomPub system including /event/{id} links. The general prefered mechanism however is for you to set [Accept Headers] in your http request. All http based interactions with the Event Store support multiple formats. As of time of the writing the accepted content types for streams are application/atom+xml, vnd.eventstore.atom+json, application/xml, application/json, and text. This pattern is followed for atomsvc and atomcat as well. If you were to post with an accept of application/atom+xml then your repsonse will be application/atom+xml, if you did the same post with application/xml you will get back the atom feed in an xml format but without the atom+xml content type. as an example:
+As an example you can either use content-type or you can use a ?format=xml in the URL to decide the format type that you receive. This is due to some clients not dealing well with HTTP headers, it can also be useful with some caching systems as the URLs then are unique. This applies to all URLs used within the AtomPub system including /event/{id} links. The general prefered mechanism however is for you to set [Accept Headers] in your http request. All http based interactions with the Event Store support multiple formats. As of time of the writing the accepted content types for streams are application/atom+xml, application/vnd.eventstore.atom+json, application/xml, application/json, and text. This pattern is followed for atomsvc and atomcat as well. If you were to post with an accept of application/atom+xml then your repsonse will be application/atom+xml, if you did the same post with application/xml you will get back the atom feed in an xml format but without the atom+xml content type. as an example:
 
 `ouro@ouroboros:~$ curl -i -H "Accept:application/atom+xml" "http://127.0.0.1:2113/streams/anewstream"`
 
@@ -167,7 +167,7 @@ Keep-Alive: timeout=15,max=100
 </feed>
 ```
 
-The same feed could also be acquired as vnd.eventstore.atom+json or application/json depending on accept headers given.
+The same feed could also be acquired as application/vnd.eventstore.atom+json or application/json depending on accept headers given.
 
 `ouro@ouroboros:~/src/EventStore.wiki$ curl -i "http://127.0.0.1:2113/streams/newstream" -H "Content-Type:application/json" -u admin:changeit`
 
