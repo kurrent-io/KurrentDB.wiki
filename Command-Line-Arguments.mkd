@@ -97,7 +97,7 @@ The following parameters are supported by the Event Store
 	<td></td>
 	<td></td>
 	<td>Allow running in questionable environments (like boehm gc in mono)</td>
-	<td>na</td>
+	<td>false</td>
 </tr>
 <tr>
 	<td><code>-i</code>, <code>--ip=VALUE</code></td>
