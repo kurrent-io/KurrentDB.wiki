@@ -30,6 +30,7 @@ The latest build of the .NET Client API is available as a package named [EventSt
 - [Stream Metadata] (wiki/Stream-Metadata-Parameters)
 - [Config Options] (wiki/Command-Line-Arguments)
 - [Access Control Lists](wiki/Access-Control-Lists)
+
 ###HTTP API
 
 - [Overview](wiki/HTTP-Overview)
