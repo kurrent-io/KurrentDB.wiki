@@ -166,4 +166,42 @@ This mechanism can also be used for removing things from the default. As an exam
 }
 ```
 
+If you put an empty array into an override it will just use the empty array as opposed to anything that was set on the default. In other words it will remove all permissions except for the default to $admins. If you were to write:
+
+```json
+{
+    "$userStreamAcl" : {
+        "$r"  : "$all",
+        "$w"  : ["ouro", "james", "greg"],
+        "$d"  : "$admins",
+        "$mr" : "$admins",
+        "$mw" : "$admins"
+    }
+}
+{
+   "$acl" : {
+      "$w"  : []
+   }
+}
+```
+
+Is the equivalent of saying:
+
+```json
+{
+    "$userStreamAcl" : {
+        "$r"  : "$all",
+        "$w"  : ["ouro", "james", "greg"],
+        "$d"  : "$admins",
+        "$mr" : "$admins",
+        "$mw" : "$admins"
+    }
+}
+{
+   "$acl" : {
+      "$w"  : "$admins"
+   }
+}
+```
+
 ![Google analytics pixel](https://gaproxy-1.apphb.com/UA-40176181-1/Access-Control-Lists)
