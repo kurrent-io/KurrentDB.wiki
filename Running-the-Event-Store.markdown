@@ -1,5 +1,3 @@
-#Running Event Store
-
 The Event Store runs as a server, to which many clients can connect either over HTTP or using one of the client APIs which operate using TCP. The open source version can run a single server node, whereas the commercial version can operate a highly available cluster of servers.
 
 ##Running the Open Source version
