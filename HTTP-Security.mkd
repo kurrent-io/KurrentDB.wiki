@@ -45,7 +45,7 @@ As the username and password are being passed as part of the request it is not r
 
 ###Access Control Lists
 
-Along with authentication the Event Store also supports per stream confiugration of Access Control Lists (ACL). In order to configure the ACL of a stream you should go to its head and look for the metadata relationship link.
+Along with authentication the Event Store also supports per stream configuration of Access Control Lists (ACL). In order to configure the ACL of a stream you should go to its head and look for the metadata relationship link to obtain the metadata for the stream.
 
 ```json
     {
@@ -54,42 +54,8 @@ Along with authentication the Event Store also supports per stream confiugration
     }
 ```
 
-All information about the ACL of a stream is kept in metadata. There are 5 fields that can be set. You can also put [your own information in metadata](Stream-Metadata-%28HTTP%29), these are reserved fields within the stream metadata
+To set access control lists over http you can post to the metadata stream just like setting any other metadata.
 
-```json
-{
-   $acl {
-      "$w"  : "$admins",
-      "$r"  : "$all",
-      "$d"  : "$admins",
-      "$mw" : "$admins",
-      "$mr" : "$admins"
-   }
-}
-```
+You can also set Access Control Lists for a stream in the web UI. When on a stream 
 
-These fields represent the following
-
-- $w  : The permission to write to this stream
-- $r  : The permission to read from this stream
-- $d  : The permission to delete this stream
-- $mw : The permission to write the metadata associated with this stream
-- $mr : The permission to read the metadata associated with this stream
-
-These fields can be updated with comma delimited lists of users or built in groups ($admins and $all). It is not normally recommended to give people access to $mw as then they can change their privileges on any other permission.
-
-As an example if I had a stream that I wanted to be accessible only for greg to write to but greg and john could read from it I might set it up something like
-
-```json
-{
-   $acl {
-      "$w"  : "greg",
-      "$r"  : "greg,john",
-      "$d"  : "$admins",
-      "$mw" : "$admins",
-      "$mr" : "$admins"
-   }
-}
-```
-
-It is important to note that caching will be allowed on a stream if you have enabled it to be visible to $all. This is done as a performance optimization to avoid having to set cache=private on all data. As such if people are bookmarking your uris and they have been cached by an intermediary then they may still be accessible after you change the permissions from $all to say only the user ouro. While clients should not be bookmarking urls in this way it is an important consideration. 
+For more information on the structure of how Access Control Lists work please see [Access Control Lists](Access-Control-Lists)
