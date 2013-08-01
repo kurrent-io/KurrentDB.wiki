@@ -46,4 +46,6 @@ Also but the port may need to be opened on the machine or corporate firewall to 
 
 Event Store runs well only on our patched version of Mono. See the build instructions for further information on this.
 
+In order to use projections, you must export the environment variable `LD_LIBRARY_PATH` to include the installation path of the Event Store, where `libv8.so` and `libjs1.so` can be found.
+
 ![Google analytics pixel](https://gaproxy-1.apphb.com/UA-40176181-1/Wiki/Running-the-Event-Store/)
