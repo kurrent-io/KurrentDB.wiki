@@ -4,7 +4,7 @@ The ACL is set with json. As an example:
 
 ```json
 {
-   $acl {
+   "$acl" : {
       "$w"  : "$admins",
       "$r"  : "$all",
       "$d"  : "$admins",
@@ -28,7 +28,7 @@ As an example if I had a stream that I wanted to be accessible only for greg to 
 
 ```json
 {
-   $acl : {
+   "$acl" : {
       "$w"  : "greg",
       "$r"  : ["greg", "john"],
       "$d"  : "$admins",
@@ -47,19 +47,19 @@ There is also a special ACL that is used as the default ACL. This can be found i
 
 ```json
 {
-    $userStreamAcl: {
-        $r: "$all",
-        $w: "$all",
-        $d: "$all",
-        $mr: "$all",
-        $mw: "$all"
+    "$userStreamAcl" : {
+        "$r"  : "$all",
+        "$w"  : "$all",
+        "$d"  : "$all",
+        "$mr" : "$all",
+        "$mw" : "$all"
     },
-    $systemStreamAcl: {
-        $r: "$admins",
-        $w: "$admins",
-        $d: "$admins",
-        $mr: "$admins",
-        $mw: "$admins"
+    "$systemStreamAcl" : {
+        "$r"  : "$admins",
+        "$w"  : "$admins",
+        "$d"  : "$admins",
+        "$mr" : "$admins",
+        "$mw" : "$admins"
     }
 }
 ```
@@ -70,19 +70,19 @@ If I for instance wanted to make it so that only ouro and $admins could create a
 
 ```json
 {
-    $userStreamAcl: {
-        $r: "$all",
-        $w: "ouro",
-        $d: "ouro",
-        $mr: "ouro",
-        $mw: "ouro"
+    "$userStreamAcl" : {
+        "$r"  : "$all",
+        "$w"  : "ouro",
+        "$d"  : "ouro",
+        "$mr" : "ouro",
+        "$mw" : "ouro"
     },
-    $systemStreamAcl: {
-        $r: "$admins",
-        $w: "$admins",
-        $d: "$admins",
-        $mr: "$admins",
-        $mw: "$admins"
+    "$systemStreamAcl" : {
+        "$r"  : "$admins",
+        "$w"  : "$admins",
+        "$d"  : "$admins",
+        "$mr" : "$admins",
+        "$mw" : "$admins"
     }
 }
 ```
@@ -91,8 +91,8 @@ If a stream in your system does not have an ACL set the default will be used as 
 
 ```json
 {
-   $acl : {
-      $r  : ["greg", "john"],
+   "$acl" : {
+      "$r"  : ["greg", "john"],
    }
 }
 ```
@@ -102,12 +102,12 @@ This would have an effective ACL of:
 
 ```json
 {
-   $acl : {
-      $r  : ["greg", "john"],
-      $w: "ouro",
-      $d: "ouro",
-      $mr: "ouro",
-      $mw: "ouro"
+   "$acl" : {
+      "$r"  : ["greg", "john"],
+      "$w"  : "ouro",
+      "$d"  : "ouro",
+      "$mr" : "ouro",
+      "$mw" : "ouro"
    }
 }
 
@@ -117,19 +117,19 @@ This can be also be used to take away things from the defaults. If for example I
 
 ```json
 {
-    $userStreamAcl: {
-        $r: "$all",
-        $w: "$admins",
-        $d: "$admins",
-        $mr: "$admins",
-        $mw: "$admins"
+    "$userStreamAcl" : {
+        "$r"  : "$all",
+        "$w"  : "$admins",
+        "$d"  : "$admins",
+        "$mr" : "$admins",
+        "$mw" : "$admins"
     },
-    $systemStreamAcl: {
-        $r: "$admins",
-        $w: "$admins",
-        $d: "$admins",
-        $mr: "$admins",
-        $mw: "$admins"
+    "$systemStreamAcl" : {
+        "$r"  : "$admins",
+        "$w"  : "$admins",
+        "$d"  : "$admins",
+        "$mr" : "$admins",
+        "$mw" : "$admins"
     }
 }
 ```
@@ -138,8 +138,8 @@ Then I would setup the stream ACL of the stream with:
 
 ```json
 {
-   $acl : {
-      $w  : "ouro"
+   "$acl" : {
+      "$w"  : "ouro"
    }
 }
 ```
