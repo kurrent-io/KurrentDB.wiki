@@ -38,7 +38,8 @@ As an example if I had a stream that I wanted to be accessible only for greg to 
 }
 ```
 
-It is important to note that caching will be allowed on a stream if you have enabled it to be visible to $all. This is done as a performance optimization to avoid having to set cache=private on all data. As such if people are bookmarking your uris and they have been cached by an intermediary then they may still be accessible after you change the permissions from $all to say only the user ouro. While clients should not be bookmarking urls in this way it is an important consideration. 
+*It is important to note that caching will be allowed on a stream if you have enabled it to be visible to $all. This is done as a performance optimization to avoid having to set cache=private on all data. As such if people are bookmarking your uris and they have been cached by an intermediary then they may still be accessible after you change the permissions from $all to say only the user ouro. While clients should not be bookmarking urls in this way it is an important consideration. 
+*
 
 ###Default ACLs
 
@@ -113,7 +114,7 @@ This would have an effective ACL of:
 
 ```
 
-This can be also be used to take away things from the defaults. If for example I wanted ouro to be able to write to a stream but not create streams in the system I would setup my $settings to look like:
+If for example I wanted ouro to be able to write to a stream but not create streams in the system I would setup my $settings to look like:
 
 ```json
 {
@@ -145,3 +146,22 @@ Then I would setup the stream ACL of the stream with:
 ```
 
 This will allow ouro to write to the stream but will not allow ouro to create streams in the system. 
+
+This mechanism can also be used for removing things from the default. As an example I could setup the default with three users but then override the default on the stream level to only allow one user (and $admins which is by default).
+
+```json
+{
+    "$userStreamAcl" : {
+        "$r"  : "$all",
+        "$w"  : ["ouro", "james", "greg"],
+        "$d"  : "$admins",
+        "$mr" : "$admins",
+        "$mw" : "$admins"
+    }
+}
+{
+   "$acl" : {
+      "$w"  : "ouro"
+   }
+}
+```
