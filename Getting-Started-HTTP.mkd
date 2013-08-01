@@ -34,7 +34,6 @@ To begin let's open notepad. Copy and paste the following event definition into 
       "a": "1"
     }
   }
-
 ]
 ```
 *you can also post events as XML, same format but set the Content-Type to XML*
