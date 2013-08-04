@@ -64,8 +64,8 @@ echo 'export PATH=/opt/mono/bin:$PATH' | sudo tee -a mono.sh
 4. Download EventStore Binaries
 ```bash
 cd ~
-wget -P eventstore-2.0.0.1 http://download.geteventstore.com/binaries/eventstore-mono-2.0.1.tgz
-cd eventstore-2.0.0.1
+wget -P eventstore-2.0.1 http://download.geteventstore.com/binaries/eventstore-mono-2.0.1.tgz
+cd eventstore-2.0.1
 tar -xzvf eventstore-mono-2.0.1.tgz
 ```
 
