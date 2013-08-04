@@ -9,7 +9,7 @@ This guideline is using a small instance of Ubuntu Server 13.04 virtual machine.
 
 ![Create VM](http://i.imgur.com/QPQxXXM.png)
 
-The DNS name in this part is important, please write it down as you are going to use it a lot.
+The DNS name in this part is important, please write it down as you are going to use it later.
 
 ### Edit Endpoints ###
 
