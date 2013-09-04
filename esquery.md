@@ -48,7 +48,7 @@ es:> query fromStream("foo").when(....)
 
 When using the query operation it is quite useful to write the query on multiple lines.
 
-```code
+```
 es:>q
 fromAll().
     when({
@@ -56,5 +56,7 @@ fromAll().
         $any  : function(s,e) { return s + 1}
     })
 ```
+
+If you are running in interactive mode you can press escape to cancel the running of a query while is running.
 
 ![Google analytics pixel](https://gaproxy-1.apphb.com/UA-40176181-1/Wiki/esquery)
