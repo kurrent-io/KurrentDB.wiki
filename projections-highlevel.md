@@ -1,6 +1,6 @@
 Projections are the query language that is built into the Event Store. This document is an overview about the query language including describing the types of problems that they can be very useful for. For more specific discussions about the various operations please see [here](todo add link)
 
-The query language in the Event Store is implemented in JavaScript. Internally the v8 engine is hosted for the running of these queries. Those familiar with Complex Event Processing (CEP) concepts should find the language reasonably approachble. One of the main differences between CEP and the projections library is that projections are used for querying history in a CEP style. There is also a difference in that instead of bringing the events to the processor, the processor is brought to the events.
+The query language in the Event Store is implemented in JavaScript. Internally the v8 engine is hosted for the running of these queries. Those familiar with Complex Event Processing (CEP) concepts or the new stream api in java8 should find the language reasonably approachble. One of the main differences between CEP and the projections library is that projections are used for querying history in a CEP style. There is also a difference in that instead of bringing the events to the processor, the processor is brought to the events.
 
 ###Where to Use Projections
 

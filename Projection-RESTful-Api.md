@@ -79,7 +79,7 @@ Date: Wed, 04 Sep 2013 20:34:29 GMT
 }
 ```
 
-This URI will tell us the status of the query as it runs including the % done it is for large queries. You can also check the current state (stateUrl), the results (resultUrl), the query text itself (queryUrl). You are also given urls for pausing/starting the processing of the query.
+This URI will tell us the status of the query as it runs including the % done it is for large queries. For a long running query you would poll this uri in order to give a user updated status about it's running. You can also check the current state (stateUrl), the results (resultUrl), the query text itself (queryUrl). You are also given urls for pausing/starting the processing of the query.
 
 Either when the query finishes or in some cases such as foreachStream() queries while the query is running results will be written out to the resultUrl. All queries return a stream as their result. This uri points to the atom feed representing the results of the query. In order to read result just read all the events in the atomfeed.
 
