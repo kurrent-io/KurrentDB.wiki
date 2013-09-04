@@ -36,9 +36,7 @@ Date: Wed, 04 Sep 2013 20:32:42 GMT
 
 This has created the projection and as we set enabled it will already be running. The response returns a Location where we can access information about this projection in this case http://127.0.0.1:2113/projection/c6689a67-aba6-41b1-aecc-a158bf4343af.
 
-'''
-C:\curl>curl -i http://127.0.0.1:2113/projection/c6689a67-aba6-41b1-aecc-a158bf4343af
-'''
+'C:\curl>curl -i http://127.0.0.1:2113/projection/c6689a67-aba6-41b1-aecc-a158bf4343af'
 
 '''http
 HTTP/1.1 200 OK
