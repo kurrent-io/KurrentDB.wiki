@@ -14,13 +14,17 @@ var count = function(state, event) {
 
 Then to run it across all of the events (let’s imagine we had three) in our system we would end up with a pattern like:
 
+```js
 var result = count(count(count(count, 0), event1), event2), event3)
+```
 
 This operation is known in the functional world as a higher order function, left-fold. It is a very powerful construct that is useful in solving many problems. When we talk about Event Sourcing, current state is said to be a left-fold of previous facts (events represent the facts).
 
 Projections at their heart allow for the specializing of a generalized function. Their underlying model is that of a left-fold. Looking at the above left fold there are a couple of pieces that we could possibly change. The generic version of this function would look something like:
 
+```js
 var result = transform(f(f(f(initial()), e), e), e)
+```
 
 Let’s discuss briefly what the three main parts of this function are.
 
