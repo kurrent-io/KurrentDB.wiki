@@ -38,13 +38,13 @@ function(s) {
 
 initial() => state – returns the initial state you want passed into your left-fold.
 
-Taking one example (don’t worry we will go through more in later posts!): f(state, event) => state – gets specialized through a pattern match:
+Taking one example: f(state, event) => state – gets specialized through a pattern match:
 
 ```js
 var f1 = function(state,event) {}
 
 when({
-$any : f //runs for all
+   $any : f //runs for all
 })
 
 ```
@@ -69,15 +69,15 @@ Something
 
 The first would call as:
 
-`
+```js
 f1(f1(f1(nil, Something), SomethingElse),Something)
-`
+```
 
 The second would call as
 
-`
+```js
 f1(f2(f1(nil, Something), SomethingElse),Something)
-`
+```
 
 If we were to change the stream to:
 
@@ -87,9 +87,9 @@ SomethingElse
 
 The second would end up as
 
-`
+```js
 f2(f2(f1(nil, Something), SomethingElse),SomethingElse)
-`
+```
 
 This shows how the pattern matching can be specialized. If you want to find out more about usage of this, check out the [when](Projections-When) documentation.
 
