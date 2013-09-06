@@ -49,6 +49,8 @@ q fromAll()
     "$mw": "$admins"
   }
 }
+
+[snipped as there are a lot of events to print when doing all]
 ```
 
 fromAll() assures ordering and is repeatable to run.
