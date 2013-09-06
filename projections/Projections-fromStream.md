@@ -16,7 +16,7 @@ q fromStream('foo')
 ```
 
 ```
-ouro@ouroboros:> cat text > esquery
+ouro@ouroboros:> cat text | esquery
 No server set defaulting to http://127.0.0.1:2113/
 es:> append foo MyType {'something' : 'data1'}
 
