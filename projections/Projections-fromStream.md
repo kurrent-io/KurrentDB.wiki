@@ -50,3 +50,4 @@ Query Completed
 }
 ```
 
+fromStream assures ordering of the events returned is fully ordered and repeatable.
