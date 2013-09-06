@@ -76,3 +76,7 @@ query fromStreams(['$et-Barred', '$et-Fooed'])
 ```
 
 As the second query is only looking at two streams in the system (that are maintained by a built in projection) it will be faster than the first in most circumstances.
+
+You can read more about this in the section discussing [when optimizations](Projections-when-Optimizations)
+
+![Google analytics pixel](https://gaproxy-1.apphb.com/UA-40176181-1/Wiki/esquery)
