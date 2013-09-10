@@ -2,17 +2,19 @@ Reading from streams with AtomPub can be a bit confusing if you have not done it
 
 #Existing Implementations
 
-###JVM
-http://java-source.net/open-source/rss-rdf-tools
+Note we haven't actually tested or endorsed any of these libraries!
 
-###.NET
-http://msdn.microsoft.com/en-us/library/system.servicemodel.syndication.aspx
+- .NET (BCL) - System.ServiceModel.SyndicationServices
+- JVM - http://java-source.net/open-source/rss-rdf-tools
+- PHP - http://simplepie.org/
+- Ruby - http://simple-rss.rubyforge.org
+- Clojure - https://github.com/scsibug/feedparser-clj
+- Go - https://github.com/jteeuwen/go-pkg-rss
+- Python - http://code.google.com/p/feedparser/
+- node.js - https://github.com/danmactough/node-feedparser
+- Objective C - https://geekli.st/darvin/repos/MWFeedParser
 
-###PHP
-http://simplepie.org/ 
-http://www.phpclasses.org/package/4548-PHP-Parse-RSS-and-ATOM-feeds.html
-
-*Feel free to add more! its a wiki after all*
+*Feel free to add more!*
 
 #A Simple Read
 
