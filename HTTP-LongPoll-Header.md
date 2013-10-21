@@ -6,7 +6,7 @@ This can be used to provide lower latency for atom clients as opposed to client 
 
 The use of the ES-LongPoll header can be seen in the following curl command.
 
-```
+```code
 ouro@ouroboros:~curl -i "http://127.0.0.1:32004/streams/stream" -H "ES-LongPoll: 10"
 ```
 ```http
