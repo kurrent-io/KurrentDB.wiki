@@ -40,7 +40,7 @@ To begin let's open notepad. Copy and paste the following event definition into 
 
 Now to write our event to a stream we would issue the following curl command.
 
-`ouro@ouroboros:~/src/EventStore.wiki$ curl -i -d @/home/ouro/test.js "http://127.0.0.1:2113/streams/newstream" -H "Content-Type:application/json"`
+<code>curl -i -d @event.txt "http://127.0.0.1:2113/streams/newstream" -H "Content-Type:application/json"</code>
 
 ```http
 HTTP/1.1 201 Created
@@ -66,7 +66,7 @@ Reading from a stream is quite easy as all streams are exposed as [atom feeds](h
 
 Let's try to get the data out of our stream. Just like with our browser we will navigate to the "head" uri of the stream http://127.0.0.1:2113/streams/newstream. We can do this with curl.
 
-`ouro@ouroboros:~$ curl -i -H "Accept:application/atom+xml" "http://127.0.0.1:2113/streams/newstream"`
+<code>curl -i -H "Accept:application/atom+xml" "http://127.0.0.1:2113/streams/newstream"</code>
 
 ```http
 HTTP/1.1 200 OK
@@ -111,7 +111,7 @@ Keep-Alive: timeout=15,max=100
 
 This curl command told the system that we wanted the feed returned to us in atom+xml (*pro tip: you can also try application/vnd.eventstore.atom+json if you prefer json like we do!*). The feed that we pulled has a single item inside of it, the one we recently posted. We would then get the event by issuing a GET to the alternate uri.
 
-`curl -i http://127.0.0.1:2113/streams/newstream/0 -H "Accept: application/json"`
+<code>curl -i http://127.0.0.1:2113/streams/newstream/0 -H "Accept: application/json"</code>
 
 ```http
 HTTP/1.1 200 OK
