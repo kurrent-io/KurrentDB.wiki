@@ -67,11 +67,11 @@ You can also as in the above example use DNS in order to avoid having to manuall
 EventStoreConnection.Create(ConnectionSettings.Create()
                                   .KeepReconnecting(),
                             ClusterSettings.Create()
-                                  .SetManagerExternalHttpPort(2113)
                                   .SetClusterDns("mycluster.com"))
+                                  .SetGossipPort(2113)
 ```
 
-*The naming of "ManagerExternalHttpPort" may seem confusing. The naming is due to the closed source version also including a node manager that runs on every node that acts as the gossip seed. This allows for controlling many virtual nodes on a machine with easy configuration. The manager also acts as a supervisor for the nodes*
+*For those using the closed source version GossipPort is an alias for ManagerPort as the closed source version includes a node manager on each physical node. This allows for controlling many virtual nodes on a machine with easy configuration. The manager also acts as a supervisor for the nodes*
 
 As mentioned the connection will automatically reconnect during node failures. This behaviour can be controlled with options on the ConnectionSettings such as limiting retry attempts or frequency. The connection and durable subscription will even manage a subscription during node failures, you will not even receive duplicated messages over your durable subscription.
 
