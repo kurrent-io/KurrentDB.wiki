@@ -77,7 +77,7 @@ tar -xzvf eventstore-mono-2.0.1.tgz
     "db": "/mnt/datadrive/eventStore/db",
     "logsDir": "/mnt/datadrive/eventStore/logs",
     "ip": "{Your IP Address here}",
-    "httpPrefixes": ["{Your DNS here}"]
+    "httpPrefixes": ["http://{Your DNS here}:2113/"]
 }
 ```
 

@@ -186,7 +186,7 @@ Many would quickly point out that although it requires more queries in a relatio
 
 ### Rolling Snapshots
 
-A Rolling Snapshot is a projection of the current state of an aggregate at a given point in time. It represents the state when all events to that point in time have been replayed. Rolling Snapshots are used as a heuristic to prevent the need to load all events for the entire history of an aggregate. Figure 5 shows a typical Event Stream. One way of process thing the event stream is to replay the events from the beginning of time until the end of the event stream is reached.
+A Rolling Snapshot is a projection of the current state of an aggregate at a given point in time. It represents the state when all events to that point in time have been replayed. Rolling Snapshots are used as a heuristic to prevent the need to load all events for the entire history of an aggregate. Figure 5 shows a typical Event Stream. One way of processing things in the event stream is to replay the events from the beginning of time until the end of the event stream is reached.
 
 ![An event stream][4] 
 
