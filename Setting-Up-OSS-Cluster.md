@@ -80,3 +80,4 @@ EventStoreConnection.Create(ConnectionSettings.Create()
 
 As mentioned the connection will automatically reconnect during node failures. This behaviour can be controlled with options on the ConnectionSettings such as limiting retry attempts or frequency. The connection and durable subscription will even manage a subscription during node failures, you will not even receive duplicated messages over your durable subscription.
 
+![Google analytics pixel](https://gaproxy-1.apphb.com/UA-40176181-1/Setting-Up-OSS-Cluster)
