@@ -31,11 +31,11 @@ EventStore.ClusterNode.exe --mem-db --log c:\dbs\cluster\log3 --int-ip 192.168.0
 As you can imagine with the above command lines it can be quite annoying and error prone to manually type in all of the other nodes by hand on the command line (especially as the replica set counts go up). Another way that you can configure this is by creating a dns entry that points to all of the nodes in the cluster and then specifying that dns entry on the command line along with the appropriate port
 
 ```
-EventStore.ClusterNode.exe --log c:\dbs\cluster\log1 --int-ip 192.168.0.1 --ext-ip 192.168.0.1 --int-tcp-port=1111 --ext-tcp-port=1112 --int-http-port=2113 --ext-http-port=2114 --nodes-count 3 --cluster-dns mydomain.com --cluster-manager-port 2113
+EventStore.ClusterNode.exe --log c:\dbs\cluster\log1 --int-ip 192.168.0.1 --ext-ip 192.168.0.1 --int-tcp-port=1111 --ext-tcp-port=1112 --int-http-port=2113 --ext-http-port=2114 --nodes-count 3 --cluster-dns mydomain.com --cluster-gossip-port= 2113
 
-EventStore.ClusterNode.exe --mem-db --log c:\dbs\cluster\log2 --int-ip 192.168.0.2 --ext-ip 192.168.0.2 --int-tcp-port=1111 --ext-tcp-port=1112 --int-http-port=2113 --ext-http-port=2114 --nodes-count 3 --cluster-dns mydomain.com --cluster-manager-port 2113
+EventStore.ClusterNode.exe --mem-db --log c:\dbs\cluster\log2 --int-ip 192.168.0.2 --ext-ip 192.168.0.2 --int-tcp-port=1111 --ext-tcp-port=1112 --int-http-port=2113 --ext-http-port=2114 --nodes-count 3 --cluster-dns mydomain.com --cluster-gossip-port=2113
 
-EventStore.ClusterNode.exe --mem-db --log c:\dbs\cluster\log3 --int-ip 192.168.0.3 --ext-ip 192.168.0.3 --int-tcp-port=1111 --ext-tcp-port=1112 --int-http-port=2113 --ext-http-port=2114 --nodes-count 3 --cluster-dns mydomain.com --cluster-manager-port 2113
+EventStore.ClusterNode.exe --mem-db --log c:\dbs\cluster\log3 --int-ip 192.168.0.3 --ext-ip 192.168.0.3 --int-tcp-port=1111 --ext-tcp-port=1112 --int-http-port=2113 --ext-http-port=2114 --nodes-count 3 --cluster-dns mydomain.com --cluster-gossip-port=2113
 ```
 
 *This method is also quite good with HTTP clients as you can avoid using a load balancer and fall back to round robin dns for many deployments.*
@@ -44,4 +44,34 @@ EventStore.ClusterNode.exe --mem-db --log c:\dbs\cluster\log3 --int-ip 192.168.0
 If you were wanting to use the HTTP api then you would just put a load balancer in front of the three nodes. It does not matter which node receives a request as the requests will be forwarded internally. With this setup you can lose any one machine with a very easy setup. You may notice as well in the command above that there are internal as well as external networks, you can also place these on separated networks.
 
 ###Native TCP Clients
-You can also connect to the cluster 
+You can also connect to the cluster using the native TCP interface. The client APIs also support switching between nodes internally. As such if you have a master failover as an example the connection will automatically failover and handle retries to another node. 
+
+In order to setup a connection as above in the command line you can provide gossip seeds to the connection. The client will use the gossip seeds to begin gossiping information about the cluster.
+
+```csharp
+    EventStoreConnection.Create(
+	ConnectionSettings.Create().KeepReconnecting(),
+    ClusterSettings.Create()
+        .WithGossipTimeoutOf(TimeSpan.FromMilliseconds(500))
+        .WithGossipSeeds(new []
+                             {
+                                 new IPEndPoint(IPAddress.Parse("192.168.0.1"), 2113),
+                                 new IPEndPoint(IPAddress.Parse("192.168.0.2"), 2113),
+                                 new IPEndPoint(IPAddress.Parse("192.168.0.3"), 2113)
+                             }));
+```
+
+You can also as in the above example use DNS in order to avoid having to manually specify the seeds. Add the nodes to a DNS record and then specify that DNS entry to the connection to locate nodes.
+
+```csharp
+EventStoreConnection.Create(ConnectionSettings.Create()
+                                  .KeepReconnecting(),
+                            ClusterSettings.Create()
+                                  .SetManagerExternalHttpPort(2113)
+                                  .SetClusterDns("mycluster.com"))
+```
+
+*The naming of "ManagerExternalHttpPort" may seem confusing. The naming is due to the closed source version also including a node manager that runs on every node that acts as the gossip seed. This allows for controlling many virtual nodes on a machine with easy configuration. The manager also acts as a supervisor for the nodes*
+
+As mentioned the connection will automatically reconnect during node failures. This behaviour can be controlled with options on the ConnectionSettings such as limiting retry attempts or frequency. The connection and durable subscription will even manage a subscription during node failures, you will not even receive duplicated messages over your durable subscription.
+
