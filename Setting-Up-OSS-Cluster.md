@@ -40,8 +40,13 @@ EventStore.ClusterNode.exe --mem-db --log c:\dbs\cluster\log3 --int-ip 192.168.0
 
 *This method is also quite good with HTTP clients as you can avoid using a load balancer and fall back to round robin dns for many deployments.*
 
+###Internal vs External
+All communications in the Event Store have been optionally segregated to different networks. Internal networks are for things like replication and external is for talking to clients. These communications can be placed on segregated networks if you desire and it is often a good idea to do so both for performance and security purposes.
+
+To setup an internal network all of the command line parameters provided above have int- options as well. All communications channels also support the enabling of SSL for the connections
+
 ###HTTP Clients
-If you were wanting to use the HTTP api then you would just put a load balancer in front of the three nodes. It does not matter which node receives a request as the requests will be forwarded internally. With this setup you can lose any one machine with a very easy setup. You may notice as well in the command above that there are internal as well as external networks, you can also place these on separated networks.
+If you were wanting to use the HTTP api then you would just put a load balancer in front of the three nodes. It does not matter which node receives a request as the requests will be forwarded internally. With this setup you can lose any one machine with a very easy setup. 
 
 ###Native TCP Clients
 You can also connect to the cluster using the native TCP interface. The client APIs also support switching between nodes internally. As such if you have a master failover as an example the connection will automatically failover and handle retries to another node. 
