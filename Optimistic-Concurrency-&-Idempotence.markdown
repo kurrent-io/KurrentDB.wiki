@@ -12,8 +12,6 @@ In the .NET API, there are a number of constants which should be used to represe
 
 If the optimistic concurrency check fails during writing, a <code>WrongExpectedVersionException</code> will be thrown.
 
-*Note: a feature is planned that will move the <code>$stream-created</code> and other system events to a separate stream. At that point, explicit stream creation is likely to be removed, and <code>ExpectedVersion.NoStream</code> and <code>ExpectedVersion.EmptyStream</code> will be equivalent.*
-
 ###Idempotence
 
 If identical write operations are performed, they will be treated in a way which makes it idempotent. If a write is treated in this manner, it will be acknowledged as successful, but duplicate events will not be written. The idempotence check is based on the <code>EventId</code> and <code>stream</code>. It is possible to reuse an <code>EventId</code> across streams whilst maintaining idempotence.
