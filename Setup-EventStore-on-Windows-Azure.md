@@ -83,7 +83,7 @@ tar -xzvf eventstore-mono-2.0.1.tgz
 
 6. Update `PATH` to enable projection:
 ```bash
-echo 'export LD_LIBRARY_PATH=/home/azureuser/evenstore-2.0.0.1/' | sudo tee -a eventStore.sh
+echo 'export LD_LIBRARY_PATH=/home/azureuser/eventstore-2.0.1/' | sudo tee -a eventStore.sh
 ```
 
 ### Start EventStore ###
