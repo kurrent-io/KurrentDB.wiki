@@ -18,7 +18,7 @@ The goal of this section is to introduce the concept of event sourcing and to sh
 
 *An event is something that has happened in the past.*
 
-All events should be represented as verbs in the pas t tense such as CustomerRelocated, CargoShipped, or InventoryLossageRecorded. For those who speak French, it should be in Passé Composé - they are things that have completed in the past.
+All events should be represented as verbs in the past tense such as CustomerRelocated, CargoShipped, or InventoryLossageRecorded. For those who speak French, it should be in Passé Composé - they are things that have completed in the past.
 
 There are interesting examples in the English language where it is tempting to use nouns as opposed to verbs in the past tense, for "Earthquake" or "Capsize", as a congressman recently worried about Guam. Avoid the temptation to use names like this; instead stick with the usage of verbs in the past tense when creating Domain Events.
 
