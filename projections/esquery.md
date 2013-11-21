@@ -49,12 +49,19 @@ es:> query fromStream("foo").when(....)
 When using the query operation it is quite useful to write the query on multiple lines.
 
 ```
-es:>q
-fromAll().
-    when({
-        $init : funtcion(s,e) {return 0;},
-        $any  : function(s,e) { return s + 1}
-    })
+es:> query
+fromAll()
+	.when({
+		$init: function() {
+			return {
+				count: 0
+			};
+		},
+		$any: function(s, e) {
+			s.count = s.count + 1;
+			return s;
+		}
+	})
 ```
 
 If you are running in interactive mode you can press escape to cancel the running of a query while is running.
