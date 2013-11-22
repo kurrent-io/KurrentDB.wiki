@@ -20,7 +20,7 @@ type foo | esquery
 
 All documentation in regard to projections can be copy and pasted into a file to use with esquery
 
-###Commands###
+##Commands##
 
 ###Help###
 Help will list the commands that are availble within esquery
