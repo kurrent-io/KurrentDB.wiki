@@ -1,5 +1,3 @@
-#Client Error Handling
-
 #Idempotency
 	
 All operations on the HTTP interface are idempotent (unless the expected version is ignored). It is the responsibility of the client to retry operations under failure conditions, ensuring that that the event IDs of the events being posted are the same as the first attempt.
