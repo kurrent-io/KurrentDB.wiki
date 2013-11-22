@@ -23,26 +23,26 @@ All documentation in regard to projections can be copy and pasted into a file to
 ##Commands##
 
 ###Help###
-Help will list the commands that are availble within esquery
+The ```help``` lists the commands that are available within esquery
 
 ###Append###
-Append or a will append an event provided to the stream given.
+The ```append``` command appends an event provided to the stream given.
 
 ```
 es:> append foo EventType {event : "data"}
 ```
 
-The arguments are append {name of stream} {event type} {event data}
+The syntax is ```append {name of stream} {event type} {event data}```
 
 ###Subscribe###
-Subscribe will subscribe to changes happening on a stream an print events as they get appended to a stream. This operation is mostly useful for simple debugging purposes.
+The ```subscribe``` command creates a subscription for the given stream that prints events as they get appended to a stream. This operation is useful for simple debugging purposes.
 
 ```
 es:> subscribe stream
 ```
 
 ###Query###
-Query or q will run a query on the Event Store. Queries are written in javascript. The language used here is the same language that is used within the projections library.
+The ```query``` or ```q``` command executes a query on the Event Store. Queries are written in javascript. The language used here is the same language that is used within the projections library.
 
 es:> query fromStream("foo").when(....)
 
@@ -64,6 +64,6 @@ fromAll()
 	})
 ```
 
-If you are running in interactive mode you can press escape to cancel the running of a query while is running.
+In interactive mode you can press escape to halt the running of a query.
 
 ![Google analytics pixel](https://gaproxy-1.apphb.com/UA-40176181-1/Wiki/esquery)
