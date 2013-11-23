@@ -48,7 +48,7 @@ In addition to those, these content types are also accepted for GET requests:
 
 - <code>application/atom+xml</code>
 - <code>application/vnd.eventstore.atom+json</code> 
-- <code>text/html<code>
+- <code>text/html</code>
 
 There will likely be additions in the future for protobufs and bson.
 
