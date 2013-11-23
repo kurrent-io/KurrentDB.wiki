@@ -20,7 +20,7 @@ queuing system.
 
 AtomPub is a RESTful protocol. Consequently, it can reuse many existing components, for example Reverse Proxies and client's native HTTP caching. Since events stored in the Event Store are entirely immutable, cache expirations can be infinite. We can also leverage content type negotiation - appropriately serialized events can be accessed as JSON or XML according to the request headers.
 
-This all leads to an interesting scenario where although at first glance http would seem be less efficient as a protocol that the native tcp api it is in many cases actually more efficient after intermediary caching is brought into play. Replaying as stream as an example is a very common operation. This operation likely will only make a single call to the Event Store (a head read) in this process with the rest of the GETs going either to the local cache or to an intermediary cache.
+This all leads to an interesting scenario where, although at first glance HTTP would seem be less efficient as a protocol than the native tcp api, it is in many cases actually more efficient after intermediary caching is brought into play. Replaying as stream as an example is a very common operation. This operation likely will only make a single call to the Event Store (a head read) in this process with the rest of the GETs going either to the local cache or to an intermediary cache.
 
 ##Factors affecting choice of API
 
