@@ -1,5 +1,3 @@
-#HTTP API - Overview
-
 The Event Store provides a native interface of AtomPub over HTTP. This section
 of the documentation will document the options for reading and manipulating
 streams using the HTTP API.  
