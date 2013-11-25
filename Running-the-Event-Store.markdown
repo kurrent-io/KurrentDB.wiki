@@ -42,7 +42,7 @@ Also but the port may need to be opened on the machine or corporate firewall to 
 
 ###On Linux and Mono
 
-Event Store runs well only on our patched version of Mono. See the build instructions for further information on this.
+Event Store runs on Mono version 3.2.3 or greater (as this was the first release after our patches were accepted).
 
 In order to use projections, you must export the environment variable `LD_LIBRARY_PATH` to include the installation path of the Event Store, where `libv8.so` and `libjs1.so` can be found.
 
