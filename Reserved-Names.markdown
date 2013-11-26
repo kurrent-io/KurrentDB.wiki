@@ -12,7 +12,7 @@ The following names **can** be used as metadata keys when creating a stream, and
 
 - <code>$maxCount</code> - this represents the maximum count of events you want in this stream. If scavenging runs and there are more than this, it will feel free to delete them. 
 
-The Event Store will take use the most stringent of criteria between <code>$maxAge</code> and <code>$maxCount</code> - in other words it is an OR. If you set <code>$maxAge</code> to 10 and <code>$maxCount</code> to 50000 it will allow up to 50000 events in a 10 second period anything after that will appear to be deleted. However items are not actually deleted until the next scavenge process is run.
+The Event Store uses the most stringent of criteria between <code>$maxAge</code> and <code>$maxCount</code> - in other words it is an OR. If you set <code>$maxAge</code> to 10 and <code>$maxCount</code> to 50000 it will allow up to 50000 events in a 10 second period anything after that will appear to be deleted. However items are not actually deleted until the next scavenge process is run.
 
 - <code>$cacheControl</code> - this represents the time in second that the head node of the stream should be marked as cacheable for. If  for instance you had slowly changing data and lots of subscribers over atom you might want to set this to 5 seconds as the head is generally not cacheable. This will allow intermediaries to handle some of the workload instead of it coming back to the Event Store.
 
