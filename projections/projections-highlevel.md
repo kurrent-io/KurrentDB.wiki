@@ -5,10 +5,9 @@ The query language in the Event Store is implemented in JavaScript. Internally t
 ###Where to Use Projections
 
 There are many problems that the projections query language is not good at solving. Most people having a hard time with projections are trying to apply them to a problem that they are not well suited towards solving. Examples of problems that projections are not good at solving:
-
-Creating a customer view that can then be searched
-Finding how two users on twitter are connected
-Doing a rollup query based on city/country
+* Creating a customer view that can then be searched
+* Finding how two users on twitter are connected
+* Doing a rollup query based on city/country
 
 For any of these types of queries you will be better off using a [Catchup Subscription](wiki/Subscriptions-%24.NET-API%25) and having it write into another database such as a document, graph, or relational database.
 
