@@ -23,7 +23,7 @@ As a medical research doctor I want to find people that were diagnosed with panc
 
 This is a common type of query that exists in many industries and is the exact case that projections work very well as a query model for.
 
-Projections can also be used in nearly all examples of near-real time Complex Event Processing. There are a huge number of problems tht fit into this category from monitoring of temperature sensors in a data center to reacting to changes in the stock market.
+Projections can also be used in nearly all examples of near-real time Complex Event Processing. There are a huge number of problems that fit into this category from monitoring of temperature sensors in a data center to reacting to changes in the stock market.
 
 It is important to remember the types of problems that projections are intended to solve. Many problems are not a good fit with the projections library and will be better served by hosting another read model that is populated by a  [Catchup Subscription](wiki/Subscriptions-%24.NET-API%25)
 
