@@ -19,6 +19,7 @@ The latest build of the .NET Client API is available as a package named [EventSt
 - [Running the Event Store](wiki/Running-the-Event-Store)
 	- [Windows / .NET](wiki/Running-the-Event-Store#on-windows-and-net)
 	- [Linux / Mono](wiki/Running-the-Event-Store#on-linux-and-mono)
+        - [Command Line Options](wiki/Command-Line-Arguments)
 - [Internal Architectural Overview](wiki/Architectural-Overview)
 - [Reliability](wiki/Reliability)
 
