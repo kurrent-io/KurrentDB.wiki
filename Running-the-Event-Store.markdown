@@ -40,6 +40,25 @@ netsh http add urlacl url=http://+:2113/ user=DOMAIN\username
 
 Also but the port may need to be opened on the machine or corporate firewall to allow access to the service.
 
+####If you get 503 errors from the web UI
+
+There is a [http://stackoverflow.com/questions/8142396/what-causes-a-httplistener-http-503-error](known issue) with the .NET `HTTPListener` class (which the Event Store uses) and bad URL ACL registrations which can cause servers to return 503 errors for every request. If you see this, you can issue the following commands:
+
+```
+netsh http show urlacl
+```
+
+Look for an entry on the port you're trying to use (`2113` unless you've specified a custom port) - it will probably look something like: `http://+:2113`. Then issue:
+
+```
+netsh http delete urlacl <the entry you just found>
+
+(e.g.):
+netsh http delete urlacl http://+:2113
+```
+
+This should resolve the issue.
+
 ###On Linux and Mono
 
 Event Store runs on Mono version 3.2.3 or greater (as this was the first release after our patches were accepted).
