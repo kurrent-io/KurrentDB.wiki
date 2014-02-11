@@ -8,7 +8,7 @@ The Event Store supports authentication over basic authentication to internal us
 
 As an example if I were to use the default admin user admin:changeit I would include this in my request.
 
-`ouro@ouroboros:~/src/EventStore.wiki$ curl -i 'http://127.0.0.1:2113/streams/$al' -U admin:changeit`
+`ouro@ouroboros:~/src/EventStore.wiki$ curl -i 'http://127.0.0.1:2113/streams/$all' -u admin:changeit`
 ```http
 HTTP/1.1 200 OK
 Access-Control-Allow-Methods: POST, DELETE, GET, GET, OPTIONS
@@ -26,7 +26,7 @@ Keep-Alive: timeout=15,max=100
 
 If I were to use the wrong user or no user where one was required I would end up with a 401 Unauthorized.
 
-`greg@ouroboros:~/src/EventStore.wiki$ curl -i 'http://127.0.0.1:2113/streams/$al' -U admin:password`
+`greg@ouroboros:~/src/EventStore.wiki$ curl -i 'http://127.0.0.1:2113/streams/$all' -u admin:password`
 
 ```http
 HTTP/1.1 401 Unauthorized
