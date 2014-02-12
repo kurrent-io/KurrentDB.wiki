@@ -161,7 +161,9 @@ user-specified metadata:
 
 This information is then posted to the stream.
 
-`oruo@ouroboros:> curl -i -d @data.txt http://127.0.0.1:2113/streams/$users/metadata --user admin:changeit -H "Content-Type: application/json"`
+```
+oruo@ouroboros:> curl -i -d @data.txt http://127.0.0.1:2113/streams/$users/metadata --user admin:changeit -H "Content-Type: application/json"
+```
 
 ```http
 HTTP/1.1 201 Created
@@ -179,7 +181,9 @@ Date: Sun, 16 Jun 2013 14:50:21 GMT
 If the specified user does not have permissions to write to the stream
 metadata, a 401 Unauthorized response will be given:
 
-`ouro@ouroboros:> curl -i -d @data.txt http://127.0.0.1:2113/streams/$users/metadata --user invaliduser:invalidpass -H "Content-Type: application/json"`
+```
+ouro@ouroboros:> curl -i -d @data.txt http://127.0.0.1:2113/streams/$users/metadata --user invaliduser:invalidpass -H "Content-Type: application/json"
+```
 
 ```http
 HTTP/1.1 401 Unauthorized
