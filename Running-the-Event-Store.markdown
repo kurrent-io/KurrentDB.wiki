@@ -42,7 +42,7 @@ Also but the port may need to be opened on the machine or corporate firewall to 
 
 ####If you get 503 errors from the web UI
 
-There is a [http://stackoverflow.com/questions/8142396/what-causes-a-httplistener-http-503-error](known issue) with the .NET `HTTPListener` class (which the Event Store uses) and bad URL ACL registrations which can cause servers to return 503 errors for every request. If you see this, you can issue the following commands:
+There is a [known issue](http://stackoverflow.com/questions/8142396/what-causes-a-httplistener-http-503-error) with the .NET `HTTPListener` class (which the Event Store uses) and bad URL ACL registrations which can cause servers to return 503 errors for every request. If you see this, you can issue the following commands:
 
 ```
 netsh http show urlacl
