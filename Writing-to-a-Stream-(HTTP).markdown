@@ -22,15 +22,15 @@ or for XML
 
 ```xml
 <Events>
-    <Event>
-         <EventId>fbf4a1a1-b4a3-4dfe-a01f-ec52c34e16e4</EventId>
-         <EventType>event-type</EventType>
-         <Data>
-	       <MyEvent>
-                    <Something>1</Something>
-               </MyEvent>
-         </Data>
-    </Event>
+  <Event>
+    <EventId>fbf4a1a1-b4a3-4dfe-a01f-ec52c34e16e4</EventId>
+    <EventType>event-type</EventType>
+    <Data>
+      <MyEvent>
+        <Something>1</Something>
+      </MyEvent>
+    </Data>
+  </Event>
 </Events>
 ```
 
