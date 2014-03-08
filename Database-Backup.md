@@ -14,4 +14,4 @@ Backing up an Event Store database is straightforward, however relies on having 
 
 Most data is stored in "chunk" files, named `chunkX.Y`, where X is the chunk number, and Y is the version of that chunk file. As the Event Store scavenges, it creates new versions of scavenged chunks which are interchangeable with older versions (but for the removed data). 
 
-*Consequently, it is only necessary to keep the file whose name has the highest `Y` for each `X`.*
+*Consequently, it is only necessary to keep the file whose name has the highest `Y` for each `X`, as well as the checkpoint files and the index directory (to avoid expensive index rebuilding).*
