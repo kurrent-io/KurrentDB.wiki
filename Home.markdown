@@ -14,7 +14,7 @@ The latest build of the .NET Client API is available as a package named [EventSt
 
 - [Getting Started with the Atom HTTP API](wiki/Getting-Started-HTTP)
 - [Getting Started on Amazon EC2](http://ges-stuff.tumblr.com/post/50099154651/a-ges-quickstart-amazon-ami)
-- [Deploy with puppet][Deploy-with-Puppet]
+- [Deploy with puppet](Deploy-with-Puppet)
 
 ###Introduction
 
