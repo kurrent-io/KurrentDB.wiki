@@ -5,9 +5,10 @@ To delete a stream over the Atom interface is quite simple. Simply DELETE the re
 Example:
 We can create a stream.
 
+```
+ouro@ouroboros:~$ curl -i -d @chatmsg.txt http://127.0.0.1:2113/streams/foo -H "Content-Type: application/json"
+```
 ```http
-ouro@ouroboros:~$ curl -i -d @chatmsg.txt http://127.0.0.1:2113/streams/foo -H "Content-Ty
-pe: application/json"
 HTTP/1.1 201 Created
 Content-Length: 0
 Content-Type: text/plain; charset=utf-8
@@ -218,10 +219,9 @@ Date: Thu, 13 Mar 2014 20:57:01 GMT
 If you try to recreate the stream as in the above example you will also receive a 410 GONE
 
 ```
-ouro@ouroboros$ curl -i -d @chatmsg.txt http://127.0.0.1:2113/streams/foo2 -H "Content-T
+ouro@ouroboros$ curl -i -d @chatmsg.txt http://127.0.0.1:2113/streams/foo2 -H "Content-Type:application/json"
 ```
 ```http
-ype:application/json"
 HTTP/1.1 410 Stream deleted
 Content-Length: 0
 Content-Type: text/plain; charset=utf-8
