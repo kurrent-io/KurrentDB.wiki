@@ -15,8 +15,7 @@ Content-Type: text/plain; charset=utf-8
 Location: http://127.0.0.1:2113/streams/foo/0
 Server: Microsoft-HTTPAPI/2.0
 Access-Control-Allow-Methods: POST, DELETE, GET, OPTIONS
-Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER, Autho
-rization
+Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER, Authorization
 Access-Control-Allow-Origin: *
 Access-Control-Expose-Headers: Location
 Date: Thu, 13 Mar 2014 20:39:12 GMT
