@@ -50,8 +50,7 @@ Content-Length: 0
 Content-Type: text/plain; charset=utf-8
 Server: Microsoft-HTTPAPI/2.0
 Access-Control-Allow-Methods: POST, DELETE, GET, OPTIONS
-Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER, Autho
-rization
+Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER, Authorization
 Access-Control-Allow-Origin: *
 Access-Control-Expose-Headers: Location
 Date: Thu, 13 Mar 2014 20:47:18 GMT
