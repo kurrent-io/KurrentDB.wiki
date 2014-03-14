@@ -24,30 +24,19 @@ Date: Thu, 13 Mar 2014 20:39:12 GMT
 
 Then delete the stream with a HTTP DELETE to the stream resource.
 
-```http
+```
 ouro@ouroboros$ curl -v -X DELETE http://127.0.0.1:2113/streams/foo
-* About to connect() to 127.0.0.1 port 2113 (#0)
-*   Trying 127.0.0.1... connected
-> DELETE /streams/foo HTTP/1.1
-> User-Agent: curl/7.23.1 (x86_64-pc-win32) libcurl/7.23.1 OpenSSL/0.9.8r zlib/1
-.2.5
-> Host: 127.0.0.1:2113
-> Accept: */*
->
-< HTTP/1.1 204 Stream deleted
-< Content-Length: 0
-< Content-Type: text/plain; charset=utf-8
-< Server: Microsoft-HTTPAPI/2.0
-< Access-Control-Allow-Methods: POST, DELETE, GET, OPTIONS
-< Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER, Aut
-horization
-< Access-Control-Allow-Origin: *
-< Access-Control-Expose-Headers: Location
-< Date: Thu, 13 Mar 2014 20:40:05 GMT
-<
-* Connection #0 to host 127.0.0.1 left intact
-* Closing connection #0
-
+```
+```http
+HTTP/1.1 204 Stream deleted
+Content-Length: 0
+Content-Type: text/plain; charset=utf-8
+Server: Microsoft-HTTPAPI/2.0
+Access-Control-Allow-Methods: POST, DELETE, GET, OPTIONS
+Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER, Authorization
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Location
+Date: Thu, 13 Mar 2014 20:40:05 GMT
 
 ```
 
@@ -91,8 +80,10 @@ Date: Thu, 13 Mar 2014 20:49:30 GMT
 
 Now if you get a from a stream that has been soft deleted then recreated you will notice that the version numbers do not start at zero but at where you previously soft deleted the stream from
 
+```
+ouro@bouroboros$ curl -i http://127.0.0.1:2113/streams/foo
+```
 ```http
-ouro@bouroboroscurl -i http://127.0.0.1:2113/streams/foo
 HTTP/1.1 200 OK
 Cache-Control: max-age=0, no-cache, must-revalidate
 Content-Length: 1215
