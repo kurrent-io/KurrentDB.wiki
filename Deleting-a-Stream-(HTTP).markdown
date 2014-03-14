@@ -71,8 +71,7 @@ Content-Type: text/plain; charset=utf-8
 Location: http://127.0.0.1:2113/streams/foo/1
 Server: Microsoft-HTTPAPI/2.0
 Access-Control-Allow-Methods: POST, DELETE, GET, OPTIONS
-Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER, Autho
-rization
+Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER, Authorization
 Access-Control-Allow-Origin: *
 Access-Control-Expose-Headers: Location
 Date: Thu, 13 Mar 2014 20:49:30 GMT
@@ -92,8 +91,7 @@ ETag: "1;-2060438500"
 Vary: Accept
 Server: Microsoft-HTTPAPI/2.0
 Access-Control-Allow-Methods: POST, DELETE, GET, OPTIONS
-Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER, Autho
-rization
+Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER, Authorization
 Access-Control-Allow-Origin: *
 Access-Control-Expose-Headers: Location
 Date: Thu, 13 Mar 2014 20:49:34 GMT
@@ -165,8 +163,7 @@ Content-Type: text/plain; charset=utf-8
 Location: http://127.0.0.1:2113/streams/foo2/1
 Server: Microsoft-HTTPAPI/2.0
 Access-Control-Allow-Methods: POST, DELETE, GET, OPTIONS
-Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER, Autho
-rization
+Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER, Authorization
 Access-Control-Allow-Origin: *
 Access-Control-Expose-Headers: Location
 Date: Thu, 13 Mar 2014 20:54:24 GMT
@@ -200,8 +197,7 @@ Content-Length: 0
 Content-Type: text/plain; charset=utf-8
 Server: Microsoft-HTTPAPI/2.0
 Access-Control-Allow-Methods: POST, DELETE, GET, OPTIONS
-Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER, Autho
-rization
+Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER, Authorization
 Access-Control-Allow-Origin: *
 Access-Control-Expose-Headers: Location
 Date: Thu, 13 Mar 2014 20:57:01 GMT
@@ -218,8 +214,7 @@ Content-Length: 0
 Content-Type: text/plain; charset=utf-8
 Server: Microsoft-HTTPAPI/2.0
 Access-Control-Allow-Methods: POST, DELETE, GET, OPTIONS
-Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER, Autho
-rization
+Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER, Authorization
 Access-Control-Allow-Origin: *
 Access-Control-Expose-Headers: Location
 Date: Thu, 13 Mar 2014 21:00:00 GMT
@@ -236,8 +231,7 @@ Content-Length: 0
 Content-Type: text/plain; charset=utf-8
 Server: Microsoft-HTTPAPI/2.0
 Access-Control-Allow-Methods: POST, DELETE, GET, OPTIONS
-Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER, Autho
-rization
+Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER, Authorization
 Access-Control-Allow-Origin: *
 Access-Control-Expose-Headers: Location
 Date: Thu, 13 Mar 2014 21:19:33 GMT
