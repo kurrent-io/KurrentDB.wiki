@@ -222,10 +222,10 @@ Date: Thu, 13 Mar 2014 21:00:00 GMT
 
 The same applies if you try to delete an already deleted stream. You will receive a 410 GONE.
 
-'''
+```
 ouro@ouroboros$ curl -i -X DELETE http://127.0.0.1:2113/streams/foo2 -H "ES-HardDelete: true"
-'''
-'''http
+```
+```http
 HTTP/1.1 410 Stream deleted
 Content-Length: 0
 Content-Type: text/plain; charset=utf-8
@@ -235,4 +235,4 @@ Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER, Autho
 Access-Control-Allow-Origin: *
 Access-Control-Expose-Headers: Location
 Date: Thu, 13 Mar 2014 21:19:33 GMT
-'''
+```
