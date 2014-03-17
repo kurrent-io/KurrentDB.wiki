@@ -338,6 +338,13 @@ The following parameters are supported by the Event Store
 	<td>2</td>
 </tr>
 <tr>
+	<td><code>--max-memtable-size=VALUE</code></td>
+	<td>MAX_MEMTABLE_SIZE</td>
+	<td>maxMemtableSize</td>
+	<td>The maximum size of a memory table before it should be moved to disk.</td>
+	<td>1000000</td>
+</tr>
+<tr>
 	<td><code>--f<code><br><code>--fake-dns=VALUE</code></td>
 	<td>FAKE_DNS</td>
 	<td>fakeDns</td>
