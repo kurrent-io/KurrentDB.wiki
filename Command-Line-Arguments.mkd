@@ -380,6 +380,27 @@ The following parameters are supported by the Event Store
 	<td>30777</td>
 </tr>
 <tr>
+	<td><code>--admin-on-ext</code></td>
+	<td>ADMIN_ON_EXT</td>
+	<td>adminOnExt</td>
+	<td>Whether or not to run the admin ui on the external http endpoint</td>
+	<td>true</td>
+</tr>
+<tr>
+	<td><code>--gossip-on-ext</code></td>
+	<td>GOSSIP_ON_EXT</td>
+	<td>gossipOnExt</td>
+	<td>Whether or not to accept gossip requests on the external http endpoint</td>
+	<td>true</td>
+</tr>
+<tr>
+	<td><code>--stats-on-ext</code></td>
+	<td>STATS_ON_EXT</td>
+	<td>statsOnExt</td>
+	<td>Whether or not to accept statistics requests on the external http endpoint. This option is needed if you run the admin UI on external endpoint</td>
+	<td>true</td>
+</tr>
+<tr>
 	<td><code>--ext-manager-http-port</code><br><code>--external-manager-http-port=VALUE</code></td>
 	<td>EXT_MANAGER_HTTP_PORT</td>
 	<td>externalManagerHttpPort</td>
