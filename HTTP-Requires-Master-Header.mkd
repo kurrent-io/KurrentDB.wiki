@@ -5,9 +5,10 @@ Over HTTP the RequiresMaster header tells the node that it is not allowed to ser
 
 Run on the master:
 
-```http
+```
 ouro@ouroboros:~curl -i "http://127.0.0.1:32004/streams/stream" -H "ES-RequireMaster: True"
-
+```
+```http
 HTTP/1.1 200 OK
 Cache-Control: max-age=0, no-cache, must-revalidate
 Content-Length: 1296
@@ -19,7 +20,8 @@ Access-Control-Allow-Methods: POST, DELETE, GET, OPTIONS
 Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER
 Access-Control-Allow-Origin: *
 Date: Thu, 27 Jun 2013 14:48:37 GMT
-
+```
+```json
 {
   "title": "Event stream 'stream'",
   "id": "http://127.0.0.1:32004/streams/stream",
@@ -76,9 +78,10 @@ Date: Thu, 27 Jun 2013 14:48:37 GMT
 
 Run on any other node
 
-```http
+```
 curl -i "http://127.0.0.1:31004/streams/stream" -H "ES-RequireMaster: True"
-
+```
+```http
 HTTP/1.1 307 Temporary Redirect
 Content-Length: 0
 Content-Type: text/plain; charset: utf-8
