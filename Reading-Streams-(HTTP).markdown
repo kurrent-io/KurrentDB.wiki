@@ -35,7 +35,8 @@ Server: Mono-HTTPAPI/1.0
 Date: Sat, 29 Jun 2013 18:02:21 GMT
 Content-Length: 998
 Keep-Alive: timeout=15,max=100
-
+```
+```
 <?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
    <title>Event stream 'newstream'</title>
@@ -61,7 +62,6 @@ Keep-Alive: timeout=15,max=100
       <link href="http://127.0.0.1:2113/streams/newstream/0" rel="alternate" />
    </entry>
 </feed>
-
 ```
 
 There some important bits to notice here. The Feed here has 1 item in it. The newest items are always first going to the oldest items. For each entry there are a series of links. These links are links to the events themselves though the events can also be embedded using the ?embed parameter. To get an event follow the alternate link and set your Accept headers to the mime type you would like to get the event in.
