@@ -7,11 +7,11 @@ When setting up a cluster you will generally want an odd number of nodes. This i
 To start with we will set up three nodes running on a single machine run each command in its own console window, remember that you either need admin privileges or have setup ACLs with IIS if running in windows (no configuration should be needed in *nix). Replace "yourip" with whatever ip you want to run on.
 
 ```
-EventStore.ClusterNode.exe --mem-db --log c:\dbs\cluster\log1 --int-ip yourip --ext-ip yourip --int-tcp-port=1111 --ext-tcp-port=1112 --int-http-port=1113 --ext-http-port=1114 --nodes-count 3 --use-dns-discovery- --gossip-seed yourip:2113 --gossip-seed yourip:3113
+start EventStore.ClusterNode.exe --mem-db --log .\logs\log1 --int-ip 127.0.0.1 --ext-ip 127.0.0.1 --int-tcp-port=1111 --ext-tcp-port=1112 --int-http-port=1113 --ext-http-port=1114 --nodes-count 3 --use-dns-discovery- --gossip-seed 127.0.0.1:2113 --gossip-seed 127.0.0.1:3113
 
-EventStore.ClusterNode.exe --mem-db --log c:\dbs\cluster\log2 --int-ip yourip --ext-ip yourip --int-tcp-port=2111 --ext-tcp-port=2112 --int-http-port=2113 --ext-http-port=2114 --nodes-count 3 --use-dns-discovery- --gossip-seed yourip:1113 --gossip-seed yourip:3113
+start EventStore.ClusterNode.exe --mem-db --log .\logs\log2 --int-ip 127.0.0.1 --ext-ip 127.0.0.1 --int-tcp-port=2111 --ext-tcp-port=2112 --int-http-port=2113 --ext-http-port=2114 --nodes-count 3 --use-dns-discovery- --gossip-seed 127.0.0.1:1113 --gossip-seed 127.0.0.1:3113
 
-EventStore.ClusterNode.exe --mem-db --log c:\dbs\cluster\log3 --int-ip yourip --ext-ip yourip --int-tcp-port=3111 --ext-tcp-port=3112 --int-http-port=3113 --ext-http-port=3114 --nodes-count 3 --use-dns-discovery- --gossip-seed yourip:1113 --gossip-seed yourip:2113
+start EventStore.ClusterNode.exe --mem-db --log .\logs\log3 --int-ip 127.0.0.1 --ext-ip 127.0.0.1 --int-tcp-port=3111 --ext-tcp-port=3112 --int-http-port=3113 --ext-http-port=3114 --nodes-count 3 --use-dns-discovery- --gossip-seed 127.0.0.1:1113 --gossip-seed 127.0.0.1:2113
 ```
 
 You should now have three nodes running together in a cluster. If you kill one of the nodes it will continue running. 
