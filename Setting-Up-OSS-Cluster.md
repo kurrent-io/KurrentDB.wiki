@@ -14,7 +14,7 @@ start EventStore.ClusterNode.exe --mem-db --log .\logs\log2 --int-ip 127.0.0.1 -
 start EventStore.ClusterNode.exe --mem-db --log .\logs\log3 --int-ip 127.0.0.1 --ext-ip 127.0.0.1 --int-tcp-port=3111 --ext-tcp-port=3112 --int-http-port=3113 --ext-http-port=3114 --nodes-count 3 --use-dns-discovery- --gossip-seed 127.0.0.1:1113 --gossip-seed 127.0.0.1:2113
 ```
 
-You should now have three nodes running together in a cluster. If you kill one of the nodes it will continue running. 
+You should now have three nodes running together in a cluster. If you kill one of the nodes it will continue running. Note that this binds to the loopback interface. To access the Event Store from outside your machine, specify a different IP address for the `--ext-ip` parameter.
 
 ###Running on Separate Machines 
 The main thing of importance here is understanding the "gossip seeds". You are instructing seed locations for when the node first comes up and needs to begin gossiping. Any node can be a seed. By giving each node the other nodes you ensure that there will always be another node to gossip with if a quorum can be built. If you wanted to move this to run on three machines the change would just be changing the ips in the command lines to something such as
