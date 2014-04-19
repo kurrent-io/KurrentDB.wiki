@@ -13,6 +13,17 @@ simple-event.txt:
   }
 ]
 ```
+The data can be represented by the following jschema (note that eventId must be a UUID)
+```json
+[
+    { 
+	  "eventId"    : "string", 
+      "eventType"  : "string",
+      "data"       : "object",
+      "metadata"   : "object"
+    }
+]
+```
 
 or for XML
 
