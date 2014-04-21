@@ -29,7 +29,7 @@ greg@orc:~/src/EventStore.wiki$ curl -i -d @/home/greg/myevent.json "http://127.
 ```
 
 ```http
-HTTP/1.1 301 
+HTTP/1.1 301 FOUND
 Access-Control-Allow-Methods: POST, DELETE, GET, OPTIONS
 Access-Control-Allow-Headers: Content-Type, X-Requested-With, X-PINGOTHER, Authorization, ES-LongPoll
 Access-Control-Allow-Origin: *
