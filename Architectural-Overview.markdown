@@ -38,11 +38,11 @@ There is only one index in the Event Store. For building application level index
 
 Queries executed against the Event Store are always to get an event which is represented as a sequence number inside of a stream. The index is optimized for this purpose.
 
-Each record in the index is 24 bytes:
+Each record in the index is 16 bytes:
 
 - 4 bytes for the hash of the stream ID
 - 4 bytes for the sequence number
-- 16 bytes for the original position the record had in the log.
+- 8 bytes for the original position the record had in the log.
 
 This identifier of a record is quite useful as you can avoid additional lookups when writing the record to disk, however this can change due to scavenging of the transaction file (see <a href="#scavenging">here</a> about the remapping of IDs during scavenging).
 
