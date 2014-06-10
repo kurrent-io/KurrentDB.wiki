@@ -212,7 +212,7 @@ Using events as a storage mechanism also offers very different properties when c
 
 The impedance mismatch between the domain model and the relational database has a large cost associated with it. There are many tools that aim to help minimize the effects of the impedance mismatch such as Object Relational Mappers (ORM). They tend to work well in most situations but there is still a fairly large cost associated to the impedance mismatch even when using tools such as ORMs.
 
-The cost is that a developer really needs to be intimately with both the relational model and the object oriented model. They also need to be familiar with the many subtle differences between the two models. Scott identifies this with:
+The cost is that a developer really needs to be intimately familiar with both the relational model and the object oriented model. They also need to be familiar with the many subtle differences between the two models. Scott identifies this with:
 
 > To succeed using objects and relational databases together you need to understand both paradigms, and their differences, and then make intelligent tradeoffs based on that knowledge. <cite>Ambler</cite>
  
