@@ -55,7 +55,7 @@ This example uses the synchronous <code>ReadStreamEventsForward</code> method in
 *Note: it is unlikely that client code would need to actually build a list in this manner - it is far more likely that events would be passed into a left fold in order to derive the state of some object as of a given event.*
 
 <pre>
-var streamEvents = new List&lt;ResolvedEvent&gt;;
+var streamEvents = new List&lt;ResolvedEvent&gt;();
 
 StreamEventsSlice currentSlice;
 var nextSliceStart = StreamPosition.Start;
