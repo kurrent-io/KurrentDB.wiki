@@ -10,7 +10,7 @@ If you happen to be familiar with functional programming, you may wish to jump t
 
 Most systems in production today rely on the storing of current state in order to process transactions. In fact it is rare to meet a developer who has worked on a system that maintains current state in any other way. However, it has not always been like this.
 
-Before the general acceptance of the RDBMS as the center of the architecture, many systems did not store current state. This was especially true in high performance, mission critical, and highly secure systems. In fact if we look at the inner workings of an RDBMS we will find that most RDBMSs themselves not actually work by managing current state!
+Before the general acceptance of the RDBMS as the center of the architecture, many systems did not store current state. This was especially true in high performance, mission critical, and highly secure systems. In fact if we look at the inner workings of an RDBMS we will find that most RDBMSs themselves do not actually work by managing current state!
 
 The goal of this section is to introduce the concept of event sourcing and to show the benefits.
 
