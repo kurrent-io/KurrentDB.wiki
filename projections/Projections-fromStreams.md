@@ -64,4 +64,4 @@ For this use case there is an option that can be set on the projection. You can 
     });
 ```
 
-The processing lag is the period of time in ms to wait in live mode before allowing an event to pass through (in other words the amount of time you are willing to buffer in order to provide ordering). This is especially necesary when the two streams end up residing on two physical nodes though there is no possible way to ensure that events are always received in the appropriate order.
+The processing lag is the period of time in ms to wait in live mode before allowing an event to pass through (in other words the amount of time you are willing to buffer in order to provide ordering). This is especially necessary when the two streams end up residing on two physical nodes though there is no possible way to ensure that events are always received in the appropriate order.
