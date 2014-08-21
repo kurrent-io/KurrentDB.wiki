@@ -195,10 +195,10 @@ The following parameters are supported by the Event Store
 	<td>5</td>
 </tr>
 <tr>
-	<td><code>--prefixes</code><br><code>--http-prefix=VALUE</code></td>
+	<td><code>--http-prefixes</code><br><code>--http-prefixes=VALUE</code></td>
 	<td>HTTP_PREFIXES</td>
 	<td>httpPrefixes</td>
-	<td>The prefixes that the http server should respond to.</td>
+	<td>The prefixes that the http server should respond to. To specify multiple prefixes use the format <code>--http-prefixes="http://prefix1:port/,http://prefix2:port/"</code>. No spaces between the prefixes.</td>
 	<td>na</td>
 </tr>
 <tr>
