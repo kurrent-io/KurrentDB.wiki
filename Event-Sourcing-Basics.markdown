@@ -51,7 +51,7 @@ Although many people use the terminology of a Domain Event to describe this conc
 
 This also differs from Martin Fowler's example of what a Domain Event is:
 
-> Example: I go to Babur's for a meal on Tuesday, and pay by credit card. This might be modeled as an event, whose type is "Make Purchase", whose subject is my credit card, and whose occurred date is Tuesday. If Babur's uses and old manual system and doesn't transmit the transaction until Friday, then the noticed date would be Friday. <cite>Fowler</cite>
+> Example: I go to Babur's for a meal on Tuesday, and pay by credit card. This might be modeled as an event, whose type is "Make Purchase", whose subject is my credit card, and whose occurred date is Tuesday. If Babur's uses an old manual system and doesn't transmit the transaction until Friday, then the noticed date would be Friday. <cite>Fowler</cite>
 
 Furthermore 
 
