@@ -8,7 +8,7 @@ Backing up an Event Store database is straightforward, however relies on having 
 ##Restoring a database
 
 1. Copy `chaser.chk`, 
-1. Rename the *copy* to `truncate.chk`
+1. Rename the _copy_ to `truncate.chk`
 1. Copy all files to the desired location.
 
 ##Differential backup
