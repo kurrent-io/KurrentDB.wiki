@@ -42,8 +42,9 @@ Now to write our event to a stream we would issue the following curl command.
 
 <code>curl -i -d @event.txt "http://127.0.0.1:2113/streams/newstream" -H "Content-Type:application/json"</code>
 
-Note - from version 3.0 rc9 there has been a change to how events are posted. For the above to work, change 
+Note - from version 3.0 rc9 there has been a change to how events are posted. For the above to work, use the following which has a new Content-Type which allows the old format:
 
+<code>curl -i -d @event.txt "http://127.0.0.1:2113/streams/newstream" -H "Content-Type:application/vnd.eventstore.events+json"</code>
 
 ```http
 HTTP/1.1 201 Created
