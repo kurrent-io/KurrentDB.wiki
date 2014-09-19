@@ -76,7 +76,7 @@ RunProjections: All
 ### Start EventStore ###
 Start a single node eventStore:
 ```bash
-./run-node.sh
+./run-node.sh --config eventStore.config
 ```
 
 Now visit `http://your_dns:2113/` and you should see the EvenStore admin interface. Enjoy the new UI!
