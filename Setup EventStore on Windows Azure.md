@@ -5,9 +5,9 @@
 
 ## Create a new Linux Virtual Machine ##
 
-This guideline is using a small instance of Ubuntu Server 13.04 virtual machine.
+This guideline is using a small instance of Ubuntu Server 14.04 LTS virtual machine.
 
-![Create VM](http://i.imgur.com/QPQxXXM.png)
+![Create VM](http://i.imgur.com/p3hqfmg.png)
 
 The DNS name in this part is important, please write it down as you are going to use it later.
 
@@ -17,79 +17,66 @@ By default, new virtual machine only setup an endpoint for SSH. You need to add 
 
 ![Endpoints](http://i.imgur.com/FOUyip8.png)
 
-### Attach a data drive ###
-If you want to persist EventStore data, it is recommended to add a new data disk to the virtual machine. The following guideline should help you in this situation: [http://www.windowsazure.com/en-us/manage/windows/how-to-guides/attach-a-disk](http://www.windowsazure.com/en-us/manage/windows/how-to-guides/attach-a-disk)
+### Add eventStore user and group ###
+Use the following commands to add an user and a group called __eventStore__
 
-After following the guideline, you should end up with a mount `/mnt/datadrive`
+```bash
+sudo groupadd eventStore
+sudo useradd -m -g eventStore -s /bin/bash eventStore
+passwd evenStore
+```
+
+### Attach a data drive ###
+If you want to persist EventStore data, it is recommended to add a new data disk to the virtual machine. The following guideline should help you in this situation: [http://azure.microsoft.com/en-us/documentation/articles/virtual-machines-linux-how-to-attach-disk/](http://azure.microsoft.com/en-us/documentation/articles/virtual-machines-linux-how-to-attach-disk/)
+
+After following the guideline, you should end up with a mount `/datadrive`
 
 Grant yourself the permission and create two new directories here:
 
 ```bash
-sudo chown azureuser:root /mnt/datadrive
-mkdir -p /mnt/datadrive/eventStore/db
-mkdir -p /mnt/datadrive/eventStore/logs
+sudo mkdir -p /datadrive/eventStore/db
+sudo mkdir -p /datadrive/eventStore/logs
+sudo chown -R eventStore:eventStore /datadrive
 ```
 
-## Compile EventStore from Source ##
-
+## Install EventStore release binaries ##
 ### Install required packages ###
 After establishing a SSH connection, we need to install the following packages:
 
 ```bash
-sudo apt-get install git subversion gcc
+sudo apt-get install gcc
 ```
 
-### Install EventStore binaries ###
-
-1. Clone EventStore source
+### Install binaries ###
+1. Download EventStore Binaries
 ```bash
-git clone https://github.com/EventStore/EventStore.git
+su - eventStore
+cd /datadrive
+wget http://download.geteventstore.com/binaries/EventStore-OSS-Linux-v3.0.0.tar.gz
+tar -xzvf EventStore-OSS-Linux-v3.0.0.tar.gz
+rm EventStore-OSS-Linux-v3.0.0.tar.gz
+cd EventStore-OSS-Linux-v3.0.0
 ```
+2. Update EvenStore configuration.
+    - first, find the IP address of this VM by using `ip addr show eth0 | grep inet`. (In this example, it is 100.79.136.24).
+    - Fire up your favourite editor and create a __eventStore.config__ with following content:
+```yaml
+#Database and logs path
+Db: /datadrive/eventStore/db
+Log: /datadrive/eventStore/logs
 
-2. Install patched mono to `/opt/mono`
-```bash
-cd EventStore
-sudo ./src/Scripts/get-mono-3012p.sh
-```
+# Bind external interface to external IP address
+ExtIp: 100.79.136.24
+HttpPrefixes: ["http://{your-dns-here}:2113"]
 
-3. Add /opt/mono to PATH
-```bash
-sudo apt-get purge mono-runtime
-echo 'export PATH=/opt/mono/bin:$PATH' | sudo tee -a mono.sh
-```
-   After this `mono -V` should give you:
-
-   > Mono JIT compiler version (EventStore patched build: ThreadPool.c) 3.0.12
-
-4. Download EventStore Binaries
-```bash
-cd ~
-wget -P eventstore-2.0.1 http://download.geteventstore.com/binaries/eventstore-mono-2.0.1.tgz
-cd eventstore-2.0.1
-tar -xzvf eventstore-mono-2.0.1.tgz
-```
-
-5. Update EvenStore configuration.
-    - first, find the IP address of this VM by using `ifconfig eth0`. (In this example, it is 10.78.232.17).
-    - Find the recorded DNS name and modify the `config.json` in the eventStore installation directory. The `httpPrefixes` is important here.
-```json
-{
-    "db": "/mnt/datadrive/eventStore/db",
-    "logsDir": "/mnt/datadrive/eventStore/logs",
-    "ip": "{Your IP Address here}",
-    "httpPrefixes": ["http://{Your DNS here}:2113/"]
-}
-```
-
-6. Update `PATH` to enable projection:
-```bash
-echo 'export LD_LIBRARY_PATH=/home/azureuser/eventstore-2.0.1/' | sudo tee -a eventStore.sh
+#Run all projections
+RunProjections: All
 ```
 
 ### Start EventStore ###
-
+Start a single node eventStore:
 ```bash
-mono-sgen EventStore.SingleNode.exe
+./run-node.sh
 ```
 
-Now visit `http://your_dns:2113/` and you should see the EvenStore admin interface. Have fun with chat sample (It has just been fixed!!).
+Now visit `http://your_dns:2113/` and you should see the EvenStore admin interface. Enjoy the new UI!
