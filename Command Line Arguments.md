@@ -7,7 +7,7 @@ While command line arguments tend to be very useful in development scenarios, th
 
 All arguments can also be set as environment variables. This mechanism is often used in unix based systems.
 
-The last way that arguments can be set it to put them into one or more config files. To tell the Event Store to use a config file you pass the files on the command line with --cfg=filename or --config=filename. The format of the file is json. Default config file is config.json, located in EventStore.SingleNode.exe folder.
+The last way that arguments can be set is to put them into one or more config files. To tell the Event Store to use a config file you pass the files on the command line with --cfg=filename or --config=filename. The format of the file is json. Default config file is config.json, located in EventStore.SingleNode.exe folder.
 
 ```json
 {
