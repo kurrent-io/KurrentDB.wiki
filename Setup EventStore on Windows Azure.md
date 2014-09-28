@@ -114,9 +114,34 @@ sudo apt-get install gcc
    ```
 
 ### Start EventStore ###
-Start a single node eventStore:
+Create `/etc/init/event-store.conf` with following content:
 ```bash
-./run-node.sh --config eventStore.config
+description "Event Store"
+
+start on (filesystem and net-device-up eth0)
+stop on runlevel [!2345]
+
+# Path to Event Store installation
+env EVENTSTORE_DIR='/datadrive/EventStore-OSS-Linux-v3.0.0/'
+
+# Path to Event Store Configuration file
+env EVENTSTORE_CONFIG='/datadrive/EventStore-OSS-Linux-v3.0.0/eventStore.config'
+
+# Path to v8 and js1
+env LD_LIBRARY_PATH='/datadrive/EventStore-OSS-Linux-v3.0.0/'
+
+# Name (and local user) to run Hubot as
+#setuid eventStore
+
+# Keep the process alive, limit to 5 restarts in 60s
+respawn
+respawn limit 5 60
+
+# Start
+chdir /datadrive/EventStore-OSS-Linux-v3.0.0
+exec ${EVENTSTORE_DIR}clusternode
 ```
+
+Then issue command `sudo start event-store`
 
 Now visit `http://your_dns/` and you should see the EvenStore admin interface. Enjoy the new UI!
