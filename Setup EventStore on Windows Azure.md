@@ -38,6 +38,51 @@ sudo mkdir -p /datadrive/eventStore/db
 sudo mkdir -p /datadrive/eventStore/logs
 sudo chown -R eventStore:eventStore /datadrive
 ```
+## Install Nginx ##
+Nginx will be used as a reverse proxy server to proxy traffics between client and event store. 
+
+1. Install Nginx:
+   ```bash
+   sudo apt-get install nginx
+   ```
+
+2. Delete nginx default config
+   ```bash
+   sudo rm /etc/nginx/sites-available/default
+   sudo rm /etc/nginx/sites-enabled/default
+   ```
+
+3. Create the logging directory
+   ```bash
+   sudo mkdir -p /var/log/www/get-event-store/log/
+   ```
+
+4. Create an `get-event-store` config file with following content in `/etc/nginx/sites-available/` directory:
+   ```
+  server {
+      listen 80;
+      server_name get-event-store.cloudapp.net;
+
+      access_log /var/log/www/get-event-store/log/nginx.access.log;
+      error_log /var/log/www/get-event-store/log/nginx.error.log;
+
+      location / {
+          proxy_pass http://127.0.0.1:2113;
+          proxy_set_header X-Real-IP $remote_addr;
+          proxy_set_header X-Forwarded-For $remote_addr;
+      }
+  }
+  ```
+
+5. Link the config file created to sites-available:
+   ```bash
+   sudo ln -s /etc/nginx/sites-available/get-event-store /etc/nginx/sites-enabled/get-event-store
+   ```
+6. Verify configuration and reload
+   ```bash
+   sudo nginx -t
+   sudo service nginx reload
+   ```
 
 ## Install EventStore release binaries ##
 ### Install required packages ###
@@ -49,29 +94,24 @@ sudo apt-get install gcc
 
 ### Install binaries ###
 1. Download EventStore Binaries
-```bash
-su - eventStore
-cd /datadrive
-wget http://download.geteventstore.com/binaries/EventStore-OSS-Linux-v3.0.0.tar.gz
-tar -xzvf EventStore-OSS-Linux-v3.0.0.tar.gz
-rm EventStore-OSS-Linux-v3.0.0.tar.gz
-cd EventStore-OSS-Linux-v3.0.0
-```
-2. Update EvenStore configuration.
-    - first, find the IP address of this VM by using `ip addr show eth0 | grep inet`. (In this example, it is 100.79.136.24).
-    - Fire up your favourite editor and create a __eventStore.config__ with following content:
-```yaml
-#Database and logs path
-Db: /datadrive/eventStore/db
-Log: /datadrive/eventStore/logs
+   ```bash
+   su - eventStore
+   cd /datadrive
+   wget http://download.geteventstore.com/binaries/EventStore-OSS-Linux-v3.0.0.tar.gz
+   tar -xzvf EventStore-OSS-Linux-v3.0.0.tar.gz
+   rm EventStore-OSS-Linux-v3.0.0.tar.gz
+   cd EventStore-OSS-Linux-v3.0.0
+   ```
 
-# Bind external interface to external IP address
-ExtIp: 100.79.136.24
-HttpPrefixes: ["http://{your-dns-here}:2113"]
+2. Update EvenStore configuration. Fire up your favourite editor and create a __eventStore.config__ with following content:
+   ```yaml
+   #Database and logs path
+   Db: /datadrive/eventStore/db
+   Log: /datadrive/eventStore/logs
 
-#Run all projections
-RunProjections: All
-```
+   #Run all projections
+   RunProjections: All
+   ```
 
 ### Start EventStore ###
 Start a single node eventStore:
@@ -79,4 +119,4 @@ Start a single node eventStore:
 ./run-node.sh --config eventStore.config
 ```
 
-Now visit `http://your_dns:2113/` and you should see the EvenStore admin interface. Enjoy the new UI!
+Now visit `http://your_dns/` and you should see the EvenStore admin interface. Enjoy the new UI!
