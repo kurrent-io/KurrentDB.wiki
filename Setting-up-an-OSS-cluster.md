@@ -20,11 +20,11 @@ You should now have three nodes running together in a cluster. If you kill one o
 The main thing of importance here is understanding the "gossip seeds". You are instructing seed locations for when the node first comes up and needs to begin gossiping. Any node can be a seed. By giving each node the other nodes you ensure that there will always be another node to gossip with if a quorum can be built. If you wanted to move this to run on three machines the change would just be changing the ips in the command lines to something such as
 
 ```
-EventStore.ClusterNode.exe --log c:\dbs\cluster\log1 --int-ip 192.168.0.1 --ext-ip 192.168.0.1 --int-tcp-port=1111 --ext-tcp-port=1112 --int-http-port=2113 --ext-http-port=2114 --nodes-count 3 --use-dns-discovery- --gossip-seed 192.168.0.2:2113 --gossip-seed 192.168.0.3:2113
+EventStore.ClusterNode.exe --log c:\dbs\cluster\log1 --int-ip 192.168.0.1 --ext-ip 192.168.0.1 --int-tcp-port=1111 --ext-tcp-port=1112 --int-http-port=2113 --ext-http-port=2114 --nodes-count 3 --use-dns-discovery- --gossip-seed=192.168.0.2:2113,192.168.0.3:2113
 
-EventStore.ClusterNode.exe --mem-db --log c:\dbs\cluster\log2 --int-ip 192.168.0.2 --ext-ip 192.168.0.2 --int-tcp-port=1111 --ext-tcp-port=1112 --int-http-port=2113 --ext-http-port=2114 --nodes-count 3 --use-dns-discovery- --gossip-seed 192.168.0.1:2113 --gossip-seed 192.168.0.3:2113
+EventStore.ClusterNode.exe --mem-db --log c:\dbs\cluster\log2 --int-ip 192.168.0.2 --ext-ip 192.168.0.2 --int-tcp-port=1111 --ext-tcp-port=1112 --int-http-port=2113 --ext-http-port=2114 --nodes-count 3 --use-dns-discovery- --gossip-seed=192.168.0.1:2113,192.168.0.3:2113
 
-EventStore.ClusterNode.exe --mem-db --log c:\dbs\cluster\log3 --int-ip 192.168.0.3 --ext-ip 192.168.0.3 --int-tcp-port=1111 --ext-tcp-port=1112 --int-http-port=2113 --ext-http-port=2114 --nodes-count 3 --use-dns-discovery- --gossip-seed 192.168.0.1:2113 --gossip-seed 192.168.0.2:2113
+EventStore.ClusterNode.exe --mem-db --log c:\dbs\cluster\log3 --int-ip 192.168.0.3 --ext-ip 192.168.0.3 --int-tcp-port=1111 --ext-tcp-port=1112 --int-http-port=2113 --ext-http-port=2114 --nodes-count 3 --use-dns-discovery- --gossip-seed=192.168.0.1:2113,192.168.0.2:2113
 ```
 
 ###Using DNS
