@@ -1,6 +1,6 @@
 The Event Store supports many configuration points. There are three distinct ways to set any parameter in the system. Items can be set via command line, environment variables, or put into YAML files. Each of these configuration options has its own trade offs.
 
-To pass a configuration value over the command line you just add the configuration to the line executing the Event Store eg <code>EventStore.SingleNode.exe --log ~/logs</code>
+To pass a configuration value over the command line you just add the configuration to the line executing the Event Store eg <code>EventStore.ClusterNode.exe --log ~/logs</code>
 
 While command line arguments tend to be very useful in development scenarios, they are often not the prefered way to handle configuration in a production system.
 
