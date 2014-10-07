@@ -10,7 +10,7 @@ The last way that arguments can be set is to put them into one or more config fi
 
 ```yaml
 ---
-LogsDir: "~/logs"
+Log: "/home/Ouro/logs"
 IntHttpPort: 2111
 ---
 ```
