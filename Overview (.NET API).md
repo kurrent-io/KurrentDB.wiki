@@ -73,10 +73,10 @@ The settings for the EventStoreConnection are specified via a builder.
 <td>Allows infinite reconnection attempts.</td>
 </tr><tr>
 <td><code>.EnableOperationsForwarding()</code></td>
-<td>Enables the forwarding of operations in the Event Store (only affects commercial cluster version)</td>
+<td>Enables the forwarding of operations in the Event Store (only affects cluster version)</td>
 </tr><tr>
 <td><code>.DisableOperationsForwarding()</code></td>
-<td>Disables the forwarding operations in the Event Store (only affects commercial cluster version)</td>
+<td>Disables the forwarding operations in the Event Store (only affects cluster version)</td>
 </tr><tr>
 <td><code>.SetReconnectionDelayTo(TimeSpan reconnectionDelay)</code></td>
 <td>Sets the delay between reconnection attempts</td>
