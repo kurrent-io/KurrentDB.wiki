@@ -2,9 +2,9 @@ This document will discuss the deployment possibilities for the Event Store when
 
 ###Choices
 
-The single largest chocie to make when setting up the Event Store is how you want security to work. Do you want to simply lock down the entire Event Store or do you want to use per-stream Access Control Lists. The answer to this question affects greatly how you deal with intermediary caching over HTTP as per-stream access control lists require setting caching to private see http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.9.1
+The single largest chocie to make when setting up the Event Store is how you want security to work. Do you want to simply lock down the entire Event Store or do you want to use per-stream Access Control Lists? The answer to this question affects greatly how you deal with intermediary caching over HTTP as per-stream access control lists require setting caching to private see http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.9.1
 
-The setting of caching to private will cause many more requests to come directly to the Event Store as opposed to being picked up by faster intermediaries. Just locking the streams down as a whole however can be done much more inexpensively (and their is a hybrid solution).
+The setting of caching to private will cause many more requests to come directly to the Event Store as opposed to being picked up by faster intermediaries. Just locking the streams down as a whole however can be done much more inexpensively (and there is a hybrid solution).
 
 ###Lock Down Whole Event Store
 
@@ -22,7 +22,7 @@ As the Event Store itself is handling all security requests it will have all inf
 
 ###Hybrid Options
 
-Even if using a reverse proxy in a trusted solution like above you can support external authentication from the Event Store itself. This can be done but turning on the trusted intermediary option in your config. This allows the intermediary to write a header with the user information that the Event Store will use. You can further discussion on this in the [HTTP headers section] (Optional-Http-Headers)
+Even if using a reverse proxy in a trusted solution like above you can support external authentication from the Event Store itself. This can be done but turning on the trusted intermediary option in your config. This allows the intermediary to write a header with the user information that the Event Store will use. There is further discussion on this in the [HTTP headers section] (Optional-Http-Headers).
 
 
 ![Google analytics pixel](https://gaproxy-1.apphb.com/UA-40176181-1/ArchitectureSetup)
