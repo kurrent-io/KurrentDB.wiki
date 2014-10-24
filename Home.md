@@ -1,5 +1,12 @@
-#Event Store - Documentation
-
+## We’re keep this wiki around for a while, but our live documentation has moved to http://docs.geteventstore.com.
+&nbsp;
+&nbsp;
+&nbsp;
+&nbsp;
+&nbsp;
+&nbsp;
+&nbsp;
+&nbsp;
 This wiki contains the documentation for the open source version of the Event Store. Documentation is still a work-in-progress, and pull requests are accepted gratefully! Currently our blog has a lot more information on features which are not yet well documented here - a list of posts is below.
 
 Binaries for the open source version, and information on the commercial versions (which add management and monitoring tools as well as commercial support) are available at the Event Store website ([http://www.geteventstore.com](http://www.geteventstore.com)). If you have a commercial support contract, please raise support issues via ZenDesk. Our discussion forum is hosted on [Google Groups](https://groups.google.com/forum/?fromgroups#!forum/event-store).
