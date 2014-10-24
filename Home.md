@@ -1,4 +1,4 @@
-## We’re keep this wiki around for a while, but our live documentation has moved to http://docs.geteventstore.com.
+## We’ll keep this wiki around for a while, but our live documentation has moved to http://docs.geteventstore.com.
 
 &nbsp;
 
