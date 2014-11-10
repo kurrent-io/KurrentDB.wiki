@@ -260,7 +260,7 @@ The following parameters are supported by the Event Store
 	<td>127.0.0.1</td>
 </tr>
 <tr>
-	<td><code>--ext-ip</code><br><code>--internal-ip=VALUE</code></td>
+	<td><code>--ext-ip</code><br><code>--external-ip=VALUE</code></td>
 	<td>EXT_IP</td>
 	<td>externalIp</td>
 	<td>External IP Address. (eg for clients to talk to)</td>
