@@ -243,6 +243,13 @@ The following parameters are supported by the Event Store
 	<td>na</td>
 </tr>
 <tr>
+	<td><code>--mem-db</code></td>
+	<td>MEM_DB</td>
+	<td>MemDb</td>
+	<td>Start the server in in-memory mode. The <code>--mem-db</code> flag can be passed at the command line, <code>MemDb: true</code> can be specified in the configuration file, or the <code>EVENTSTORE_MEM_DB</code> environment variable can be set to <code>true</code> or <code>1</code>.</td>
+	<td>na</td>
+</tr>
+<tr>
 	<td><code>--min-flush-delay=VALUE</code></td>
 	<td>MIN_FLUSH_DELAY</td>
 	<td>minFlushDelay</td>
