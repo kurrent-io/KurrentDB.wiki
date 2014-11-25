@@ -23,7 +23,7 @@ Use the following commands to add an user and a group called __eventStore__
 ```bash
 sudo groupadd eventStore
 sudo useradd -m -g eventStore -s /bin/bash eventStore
-passwd evenStore
+sudo passwd eventStore
 ```
 
 ### Attach a data drive ###
