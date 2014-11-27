@@ -29,15 +29,12 @@ sudo passwd eventStore
 ### Attach a data drive ###
 If you want to persist EventStore data, it is recommended to add a new data disk to the virtual machine. The following guideline should help you in this situation: [http://azure.microsoft.com/en-us/documentation/articles/virtual-machines-linux-how-to-attach-disk/](http://azure.microsoft.com/en-us/documentation/articles/virtual-machines-linux-how-to-attach-disk/)
 
-After following the guideline, you should end up with a mount `/datadrive`
-
-Grant yourself the permission and create two new directories here:
+After following the guideline, you should end up with a mount `/datadrive`. Grant ownership of the `/datadrive` directory to the eventStore user, so Event Store can create all necessary directories when it runs:
 
 ```bash
-sudo mkdir -p /datadrive/eventStore/db
-sudo mkdir -p /datadrive/eventStore/logs
 sudo chown -R eventStore:eventStore /datadrive
 ```
+
 ## Install Nginx ##
 Nginx will be used as a reverse proxy server to proxy traffics between client and event store. 
 
@@ -85,13 +82,6 @@ Nginx will be used as a reverse proxy server to proxy traffics between client an
    ```
 
 ## Install EventStore release binaries ##
-### Install required packages ###
-After establishing a SSH connection, we need to install the following packages:
-
-```bash
-sudo apt-get install gcc
-```
-
 ### Install binaries ###
 1. Download EventStore Binaries
    ```bash
