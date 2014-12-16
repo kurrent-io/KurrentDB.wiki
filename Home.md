@@ -1,8 +1,6 @@
-## We’ll keep this wiki around for a while, but our live documentation has moved to http://docs.geteventstore.com.
+# Event Store documentation has moved
 
-&nbsp;
-
-&nbsp;
+**Read the Event Store documentation at its new home at http://docs.geteventstore.com.** The latest version of the page you are currently viewing is [available here](http://docs.geteventstore.com). This wiki is no longer maintained and should not be used.
 
 &nbsp;
 
