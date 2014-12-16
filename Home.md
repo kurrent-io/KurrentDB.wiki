@@ -4,9 +4,11 @@
 
 &nbsp;
 
-> # DOCS HAVE MOVED
-> 
-> **Read the Event Store docs at [docs.geteventstore.com](http://docs.geteventstore.com). The latest version of the page you are currently viewing is [available here](http://docs.geteventstore.com). This wiki is no longer maintained and should not be used.**
+# DOCS HAVE MOVED
+
+**Read the Event Store docs at [docs.geteventstore.com](http://docs.geteventstore.com).**
+
+The latest version of the page you are currently viewing is [available here](http://docs.geteventstore.com). This wiki is no longer maintained and should not be used.
 
 &nbsp;
 
