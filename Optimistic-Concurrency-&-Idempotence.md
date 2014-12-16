@@ -1,3 +1,19 @@
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+# DOCS HAVE MOVED
+
+**This wiki is no longer maintained and should not be used. Read the Event Store docs at [docs.geteventstore.com](http://docs.geteventstore.com).**
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
 ###Optimistic Concurrency
 
 Writing supports an optimistic concurrency check on the version of the stream to which events are to be written. The method of specifying what the expected version is depends whether writes are being made using the HTTP or .NET API.

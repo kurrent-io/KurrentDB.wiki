@@ -1,3 +1,21 @@
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+# DOCS HAVE MOVED
+
+**This wiki is no longer maintained and should not be used. Read the Event Store docs at [docs.geteventstore.com](http://docs.geteventstore.com).**
+
+The latest version of the page you are currently viewing is [available here](http://docs.geteventstore.com/http-api/latest/optional-http-headers/eventid/).
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
 *Note that this event is only available in version 3.0 or higher of the event store*
 
 When writing to a stream and not using the application/vnd.eventstore.events+json/+xml media type it is necesary that you specify an event id with the event that you are posting. This is not required with the custom media type as it is also specified within the format itself (there is eventId on each entry in the format). EventId is used for idempotency within the event store.

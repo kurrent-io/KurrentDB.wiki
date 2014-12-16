@@ -1,3 +1,21 @@
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+# DOCS HAVE MOVED
+
+**This wiki is no longer maintained and should not be used. Read the Event Store docs at [docs.geteventstore.com](http://docs.geteventstore.com).**
+
+The latest version of the page you are currently viewing is [available here](http://docs.geteventstore.com/introduction/which-api/).
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
 There are multiple interface over which you can communicate with the Event
 Store. This document describes them briefly and with the aim of helping you
 choose which one may be best for your scenario.

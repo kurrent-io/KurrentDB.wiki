@@ -1,3 +1,21 @@
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+# DOCS HAVE MOVED
+
+**This wiki is no longer maintained and should not be used. Read the Event Store docs at [docs.geteventstore.com](http://docs.geteventstore.com).**
+
+The latest version of the page you are currently viewing is [available here](http://docs.geteventstore.com/dotnet-api/latest/).
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
 #.NET Client API - Overview
 
 The .NET Client API communicates with the Event Store using over TCP, using length-prefixed serialized protocol buffers. The API allows for reading and writing operations, as well as for subscriptions to individual event streams or all events written.

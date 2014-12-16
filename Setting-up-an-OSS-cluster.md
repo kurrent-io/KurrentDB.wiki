@@ -1,3 +1,21 @@
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+# DOCS HAVE MOVED
+
+**This wiki is no longer maintained and should not be used. Read the Event Store docs at [docs.geteventstore.com](http://docs.geteventstore.com).**
+
+The latest version of the page you are currently viewing is [available here](http://docs.geteventstore.com/server/latest/).
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
 Effective September of 2013 all of the clustering code for Event Store has been open sourced (under the normal BSD-3 license as the rest of the code). This document will look at how you can setup a highly available cluster.
 
 When setting up a cluster you will generally want an odd number of nodes. This is due to the fact that the Event Store uses a quorum based algorithm to handle high availability. 

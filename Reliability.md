@@ -1,3 +1,21 @@
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+# DOCS HAVE MOVED
+
+**This wiki is no longer maintained and should not be used. Read the Event Store docs at [docs.geteventstore.com](http://docs.geteventstore.com).**
+
+The latest version of the page you are currently viewing is [available here](http://docs.geteventstore.com/introduction/reliability/).
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
 Reliability needs to be looked at from a holistic perspective. Even though the Event Store treats data transactionally with full durability assurances, this will not help you if the hardware on your machine does not support it.
 
 Many consumer grade disks lie about making things durable to appear faster. This is all good until you have a power outage and lose information. Many consumer grade SSDs in particular will lie to you. Windows by default on a client installation will also enable disk caching.

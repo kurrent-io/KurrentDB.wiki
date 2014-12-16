@@ -1,3 +1,21 @@
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+# DOCS HAVE MOVED
+
+**This wiki is no longer maintained and should not be used. Read the Event Store docs at [docs.geteventstore.com](http://docs.geteventstore.com).**
+
+The latest version of the page you are currently viewing is [available here](http://docs.geteventstore.com/http-api/latest/setting-up-ssl-in-windows/).
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
 Setting up SSL in windows is the same as setting up any httplistener in windows for SSL. Numerous examples of this can be found online. We have copy/pasted one that we tested to work out.
 
 From [Damir Dobric] (http://developers.de/blogs/damir_dobric/archive/2006/08/01/897.aspx)

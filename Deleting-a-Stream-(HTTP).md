@@ -1,3 +1,21 @@
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+# DOCS HAVE MOVED
+
+**This wiki is no longer maintained and should not be used. Read the Event Store docs at [docs.geteventstore.com](http://docs.geteventstore.com).**
+
+The latest version of the page you are currently viewing is [available here](http://docs.geteventstore.com/http-api/latest/deleting-a-stream/).
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
 To delete a stream over the Atom interface is quite simple. Simply DELETE the resource. This process can be seen in the following curl commands and should be available from any environment.
 
 *Note that the documentation here applies to versions after 2.0.1 prior to 2.0.1 only hard deletes were available and the system uses that behaviour.*

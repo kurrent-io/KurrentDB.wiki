@@ -1,3 +1,19 @@
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+# DOCS HAVE MOVED
+
+**This wiki is no longer maintained and should not be used. Read the Event Store docs at [docs.geteventstore.com](http://docs.geteventstore.com).**
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
 The **fromAll** method in the projections library is a selector that will select all of the events in the system. You can run fromAll() from the [esquery tool](esquery).
 
 ```

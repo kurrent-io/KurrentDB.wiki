@@ -1,3 +1,19 @@
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+# DOCS HAVE MOVED
+
+**This wiki is no longer maintained and should not be used. Read the Event Store docs at [docs.geteventstore.com](http://docs.geteventstore.com).**
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
 The **when()** function provides for applying a function to a given event type. It operates through the use of a pattern match. 
 
 When can be applied to any selector of events.

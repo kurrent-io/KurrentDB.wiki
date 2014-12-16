@@ -1,3 +1,21 @@
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+# DOCS HAVE MOVED
+
+**This wiki is no longer maintained and should not be used. Read the Event Store docs at [docs.geteventstore.com](http://docs.geteventstore.com).**
+
+The latest version of the page you are currently viewing is [available here](http://docs.geteventstore.com/server/latest/deploy-with-puppet/).
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
 **currently v2**
 
 To get started you need a RPM package of event store. You can make an [EventStore RPM](https://github.com/haf/fpm-recipes/tree/master/eventstore) on CentOS.
