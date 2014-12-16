@@ -1,10 +1,20 @@
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
 # DOCS HAVE MOVED
 
 **This wiki is no longer maintained and should not be used. Read the Event Store docs at [docs.geteventstore.com](http://docs.geteventstore.com).**
 
 The latest version of the page you are currently viewing is [available here](http://docs.geteventstore.com/http-api/latest/security/).
 
-<hr>
+&nbsp;
+
+&nbsp;
+
+&nbsp;
 
 The Event Store supports security over HTTP. This document is meant as an introduction to how the security is implemented.
 

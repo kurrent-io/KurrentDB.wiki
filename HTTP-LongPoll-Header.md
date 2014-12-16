@@ -1,10 +1,20 @@
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
 # DOCS HAVE MOVED
 
 **This wiki is no longer maintained and should not be used. Read the Event Store docs at [docs.geteventstore.com](http://docs.geteventstore.com).**
 
 The latest version of the page you are currently viewing is [available here](http://docs.geteventstore.com/http-api/latest/optional-http-headers/longpoll/).
 
-<hr>
+&nbsp;
+
+&nbsp;
+
+&nbsp;
 
 The ES-LongPoll header is used to instruct the server that when on the head link of a stream and no data is available the server should wait some period of time to see if data becomes available.
 

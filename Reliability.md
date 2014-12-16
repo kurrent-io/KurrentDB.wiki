@@ -1,10 +1,20 @@
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
 # DOCS HAVE MOVED
 
 **This wiki is no longer maintained and should not be used. Read the Event Store docs at [docs.geteventstore.com](http://docs.geteventstore.com).**
 
 The latest version of the page you are currently viewing is [available here](http://docs.geteventstore.com/introduction/reliability/).
 
-<hr>
+&nbsp;
+
+&nbsp;
+
+&nbsp;
 
 Reliability needs to be looked at from a holistic perspective. Even though the Event Store treats data transactionally with full durability assurances, this will not help you if the hardware on your machine does not support it.
 

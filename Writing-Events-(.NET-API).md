@@ -1,10 +1,20 @@
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
 # DOCS HAVE MOVED
 
 **This wiki is no longer maintained and should not be used. Read the Event Store docs at [docs.geteventstore.com](http://docs.geteventstore.com).**
 
 The latest version of the page you are currently viewing is [available here](http://docs.geteventstore.com/dotnet-api/latest/writing-to-a-stream/).
 
-<hr>
+&nbsp;
+
+&nbsp;
+
+&nbsp;
 
 The client API can be used to write one or more events to a stream atomically. This can be done either by appending the events to the stream in one operation, or by starting a transaction on the stream, writing events in one or more operations in that transaction, and then committing the transaction.
 

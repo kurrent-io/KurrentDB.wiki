@@ -1,10 +1,20 @@
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
 # DOCS HAVE MOVED
 
 **This wiki is no longer maintained and should not be used. Read the Event Store docs at [docs.geteventstore.com](http://docs.geteventstore.com).**
 
 The latest version of the page you are currently viewing is [available here](http://docs.geteventstore.com/server/latest/).
 
-<hr>
+&nbsp;
+
+&nbsp;
+
+&nbsp;
 
 The Event Store runs as a server, to which many clients can connect either over HTTP or using one of the client APIs which operate using TCP. The open source version can run a single server node, whereas the commercial version can operate a highly available cluster of servers.
 

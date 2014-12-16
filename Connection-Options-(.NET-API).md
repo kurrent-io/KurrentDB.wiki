@@ -1,10 +1,20 @@
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
 # DOCS HAVE MOVED
 
 **This wiki is no longer maintained and should not be used. Read the Event Store docs at [docs.geteventstore.com](http://docs.geteventstore.com).**
 
 The latest version of the page you are currently viewing is [available here](http://docs.geteventstore.com/dotnet-api/latest/connecting-to-a-server/).
 
-<hr>
+&nbsp;
+
+&nbsp;
+
+&nbsp;
 
 There are a number of different options which can be specified when making a connection to the Event Store using the client API. These options are encapsulated into an object of type `ConnectionSettings`, for which there is a fluent builder which aims to be reasonably descriptive. The `ConnectionSettings` object is passed as a parameter when creating whichever `IEventStoreConnection` implementation is needed.
 

@@ -1,10 +1,20 @@
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
 # DOCS HAVE MOVED
 
 **This wiki is no longer maintained and should not be used. Read the Event Store docs at [docs.geteventstore.com](http://docs.geteventstore.com).**
 
 The latest version of the page you are currently viewing is [available here](http://docs.geteventstore.com/http-api/latest/writing-to-a-stream/).
 
-<hr>
+&nbsp;
+
+&nbsp;
+
+&nbsp;
 
 Writing to a stream over http is simply a POST to the resource of the stream. If the stream does not exist then the stream will be implicitly created.
 
