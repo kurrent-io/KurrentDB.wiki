@@ -1,20 +1,10 @@
-&nbsp;
-
-&nbsp;
-
-&nbsp;
-
 # DOCS HAVE MOVED
 
 **This wiki is no longer maintained and should not be used. Read the Event Store docs at [docs.geteventstore.com](http://docs.geteventstore.com).**
 
 The latest version of the page you are currently viewing is [available here](http://docs.geteventstore.com/http-api/latest/setting-up-varnish-in-linux/).
 
-&nbsp;
-
-&nbsp;
-
-&nbsp;
+<hr>
 
 This document provides a brief guide on how to install the Event Store with varnish reverse proxy in a linux environment. We will not be going into a lot of detail on how to properly configure varnish for your requirements much of that information can be found on their website https://www.varnish-cache.org/trac/wiki/Introduction
 

@@ -1,20 +1,10 @@
-&nbsp;
-
-&nbsp;
-
-&nbsp;
-
 # DOCS HAVE MOVED
 
 **This wiki is no longer maintained and should not be used. Read the Event Store docs at [docs.geteventstore.com](http://docs.geteventstore.com).**
 
 The latest version of the page you are currently viewing is [available here](http://docs.geteventstore.com/http-api/latest/optional-http-headers/harddelete/).
 
-&nbsp;
-
-&nbsp;
-
-&nbsp;
+<hr>
 
 The ES-HardDelete header controls the way to delete a stream. By default the Event Store will soft delete a stream allowing that stream to later be reused. If you set the ES-HardDelete header the stream will be permanently deleted.
 

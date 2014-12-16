@@ -1,20 +1,10 @@
-&nbsp;
-
-&nbsp;
-
-&nbsp;
-
 # DOCS HAVE MOVED
 
 **This wiki is no longer maintained and should not be used. Read the Event Store docs at [docs.geteventstore.com](http://docs.geteventstore.com).**
 
 The latest version of the page you are currently viewing is [available here](http://docs.geteventstore.com/http-api/latest/creating-a-stream/).
 
-&nbsp;
-
-&nbsp;
-
-&nbsp;
+<hr>
 
 *NOTE: As of Event Store 2.0.0, there is no explicit stream creation operation, as there is no longer a `$StreamCreated` as the first event in every stream.*
 

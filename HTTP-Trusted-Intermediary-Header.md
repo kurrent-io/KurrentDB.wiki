@@ -1,20 +1,10 @@
-&nbsp;
-
-&nbsp;
-
-&nbsp;
-
 # DOCS HAVE MOVED
 
 **This wiki is no longer maintained and should not be used. Read the Event Store docs at [docs.geteventstore.com](http://docs.geteventstore.com).**
 
 The latest version of the page you are currently viewing is [available here](http://docs.geteventstore.com/http-api/latest/optional-http-headers/trusted-intermediary/).
 
-&nbsp;
-
-&nbsp;
-
-&nbsp;
+<hr>
 
 The trusted intermediary header is related to supporting a common security architecture. There are thousands of possible methods of handling authentication in the world today and it is impossible for us to support them all. The general idea behind the header is that you can configure a trusted intermediary to handle the authentication instead of the Event Store.
 

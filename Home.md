@@ -1,20 +1,10 @@
-&nbsp;
-
-&nbsp;
-
-&nbsp;
-
 # DOCS HAVE MOVED
 
 **This wiki is no longer maintained and should not be used. Read the Event Store docs at [docs.geteventstore.com](http://docs.geteventstore.com).**
 
 The latest version of the page you are currently viewing is [available here](http://docs.geteventstore.com).
 
-&nbsp;
-
-&nbsp;
-
-&nbsp;
+<hr>
 
 This wiki contains the documentation for the open source version of the Event Store. Documentation is still a work-in-progress, and pull requests are accepted gratefully! Currently our blog has a lot more information on features which are not yet well documented here - a list of posts is below.
 

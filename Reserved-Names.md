@@ -1,20 +1,10 @@
-&nbsp;
-
-&nbsp;
-
-&nbsp;
-
 # DOCS HAVE MOVED
 
 **This wiki is no longer maintained and should not be used. Read the Event Store docs at [docs.geteventstore.com](http://docs.geteventstore.com).**
 
 The latest version of the page you are currently viewing is [available here](http://docs.geteventstore.com/server/latest/metadata-and-reserved-names/).
 
-&nbsp;
-
-&nbsp;
-
-&nbsp;
+<hr>
 
 The Event Store uses event streams and metadata to support features internally. For example there are metadata flags on streams and events.
 

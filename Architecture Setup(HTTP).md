@@ -1,20 +1,10 @@
-&nbsp;
-
-&nbsp;
-
-&nbsp;
-
 # DOCS HAVE MOVED
 
 **This wiki is no longer maintained and should not be used. Read the Event Store docs at [docs.geteventstore.com](http://docs.geteventstore.com).**
 
 The latest version of the page you are currently viewing is [available here](http://docs.geteventstore.com/http-api/latest/architecture-setup/).
 
-&nbsp;
-
-&nbsp;
-
-&nbsp;
+<hr>
 
 This document will discuss the deployment possibilities for the Event Store when being used for AtomPub. Details of installing various parts discussed are contained in other documents. You should however also read up on other tools when mentioned.
 

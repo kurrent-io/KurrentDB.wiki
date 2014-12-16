@@ -1,18 +1,8 @@
-&nbsp;
-
-&nbsp;
-
-&nbsp;
-
 # DOCS HAVE MOVED
 
 **This wiki is no longer maintained and should not be used. Read the Event Store docs at [docs.geteventstore.com](http://docs.geteventstore.com).**
 
-&nbsp;
-
-&nbsp;
-
-&nbsp;
+<hr>
 
 When creating projections please remember, that some events are built in (like first one - `$stream-created`)
 so if you try to retrieve some values from a stream, you should check that event.body is not null.

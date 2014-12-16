@@ -1,18 +1,8 @@
-&nbsp;
-
-&nbsp;
-
-&nbsp;
-
 # DOCS HAVE MOVED
 
 **This wiki is no longer maintained and should not be used. Read the Event Store docs at [docs.geteventstore.com](http://docs.geteventstore.com).**
 
-&nbsp;
-
-&nbsp;
-
-&nbsp;
+<hr>
 
 Projections has a RESTful API that you can run and monitor your projections from your own code if you want. This document goes through how that API works. If you want to get into further code examples the [esquery tool](esquery) and the padmin tools also use this API to run and monitor the status of projections and queries. For the purposes of this document all examples will be done using [curl](http://curl.haxx.se/)
 

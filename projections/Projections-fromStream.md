@@ -1,18 +1,8 @@
-&nbsp;
-
-&nbsp;
-
-&nbsp;
-
 # DOCS HAVE MOVED
 
 **This wiki is no longer maintained and should not be used. Read the Event Store docs at [docs.geteventstore.com](http://docs.geteventstore.com).**
 
-&nbsp;
-
-&nbsp;
-
-&nbsp;
+<hr>
 
 **fromStream** is one of the basic selector operations from the projections query language. fromStream(stream) will return all of the events in a given stream. 
 
