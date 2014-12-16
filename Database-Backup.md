@@ -1,3 +1,21 @@
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+# DOCS HAVE MOVED
+
+**This wiki is no longer maintained and should not be used. Read the Event Store docs at [docs.geteventstore.com](http://docs.geteventstore.com).**
+
+The latest version of the page you are currently viewing is [available here](http://docs.geteventstore.com/server/latest/database-backup/).
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
 Backing up an Event Store database is straightforward, however relies on having the steps carried out in the correct order as detailed below. *Many people do not rely on hot backups in a highly available cluster but instead increase their node counts to retain further copies of data.*
 
 ##Backing up a database
