@@ -24,7 +24,7 @@ This document assumes that you also have [curl](http://curl.haxx.se/) installed 
 
 ###Installation
 
-To start go to http://geteventstore.com and download the binaries into a folder. For this document it is assumed that you are in windows. If you are in linux or in another environment the Event Store likely works there but you will have to follow further instructions for setup. See [the installing document](Installing) for more details on installing in other environments and installing from source.
+To start go to https://geteventstore.com and download the binaries into a folder. For this document it is assumed that you are in windows. If you are in linux or in another environment the Event Store likely works there but you will have to follow further instructions for setup. See [the installing document](Installing) for more details on installing in other environments and installing from source.
 
 Once you have the zip file unzipped, open up an administrator console. cd into the directory where you have installed the Event Store. On the command line enter:
 

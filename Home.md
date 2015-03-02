@@ -92,21 +92,21 @@ The following blog posts talk about the Event Store and may be useful for featur
 
 ###Event Store Blog - Getting Started Series
 
-- [Part 1 - Introduction](http://geteventstore.com/blog/20130220/getting-started-part-1-introduction/)
-- [Part 2 - Implementing the CommonDomain repository interface](http://geteventstore.com/blog/20130220/getting-started-part-2-implementing-the-commondomain-repository-interface/)
-- [Part 3 - Subscriptions](http://geteventstore.com/blog/20130306/getting-started-part-3-subscriptions/)
+- [Part 1 - Introduction](https://geteventstore.com/blog/20130220/getting-started-part-1-introduction/)
+- [Part 2 - Implementing the CommonDomain repository interface](https://geteventstore.com/blog/20130220/getting-started-part-2-implementing-the-commondomain-repository-interface/)
+- [Part 3 - Subscriptions](https://geteventstore.com/blog/20130306/getting-started-part-3-subscriptions/)
 
 ###Event Store Blog - Projections Series
 
-- [Part 1 - Projections Theory](http://geteventstore.com/blog/20130212/projections-1-theory/)
-- [Part 2 - A Simple SEP Projection](http://geteventstore.com/blog/20130213/projections-2-a-simple-sep-projection/)
-- [Part 3 - Using State](http://geteventstore.com/blog/20130215/projections-3-using-state/)
-- [Intermission - A Case Study](http://geteventstore.com/blog/20130217/projections-intermission/)
-- [Part 4 - Event Matching](http://geteventstore.com/blog/20130218/projections-4-event-matching/)
-- [Part 5 - Indexing](http://geteventstore.com/blog/20130218/projections-5-indexing/)
-- [Part 6 - An Indexing Use Case](http://geteventstore.com/blog/20130227/projections-6-an-indexing-use-case/)
-- [Part 7 - Multiple Streams](http://geteventstore.com/blog/20130309/projections-7-multiple-streams/)
-- [Part 8 - Internal Indexing](http://geteventstore.com/blog/20130309/projections-8-internal-indexing/)
+- [Part 1 - Projections Theory](https://geteventstore.com/blog/20130212/projections-1-theory/)
+- [Part 2 - A Simple SEP Projection](https://geteventstore.com/blog/20130213/projections-2-a-simple-sep-projection/)
+- [Part 3 - Using State](https://geteventstore.com/blog/20130215/projections-3-using-state/)
+- [Intermission - A Case Study](https://geteventstore.com/blog/20130217/projections-intermission/)
+- [Part 4 - Event Matching](https://geteventstore.com/blog/20130218/projections-4-event-matching/)
+- [Part 5 - Indexing](https://geteventstore.com/blog/20130218/projections-5-indexing/)
+- [Part 6 - An Indexing Use Case](https://geteventstore.com/blog/20130227/projections-6-an-indexing-use-case/)
+- [Part 7 - Multiple Streams](https://geteventstore.com/blog/20130309/projections-7-multiple-streams/)
+- [Part 8 - Internal Indexing](https://geteventstore.com/blog/20130309/projections-8-internal-indexing/)
 
 ###Rob Ashton - Projections Series
 
@@ -128,8 +128,8 @@ There is also a [video of Greg Young's "In The Brain" session](http://skillsmatt
 
 ###Other Posts
 
-- [Ensuring Writes](http://geteventstore.com/blog/20130301/ensuring-writes-multi-node-replication/) - describes how writing works in our commercial highly available product.
-- [The Cost of Creating a Stream](http://geteventstore.com/blog/20130210/the-cost-of-creating-a-stream/)
-- [Various Hash Implementations (BSD Licensed!)](http://geteventstore.com/blog/20120921/a-useful-piece-of-code-1/)
+- [Ensuring Writes](https://geteventstore.com/blog/20130301/ensuring-writes-multi-node-replication/) - describes how writing works in our commercial highly available product.
+- [The Cost of Creating a Stream](https://geteventstore.com/blog/20130210/the-cost-of-creating-a-stream/)
+- [Various Hash Implementations (BSD Licensed!)](https://geteventstore.com/blog/20120921/a-useful-piece-of-code-1/)
 
 ![Google analytics pixel](https://gaproxy-1.apphb.com/UA-40176181-1/Wiki/Home/)
