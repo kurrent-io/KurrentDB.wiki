@@ -8,7 +8,7 @@
 
 **This wiki is no longer maintained and should not be used. Read the Event Store docs at [docs.geteventstore.com](http://docs.geteventstore.com).**
 
-The latest version of the page you are currently viewing is [available here](http://docs.geteventstore.com/dotnet-api/latest/).
+The latest version of the page you are currently viewing is [available here](https://eventstore.org/docs/dotnet-api/index.html).
 
 &nbsp;
 
